@@ -1,1 +1,313 @@
-{}
+{
+  "Matemática": {
+    "MMC e MDC": {
+      "conceito": "**MMC (Mínimo Múltiplo Comum)** é o menor número positivo que aparece na tabuada de dois ou mais números ao mesmo tempo. Na prática, usamos o MMC em problemas que falam de **encontros, coincidências ou ciclos que se repetem** (como ônibus saindo juntos, remédios tomados no mesmo horário ou luzes piscando juntas).\n\n**MDC (Máximo Divisor Comum)** é o maior número capaz de dividir dois ou mais valores de forma exata, sem deixar resto. Usamos o MDC quando o problema pede para **dividir, cortar ou distribuir** coisas em partes iguais e do **maior tamanho possível**.\n\nPara calcular os dois, fazemos a fatoração (dividindo pelos números primos 2, 3, 5, 7...). No MMC, multiplicamos todos os números primos usados. No MDC, multiplicamos apenas os primos que dividiram **todos** os números da linha ao mesmo tempo.",
+      "exemplo": "Uma pessoa toma um remédio a cada 6 horas e outro a cada 8 horas. Se tomou os dois juntos às 8h da manhã, quando tomará juntos novamente?\n\n**Passo 1:** Identifique a ideia. Como fala em 'tomar juntos novamente' (encontro no tempo), usamos o **MMC** entre 6 e 8.\n**Passo 2:** Fatore 6 e 8 juntos:\n6, 8 | 2\n3, 4 | 2\n3, 2 | 2\n3, 1 | 3\n1, 1\n**Passo 3:** Multiplique os números da direita: 2 × 2 × 2 × 3 = **24 horas**.\n**Passo 4:** Somando 24 horas às 8h da manhã, ela tomará os dois juntos novamente às **8h do dia seguinte**.",
+      "errosComuns": [
+        "Confundir quando usar MMC e quando usar MDC no enunciado.",
+        "No MDC, achar o tamanho máximo de cada caixa/grupo e esquecer que a pergunta pediu a **quantidade total de caixas** (é preciso dividir os totais pelo MDC e somar).",
+        "Esquecer de converter segundos em minutos ou minutos em horas na resposta final."
+      ],
+      "dica": "**MMC** = encontro no futuro ('quando vão coincidir de novo?'). **MDC** = dividir no maior tamanho igual possível ('máximo sem sobrar nada')."
+    },
+    "Potenciação, radiciação e expressões numéricas": {
+      "conceito": "**Potenciação** é uma multiplicação repetida do mesmo número. Por exemplo, 2³ significa multiplicar o 2 por ele mesmo 3 vezes (2 × 2 × 2 = 8). Dois casos especiais caem muito: todo número (diferente de zero) elevado a 0 vale **1**, e quando o expoente é **negativo**, você inverte a fração (por exemplo, 2^(-1) = 1/2).\n\n**Radiciação** é o caminho contrário da potência. A raiz quadrada (√) pergunta qual número multiplicado por ele mesmo dá aquele valor (√25 = 5, pois 5 × 5 = 25). Já a raiz cúbica (³√) busca o número multiplicado 3 vezes.\n\nNas **expressões numéricas**, você precisa respeitar a fila de prioridades: primeiro resolva o que está dentro de parênteses ( ), colchetes [ ] e chaves { }. Quanto às contas, faça primeiro **potências e raízes**, depois **multiplicações e divisões**, e por último **somas e subtrações**.",
+      "exemplo": "Calcule o valor de: (4² + √25 - 3²) / (5 - 2⁰)\n\n**Passo 1:** Resolva as potências e raízes primeiro:\n4² = 16\n√25 = 5\n3² = 9\n2⁰ = 1\n**Passo 2:** Substitua os resultados na expressão:\n(16 + 5 - 9) / (5 - 1)\n**Passo 3:** Faça as somas e subtrações dentro de cada parêntese:\nEm cima: 16 + 5 - 9 = 12\nEm baixo: 5 - 1 = 4\n**Passo 4:** Divida o resultado de cima pelo de baixo:\n12 / 4 = **3**.",
+      "errosComuns": [
+        "Multiplicar a base pelo expoente (fazer 2³ = 6 em vez de 2 × 2 × 2 = 8).",
+        "Errar o sinal com expoente negativo: ele inverte a fração, não deixa o resultado negativo.",
+        "Fazer soma ou subtração antes da multiplicação, divisão ou potência.",
+        "Esquecer a regra de sinais quando há menos fora do parêntese, como em -(-8) = +8."
+      ],
+      "dica": "Lembre da ordem **PEMDAS**: **P**arênteses, **E**xpoentes/Raízes, **M**ultiplicação/**D**ivisão, **A**dição/**S**ubtração."
+    },
+    "Frações": {
+      "conceito": "Uma **fração** representa uma ou mais partes de um todo dividido em pedaços iguais. O número de baixo (denominador) diz em quantas partes o inteiro foi cortado, e o de cima (numerador) diz quantas partes você pegou.\n\nPara calcular a fração de um número (como 2/5 de 100), basta **dividir pelo número de baixo e multiplicar pelo de cima** (ou multiplicar primeiro e depois dividir). Em problemas de prova, a palavrinha **'do'** ou **'de'** sempre significa multiplicação.\n\nPara somar ou subtrair frações com números de baixo diferentes, é obrigatório igualar os denominadores usando o MMC antes de somar os números de cima.",
+      "exemplo": "João tinha R$ 600,00. Gastou 1/3 no mercado e 1/4 **do restante** na farmácia. Quanto sobrou?\n\n**Passo 1:** Calcule o gasto no mercado:\n1/3 de 600 = 600 ÷ 3 × 1 = R$ 200,00.\n**Passo 2:** Veja quanto restou após o mercado:\n600 - 200 = R$ 400,00.\n**Passo 3:** Calcule o gasto na farmácia (1/4 do restante, que é 400):\n1/4 de 400 = 400 ÷ 4 × 1 = R$ 100,00.\n**Passo 4:** Subtraia para achar o que sobrou no final:\n400 - 100 = **R$ 300,00**.",
+      "errosComuns": [
+        "Calcular a segunda fração sobre o valor total inicial quando o enunciado diz claramente 'do restante'.",
+        "Somar os números de baixo na adição de frações (fazer 1/2 + 1/3 = 2/5, o que está errado).",
+        "Confundir a fração que foi gasta com a fração que sobrou no final."
+      ],
+      "dica": "Viu a frase **'do restante'**? Pare, subtraia o que já foi gasto e só depois calcule a nova fração sobre o que sobrou."
+    },
+    "Regra de três": {
+      "conceito": "A **regra de três** serve para descobrir um valor desconhecido comparando grandezas ligadas entre si (como trabalhadores, horas, dias e produção). Na regra de três **simples**, temos 2 grandezas; na **composta**, temos 3 ou mais.\n\nO segredo de tudo é descobrir se cada grandeza é **diretamente proporcional** ou **inversamente proporcional** em relação à grandeza onde está o X:\n- **Direta:** quando uma aumenta, a outra também aumenta (ex.: mais paredes para pintar = mais dias).\n- **Inversa:** quando uma aumenta, a outra diminui (ex.: mais pintores trabalhando = menos dias).\n\nDepois de montar a tabela, você isola a fração do X de um lado e multiplica todas as outras do outro lado — mantendo na ordem original as diretas e **invertendo de cabeça para baixo** as inversas.",
+      "exemplo": "4 pintores pintam 8 paredes em 3 dias. Quantos dias 2 pintores levarão para pintar 16 paredes?\n\n**Passo 1:** Monte a tabela:\nPintores | Paredes | Dias\n4        | 8       | 3\n2        | 16      | X\n**Passo 2:** Compare cada coluna com **Dias**:\n- Pintores: se diminuo os pintores, preciso de MAIS dias (**inversa** -> inverte para 2/4).\n- Paredes: se aumento as paredes, preciso de MAIS dias (**direta** -> mantém 8/16).\n**Passo 3:** Monte a conta isolando 3/X:\n3 / X = (2 / 4) × (8 / 16)\nSimplificando: 3 / X = (1 / 2) × (1 / 2) = 1 / 4\n**Passo 4:** Multiplique cruzado:\nX = 3 × 4 = **12 dias**.",
+      "errosComuns": [
+        "Multiplicar cruzado direto sem verificar se alguma grandeza é inversamente proporcional.",
+        "Comparar as colunas entre si, em vez de comparar todas sempre com a coluna do X.",
+        "Esquecer de inverter a fração das grandezas inversas antes de multiplicar."
+      ],
+      "dica": "Sempre pergunte para cada coluna: 'Se eu AUMENTAR isso, o meu X aumenta ou diminui?'. Se for ao contrário, **inverte a fração**!"
+    },
+    "Porcentagem": {
+      "conceito": "**Porcentagem** (%) nada mais é do que uma fração dividida por 100. Dizer 20% significa 20 de cada 100 (ou 20/100 = 0,20). Para achar a porcentagem de um valor, basta multiplicar o valor pelo número da porcentagem e dividir por 100.\n\nEm provas, caem muito **aumentos e descontos sucessivos**. O grande segredo aqui é lembrar que cada nova porcentagem incide sobre o **valor atualizado**, e nunca sobre o valor inicial.\n\nQuando o problema não dá um preço inicial (fala apenas em porcentagens), você pode **inventar que o preço inicial é R$ 100,00**. Isso transforma a conta em algo muito mais fácil e visual.",
+      "exemplo": "Uma camisa custava R$ 200,00. Ela sofreu um aumento de 10% e, no mês seguinte, teve um desconto de 10%. Qual é o preço final?\n\n**Passo 1:** Calcule o aumento de 10% sobre R$ 200,00:\n10% de 200 = (10 × 200) / 100 = R$ 20,00.\nNovo preço: 200 + 20 = R$ 220,00.\n**Passo 2:** Calcule o desconto de 10% sobre o **novo preço** (R$ 220,00):\n10% de 220 = (10 × 220) / 100 = R$ 22,00.\n**Passo 3:** Subtraia o desconto:\n220 - 22 = **R$ 198,00**.\n(Note que não voltou para R$ 200,00!)",
+      "errosComuns": [
+        "Somar ou subtrair porcentagens sucessivas direto (achar que +20% e -15% dá +5%).",
+        "Dividir o desconto pelo preço final em vez de dividir pelo preço original na hora de descobrir qual foi a taxa de desconto.",
+        "Achar que calcular 30% de um número é o mesmo que descobrir o todo sabendo que uma parte equivale a 30%."
+      ],
+      "dica": "Se o enunciado não der o preço inicial, **chute R$ 100,00**. O resultado final comparado com 100 já te dá a porcentagem exata!"
+    },
+    "Juros simples": {
+      "conceito": "**Juros** são o 'aluguel' do dinheiro: o valor extra que você paga num empréstimo ou recebe num investimento. Nos **juros simples**, a taxa incide sempre sobre o valor inicial (o **Capital**), então o juro de cada mês é sempre o mesmo valor fixo.\n\nA fórmula clássica é **J = C × i × t**, onde:\n- **J** = Juros (só o rendimento/acréscimo)\n- **C** = Capital (dinheiro inicial)\n- **i** = taxa de juros (em formato decimal, ou seja, dividida por 100)\n- **t** = tempo\n\nDepois de achar os juros, se a questão pedir o **Montante (M)**, basta somar o capital inicial com os juros: **M = C + J**.",
+      "exemplo": "Um capital de R$ 2.000,00 foi aplicado a juros simples de 2% ao mês durante 1 ano. Qual foi o montante final?\n\n**Passo 1:** Deixe taxa e tempo na mesma unidade:\nTaxa = 2% ao mês = 0,02.\nTempo = 1 ano = **12 meses**.\n**Passo 2:** Aplique a fórmula J = C × i × t:\nJ = 2.000 × 0,02 × 12\nJ = 40 × 12 = **R$ 480,00** (esses são apenas os juros).\n**Passo 3:** Calcule o montante (M = C + J):\nM = 2.000 + 480 = **R$ 2.480,00**.",
+      "errosComuns": [
+        "Misturar taxa mensal com tempo em anos (ou taxa anual com tempo em meses) sem converter antes.",
+        "Calcular os juros (J) e marcar essa resposta quando a questão pediu o **Montante** (M = C + J).",
+        "Esquecer de dividir a taxa por 100 (usar 2 em vez de 0,02)."
+      ],
+      "dica": "Antes de fazer qualquer conta, cheque o casamento: **taxa ao mês pede tempo em meses; taxa ao ano pede tempo em anos**."
+    },
+    "Equação do 2º grau": {
+      "conceito": "Uma **equação do 2º grau** tem a letra elevada ao quadrado (x²) e segue o modelo **ax² + bx + c = 0**. O objetivo é achar as **raízes**, ou seja, os valores de x que tornam a conta igual a zero.\n\nPara resolver, o método mais seguro é a fórmula de **Bhaskara**, em duas etapas:\n1) Calcule o Delta: **Δ = b² - 4 × a × c**\n2) Calcule o x: **x = (-b ± √Δ) / (2 × a)**\n\nTambém existe o atalho de **Soma e Produto** (quando a = 1): dois números que somados dão **-b** e multiplicados dão **c**.",
+      "exemplo": "Encontre as raízes de: x² - 7x + 10 = 0\n\n**Passo 1:** Identifique os coeficientes:\na = 1, b = -7, c = 10.\n**Passo 2:** Calcule o Delta:\nΔ = (-7)² - 4 × 1 × 10\nΔ = 49 - 40 = **9**.\n**Passo 3:** Tire a raiz do Delta: √9 = 3.\n**Passo 4:** Aplique na segunda parte da fórmula (lembrando que -b troca o sinal de -7 para +7):\nx = (7 ± 3) / (2 × 1)\n- Com sinal de mais: x1 = (7 + 3) / 2 = 10 / 2 = **5**\n- Com sinal de menos: x2 = (7 - 3) / 2 = 4 / 2 = **2**\nAs raízes são **2 e 5**.",
+      "errosComuns": [
+        "Esquecer de trocar o sinal do 'b' na fórmula (-b) quando o b já é negativo.",
+        "Deixar o resultado negativo ao elevar b ao quadrado (ex.: fazer (-7)² = -49 em vez de +49).",
+        "Esquecer de igualar a equação a zero antes de identificar a, b e c.",
+        "Achar o valor de x e esquecer de reler o que o enunciado pediu (como 'o dobro desse número')."
+      ],
+      "dica": "Se o número da frente (a) for 1, tente de cabeça antes de Bhaskara: **quais dois números multiplicados dão c e somados dão -b?**"
+    },
+    "Equações e sistemas do 1º grau": {
+      "conceito": "Uma **equação do 1º grau** é como uma balança equilibrada onde precisamos descobrir um valor desconhecido (x). A regra de ouro é: o que muda de lado no sinal de igual **muda de operação** (o que soma passa subtraindo; o que multiplica passa dividindo).\n\nJá um **sistema do 1º grau** aparece quando há **duas letras desconhecidas** (como carros e motos, ou cadernos e canetas) e duas informações diferentes no texto. Para resolver, você isola uma letra em uma equação e substitui na outra (método da substituição), ou soma/subtrai as equações para eliminar uma letra.\n\nQuando o problema usa palavras como 'ultrapassar' ou 'no mínimo', usamos uma **inequação** (sinais > ou <), resolvida do mesmo jeito que a equação.",
+      "exemplo": "Em uma lanchonete, 2 salgados e 1 suco custam R$ 19,00. Já 1 salgado e 1 suco custam R$ 12,00. Qual é o preço de cada um?\n\n**Passo 1:** Monte as duas equações (x = salgado, y = suco):\n(1) 2x + y = 19\n(2) x + y = 12\n**Passo 2:** Isole o y na equação (2):\ny = 12 - x\n**Passo 3:** Substitua esse y na equação (1):\n2x + (12 - x) = 19\nx + 12 = 19\nx = 19 - 12 -> **x = R$ 7,00** (salgado).\n**Passo 4:** Ache o y usando y = 12 - x:\ny = 12 - 7 -> **y = R$ 5,00** (suco).",
+      "errosComuns": [
+        "Passar um termo para o outro lado do igual sem inverter o sinal.",
+        "Na inequação ('ultrapassar R$ 3.200'), marcar exatamente o número que dá empate (x = 40) em vez do próximo número inteiro (41).",
+        "Descobrir o valor de uma letra e responder o valor da outra sem perceber."
+      ],
+      "dica": "Antes de começar a conta, escreva no rascunho o que cada letra significa (ex.: **c = carros, m = motos**). Isso evita responder a variável errada no final."
+    },
+    "Expressões algébricas e fatoração": {
+      "conceito": "**Expressões algébricas** são contas que misturam números e letras. **Fatorar** significa reescrever uma soma ou subtração como uma **multiplicação** de pedaços menores, para poder 'cortar' (simplificar) o que se repete em cima e embaixo de uma fração.\n\nDois modelos clássicos (produtos notáveis) resolvem quase todas as questões de concurso:\n1) **Diferença de dois quadrados:** a² - b² = (a - b)(a + b). Ex.: x² - 9 = (x - 3)(x + 3).\n2) **Trinômio quadrado perfeito:** a² + 2ab + b² = (a + b)² (ou com sinal de menos no meio: (a - b)²).\n\nSó podemos cortar termos numa fração quando eles estão **multiplicando** todo o resto — nunca quando estão apenas somando ou subtraindo.",
+      "exemplo": "Simplifique a expressão: (x² - 16) / (x² + 8x + 16), para x ≠ -4.\n\n**Passo 1:** Fatore o numerador (diferença de dois quadrados, pois 16 = 4²):\nx² - 16 = (x - 4)(x + 4)\n**Passo 2:** Fatore o denominador (quadrado perfeito: raiz de x² é x, raiz de 16 é 4, e 2 × x × 4 = 8x):\nx² + 8x + 16 = (x + 4)² = (x + 4)(x + 4)\n**Passo 3:** Reescreva a fração:\n[(x - 4)(x + 4)] / [(x + 4)(x + 4)]\n**Passo 4:** Corte um (x + 4) de cima com um (x + 4) de baixo:\nResultado = **(x - 4) / (x + 4)**.",
+      "errosComuns": [
+        "Cortar o x² de cima com o x² de baixo diretamente quando há soma ou subtração (isso é proibido na matemática!).",
+        "Achar que (x + 4)² é igual a x² + 16, esquecendo o termo do meio (2 × x × 4 = 8x)."
+      ],
+      "dica": "Viu **x² menos um número com raiz exata** (4, 9, 16, 25...)? Na hora transforme em **(x - raiz)(x + raiz)**."
+    },
+    "Unidades de medida e conversões": {
+      "conceito": "Muitas questões de matemática são simples na conta, mas têm uma armadilha: misturam **unidades diferentes** (metros com centímetros, horas com segundos, m³ com litros). Antes de calcular, tudo precisa falar a mesma língua.\n\nAs conversões que mais caem em concurso são:\n- **Comprimento:** 1 km = 1.000 m | 1 m = 100 cm\n- **Tempo:** 1 hora = 60 minutos = 3.600 segundos | 1 minuto = 60 segundos\n- **Volume e capacidade:** **1 m³ = 1.000 litros** | **1 litro = 1.000 mL = 1.000 cm³**\n- **Área rural:** 1 hectare (ha) = 10.000 m²\n- **Velocidade:** para passar de km/h para m/s, **divida por 3,6**; de m/s para km/h, **multiplique por 3,6**.",
+      "exemplo": "Uma caixa d'água em formato de bloco mede 2 m de comprimento, 1,5 m de largura e 1 m de altura. Quantos litros cabem nela?\n\n**Passo 1:** Calcule o volume multiplicando as três medidas (todas já estão em metros):\nVolume = 2 × 1,5 × 1 = **3 m³**.\n**Passo 2:** Converta metros cúbicos para litros (cada 1 m³ vale 1.000 litros):\n3 × 1.000 = **3.000 litros**.",
+      "errosComuns": [
+        "Multiplicar ou dividir por 100 em vez de 1.000 na hora de converter m³ ou cm³ para litros.",
+        "Tratar 1 hora e 30 minutos como 1,30 hora (o certo é 1,5 hora, pois 30 minutos é metade de 60).",
+        "Esquecer de converter km para metros ou minutos para segundos antes de dividir na velocidade média."
+      ],
+      "dica": "Decore este trio de ouro: **1 m³ = 1.000 L**, **1 L = 1.000 cm³** e **km/h ÷ 3,6 = m/s**."
+    },
+    "Geometria plana (perímetro, área e Pitágoras)": {
+      "conceito": "**Perímetro** é o contorno da figura (como passar arame ou muro em volta): basta **somar todos os lados**. **Área** é o espaço de dentro (como colocar piso ou grama).\n\nPrincipais fórmulas de área:\n- **Retângulo:** base × altura\n- **Quadrado:** lado × lado (L²)\n- **Triângulo:** (base × altura) / 2\n- **Trapézio:** [(Base maior + base menor) × altura] / 2\n- **Círculo:** π × r² (e o comprimento/contorno do círculo é 2 × π × r, com π ≈ 3,14).\n\nJá o **Teorema de Pitágoras** vale para qualquer triângulo retângulo (com canto de 90°, incluindo a diagonal de um retângulo): **hipotenusa² = cateto1² + cateto2²**, onde a hipotenusa é sempre o maior lado (oposto ao canto reto).",
+      "exemplo": "Um terreno retangular mede 6 m de largura por 8 m de comprimento. Qual é o perímetro, a área e o tamanho da diagonal?\n\n**Passo 1 (Perímetro):** Some os 4 lados:\n6 + 6 + 8 + 8 = **28 m**.\n**Passo 2 (Área):** Multiplique base pela altura:\n6 × 8 = **48 m²**.\n**Passo 3 (Diagonal com Pitágoras):** A diagonal é a hipotenusa (d):\nd² = 6² + 8²\nd² = 36 + 64 = 100\nd = √100 = **10 m**.",
+      "errosComuns": [
+        "Confundir perímetro (soma dos lados) com área (multiplicação).",
+        "No círculo, usar o diâmetro inteiro no lugar do raio (o raio é sempre a **metade** do diâmetro).",
+        "Colocar um cateto no lugar da hipotenusa na fórmula de Pitágoras.",
+        "Esquecer de multiplicar o perímetro pela quantidade de voltas quando a questão fala em 'cercar com 4 voltas de arame'."
+      ],
+      "dica": "Triângulo famoso de Pitágoras: **3, 4 e 5** (e seus múltiplos como 6-8-10, 15-20-25, 30-40-50). Se vir dois desses números, você já sabe o terceiro de cabeça!"
+    },
+    "Média aritmética e ponderada": {
+      "conceito": "A **média aritmética simples** é a distribuição justa de valores: você **soma tudo e divide pela quantidade de elementos**. Por exemplo, a média de 6 e 8 é (6 + 8) / 2 = 7.\n\nA **média ponderada** é usada quando cada item tem uma importância diferente, chamada de **peso** (como notas de concurso onde Português tem peso 2 e Matemática tem peso 3). Nesse caso, você **multiplica cada valor pelo seu peso**, soma esses resultados e divide pela **soma dos pesos**.\n\nUma jogada muito comum em prova é dar a média e pedir um valor que falta. Lembre-se: **Soma total = Média × Quantidade**.",
+      "exemplo": "Um candidato tirou nota 6,0 em Português (peso 2) e nota 9,0 em Matemática (peso 3). Qual foi sua média ponderada?\n\n**Passo 1:** Multiplique cada nota pelo seu peso:\nPortuguês: 6,0 × 2 = 12\nMatemática: 9,0 × 3 = 27\n**Passo 2:** Some esses resultados:\n12 + 27 = 39.\n**Passo 3:** Some os pesos:\n2 + 3 = 5.\n**Passo 4:** Divida a soma dos produtos pela soma dos pesos:\n39 / 5 = **7,8**.",
+      "errosComuns": [
+        "Na média ponderada, dividir pela quantidade de provas (2) em vez de dividir pela **soma dos pesos** (5).",
+        "Quando entra uma nova pessoa no grupo, tentar calcular a média das médias sem antes achar a soma total."
+      ],
+      "dica": "Média ponderada = **multiplica pelos pesos, soma tudo e divide pela soma dos pesos**."
+    },
+    "Mediana e moda": {
+      "conceito": "**Moda** e **Mediana** são formas de resumir uma lista de números, assim como a média, mas cada uma olha para um detalhe diferente.\n\n- **Moda:** é o valor que está 'na moda', ou seja, o número que **mais se repete** na lista.\n- **Mediana:** é o valor que fica exatamente **no meio** da lista — mas ATENÇÃO: só vale depois de colocar todos os números em **ordem crescente** (do menor para o maior).\n\nSe a lista tiver uma quantidade **ímpar** de números, a mediana é exatamente o número central. Se tiver uma quantidade **par**, sobram dois números no meio: a mediana será a média aritmética desses dois.",
+      "exemplo": "Considere as notas de 6 alunos: 5, 8, 6, 8, 9, 4. Qual é a moda e qual é a mediana?\n\n**Passo 1:** Coloque os números em ordem crescente:\n4, 5, 6, 8, 8, 9.\n**Passo 2 (Moda):** O número que mais aparece é o **8** (aparece duas vezes).\n**Passo 3 (Mediana):** Como são 6 números (quantidade par), pegue os dois do meio (3º e 4º números): **6 e 8**.\n**Passo 4:** Faça a média entre eles:\n(6 + 8) / 2 = 14 / 2 = **7**.",
+      "errosComuns": [
+        "Pegar o número do meio da lista **sem colocar em ordem crescente** antes (erro número 1 em provas!).",
+        "Quando há quantidade par de elementos, escolher apenas um dos dois valores centrais em vez de fazer a média entre eles.",
+        "Confundir moda (quem mais repete) com o maior número da lista."
+      ],
+      "dica": "**Moda** = o que mais aparece (como roupa na moda). **Mediana** = o do **meio** depois de **ordenar**!"
+    },
+    "Função do 1º grau": {
+      "conceito": "Uma **função do 1º grau** (ou função afim) tem a cara **f(x) = ax + b** (ou y = ax + b). Ela representa situações com um valor fixo mais um valor que varia por unidade (como corrida de aplicativo: bandeirada fixa + preço por quilômetro).\n\nNo gráfico, essa função sempre forma uma **linha reta**:\n- O número **a** (que multiplica o x) define a inclinação: se **a > 0**, a reta sobe (**crescente**); se **a < 0**, a reta desce (**decrescente**).\n- O número **b** (que fica sozinho) é exatamente o ponto onde a reta corta o eixo vertical (**eixo y**), ou seja, é sempre igual a **f(0)**.",
+      "exemplo": "Uma corrida de aplicativo cobra R$ 5,00 fixos mais R$ 2,00 por quilômetro rodado, seguindo a função f(x) = 2x + 5. Quanto custa uma corrida de 8 km?\n\n**Passo 1:** Identifique que x = 8 (quilômetros).\n**Passo 2:** Substitua x por 8 na função:\nf(8) = 2 × 8 + 5\n**Passo 3:** Resolva primeiro a multiplicação:\nf(8) = 16 + 5 = **R$ 21,00**.\n(Note também que a = 2 > 0, então o preço cresce; e b = 5 > 0, então o gráfico corta o eixo y no ponto 5.)",
+      "errosComuns": [
+        "Trocar quem é 'a' e quem é 'b' quando a função aparece fora de ordem (ex.: y = 5 - 3x tem a = -3 e b = 5).",
+        "Esquecer que f(0) sempre entrega o valor de 'b' direto.",
+        "Errar o sinal ao substituir um número negativo em x (como f(-1))."
+      ],
+      "dica": "**'a'** manda na subida/descida (+ sobe, - desce). **'b'** é o ponto onde a reta **b**ate no eixo Y!"
+    },
+    "Divisão proporcional": {
+      "conceito": "A **divisão diretamente proporcional** serve para repartir um valor (como um prêmio, lucro ou despesa) de forma justa conforme o esforço, tempo ou investimento de cada pessoa: quem contribuiu mais, recebe mais.\n\nO jeito mais fácil de resolver sem decorar fórmulas complicadas é o **método das partes (ou constante k)**:\n1) Some todos os números proporcionais para saber quantas 'fatias' existem ao todo.\n2) Divida o valor total por essa soma para descobrir quanto vale **1 fatia (k)**.\n3) Multiplique o valor de 1 fatia pela quantidade de fatias de quem a questão perguntou.",
+      "exemplo": "Um bônus de R$ 1.000,00 será dividido de forma diretamente proporcional entre dois funcionários: Ana trabalhou 2 dias e Bruno trabalhou 3 dias. Quanto cada um recebe?\n\n**Passo 1:** Some as partes proporcionais:\n2 + 3 = 5 partes no total.\n**Passo 2:** Descubra quanto vale cada parte:\n1.000 ÷ 5 = **R$ 200,00 por parte**.\n**Passo 3:** Multiplique pelas partes de cada um:\n- Ana (2 partes): 2 × 200 = **R$ 400,00**.\n- Bruno (3 partes): 3 × 200 = **R$ 600,00**.",
+      "errosComuns": [
+        "Dividir o valor igualmente entre as pessoas ignorando a proporção.",
+        "Encontrar o valor de 1 parte (k) e marcar como resposta final sem multiplicar pela parte da pessoa pedida.",
+        "Responder o valor da pessoa errada (ex.: o enunciado pediu quem trabalhou mais e você calculou quem trabalhou menos)."
+      ],
+      "dica": "**Soma as partes, divide o total para achar 1 parte, e multiplica pelo que a pergunta quer!**"
+    }
+  },
+  "Língua Portuguesa": {
+    "Interpretação de texto": {
+      "conceito": "**Interpretar um texto** não é apenas ler as palavras ao pé da letra, mas entender a **ideia central**, a intenção do autor e o que está nas entrelinhas. Em provas do IBGE, caem muito frases curtas, provérbios, citações e pensamentos com **metáforas** (comparações escondidas).\n\nQuando um provérbio fala de 'rosas e espinhos' ou 'águas passadas', ele nunca está dando aula de jardinagem ou hidráulica: ele usa uma imagem do cotidiano para passar uma **lição humana ou moral**.\n\nPara acertar sempre, pergunte-se: 'Qual é o contraste que essa frase faz?' (ex.: pensar vs. fazer; juventude vs. experiência) e elimine alternativas que exageram (palavras como 'nunca', 'sempre', 'impossível') ou que fogem do texto.",
+      "exemplo": "Considere o ditado: 'Não adianta chorar sobre o leite derramado.' Qual é o sentido dessa frase?\n\n**Passo 1:** Descarte o sentido literal (não é uma regra sobre laticínios ou limpeza de cozinha).\n**Passo 2:** Traduza a metáfora:\n- 'Leite derramado' = um erro ou prejuízo que já aconteceu e não tem volta.\n- 'Não adianta chorar' = lamentar-se não resolve o problema.\n**Passo 3:** Conclusão: a frase significa que **não vale a pena perder tempo lamentando erros passados que não podem mais ser desfeitos**.",
+      "errosComuns": [
+        "Escolher alternativas que levam a metáfora ao pé da letra (interpretação literal demais).",
+        "Extrapolação: marcar uma frase que parece verdadeira na vida real, mas que o texto não disse nem sugeriu.",
+        "Cair em alternativas com palavras radicais ('todos', 'jamais', 'exclusivamente') que distorcem o texto."
+      ],
+      "dica": "Em ditados e frases curtas, **risque logo qualquer alternativa literal** e procure a lição de vida por trás da imagem."
+    },
+    "Ortografia": {
+      "conceito": "**Ortografia** é a escrita correta das palavras segundo o Acordo Ortográfico oficial. Em concursos, as bancas adoram cobrar quatro pontos específicos:\n1) O dígrafo **SC** (palavras em que o 's' quase não se ouve na fala, como *adolescente, piscina, nascer, rescisão*).\n2) A troca entre **S, SS, Ç e Z** (ex.: verbos vindos de palavras com 's' mantêm o 's': *análise -> analisar*, *paralisia -> paralisar*).\n3) O uso de **X ou CH** (*enxergar, mexerica* com X; *piche* com CH).\n4) O uso do **hífen** com prefixos: usa-se hífen quando a segunda palavra começa com **H** (*anti-higiênico*) ou com **letra igual** à que termina o prefixo (*micro-ondas*). Letras diferentes **juntam sem hífen** (*autoescola, infraestrutura*), e se a segunda palavra começar com **R ou S**, dobra-se a letra (*antissocial*).",
+      "exemplo": "Qual a forma correta: 'auto-retrato', 'autorretrato' ou 'auto retrato'?\n\n**Passo 1:** Separe o prefixo ('auto', termina com vogal O) e a segunda palavra ('retrato', começa com R).\n**Passo 2:** Aplique a regra do hífen: as letras são diferentes (O e R), então **não usa hífen**.\n**Passo 3:** Como a segunda palavra começa com R e fica entre vogais, dobramos o R para manter o som forte.\n**Resultado:** **autorretrato**.",
+      "errosComuns": [
+        "Escrever 'paralizar' ou 'analizar' com Z (ambas vêm de palavras com S: paralisia e análise).",
+        "Engolir a letra S em palavras com SC (como 'picina', 'nace', 'adolecente').",
+        "Usar hífen quando as vogais são diferentes (escrever 'auto-escola' ou 'infra-estrutura', que perderam o hífen)."
+      ],
+      "dica": "Regra do hífen nos prefixos: **os iguais se separam** (micro-ondas), **os diferentes se atraem** (autoescola) e **com H sempre tem hífen** (anti-higiênico)."
+    },
+    "Formação de palavras (prefixos e sufixos)": {
+      "conceito": "Muitas palavras nascem a partir de outras quando colamos um pedacinho no começo (**prefixo**) ou no final (**sufixo**). O detalhe que cai em prova é que **o mesmo pedacinho pode ter sentidos diferentes** dependendo da palavra.\n\nPor exemplo, o prefixo **in-/im-/i-** pode significar **negação** (*infeliz* = não feliz) ou **movimento para dentro** (*injetar* = jogar para dentro). Já o sufixo **-ada** pode indicar **golpe** (*martelada*), **alimento** (*goiabada*), **grupo/coletivo** (*criançada*) ou **ação** (*caminhada*).\n\nPara acertar essas questões, não precisa decorar listas gigantes: basta traduzir o significado de cada palavra da alternativa com suas próprias palavras e ver quais duas têm a mesma ideia.",
+      "exemplo": "Em qual par o prefixo 'des-' tem o mesmo sentido de **negação/contrário**: (A) desleal / desfazer ou (B) descer / desleal?\n\n**Passo 1:** Analise cada palavra:\n- *desleal* = que NÃO é leal (negação/contrário).\n- *desfazer* = fazer o contrário de fazer (ação contrária/negação).\n- *descer* = aqui 'des-' nem é prefixo (não existe o verbo 'cer'); é parte da palavra.\n**Passo 2:** Portanto, o par correto é **(A) desleal / desfazer**.",
+      "errosComuns": [
+        "Achar que todo 'in-/im-' significa negação (esquecendo verbos como *importar, imigrar, injetar*, que indicam entrar).",
+        "Misturar o sentido do sufixo '-ada' em palavras parecidas (ex.: *limonada* é bebida, *pauladas* é golpe, *garotada* é grupo)."
+      ],
+      "dica": "Substitua o prefixo ou sufixo por uma frase curta na mente ('ato de...', 'golpe de...', 'não...') e veja se **as duas palavras combinam**."
+    },
+    "Efeitos de sentido (paradoxo, ironia e humor)": {
+      "conceito": "Autores, charges e tirinhas usam recursos criativos para fazer rir ou provocar reflexão. Os três campeões de prova são:\n- **Paradoxo:** uma contradição lógica, duas ideias que se chocam e parecem impossíveis juntas (ex.: querer viver muitos anos sem querer ficar velho).\n- **Antítese:** aproximação de palavras com sentidos opostos para criar contraste (ex.: *sábio* e *ignorante*; *luz* e *escuridão*).\n- **Ironia:** dizer o contrário do que realmente se pensa (ou distorcer um fato de propósito) para fazer uma crítica ou gerar humor.\n\nNo humor de charges e frases irônicas, a graça quase sempre vem da **quebra de expectativa** ou da exposição de um defeito humano.",
+      "exemplo": "Um vendedor diz sobre um celular que trava o tempo todo: 'Esse aparelho é ótimo para quem quer praticar a paciência.' Qual é o efeito de sentido usado?\n\n**Passo 1:** Repare que ele elogia ('é ótimo'), mas o motivo ('praticar a paciência') mostra que o aparelho na verdade é lento e ruim.\n**Passo 2:** Ele disse algo positivo querendo criticar um defeito.\n**Resultado:** Há **ironia** (com efeito de humor crítico).",
+      "errosComuns": [
+        "Confundir **antítese** (apenas palavras opostas, como dia e noite) com **paradoxo** (uma ideia que se contradiz logicamente).",
+        "Levar uma fala irônica a sério, marcando que o personagem está sendo otimista ou sincero."
+      ],
+      "dica": "**Antítese** = palavras opostas. **Paradoxo** = ideia absurda/contraditória. **Ironia** = crítica disfarçada de elogio ou brincadeira."
+    },
+    "Função sintática dos termos": {
+      "conceito": "**Análise sintática** é entender qual papel cada pedaço desempenha dentro da frase (quem faz a ação, o que sofre a ação, como a ação acontece).\n\nOs termos que mais caem na prova são:\n- **Sujeito:** de quem ou do que o verbo fala. Atenção à voz passiva com 'se' (*Divulgaram-se os dados* = *Os dados foram divulgados* -> 'os dados' é **sujeito paciente**, não objeto!).\n- **Adjunto adverbial:** indica uma circunstância do verbo (tempo, lugar, **modo**, como *falou com entusiasmo* = falou entusiasticamente).\n- **Predicativo do objeto:** é uma característica/qualidade dada ao objeto pelo sujeito (ex.: *O chefe achou a ideia **ótima*** -> 'ótima' qualifica o objeto 'a ideia').",
+      "exemplo": "Na frase 'O juiz julgou improcedente o pedido', qual é a função de 'improcedente'?\n\n**Passo 1:** Ache o verbo ('julgou') e o sujeito ('O juiz').\n**Passo 2:** Pergunte ao verbo: julgou o quê? Resposta: 'o pedido' (objeto direto).\n**Passo 3:** A palavra 'improcedente' é uma qualidade atribuída a quem? Ao 'pedido' (o objeto), no momento do julgamento.\n**Resultado:** 'Improcedente' é **predicativo do objeto**.",
+      "errosComuns": [
+        "Achar que tudo o que vem depois do verbo é objeto direto (esquecendo o sujeito paciente na voz passiva com 'se').",
+        "Confundir predicativo do sujeito (qualidade do sujeito) com predicativo do objeto (qualidade do objeto).",
+        "Confundir adjunto adverbial de modo ('com calma') com objeto indireto."
+      ],
+      "dica": "Viu verbo + **SE** (ex.: *Alugam-se casas*)? Tente reescrever com 'foram/são' (*Casas são alugadas*). Se fizer sentido, o termo é **sujeito paciente**!"
+    },
+    "Crase": {
+      "conceito": "A **crase (à)** é apenas a fusão de dois 'a's: a preposição **a** (pedida pelo verbo ou nome anterior) + o artigo feminino **a** (que acompanha a palavra feminina seguinte). Por exemplo: quem entrega, entrega algo **a** alguém + **a** diretora = **à diretora**.\n\nO teste mais famoso e infalível é **trocar a palavra feminina por uma masculina parecida**. Se na frase masculina aparecer **'ao'**, na feminina tem **crase (à)**. Se aparecer apenas 'a' ou 'o', não tem crase.\n\nTambém guarde as **proibições absolutas** (nunca use crase): antes de **verbo**, antes de **palavra masculina**, antes de **pronomes indefinidos/de tratamento** (*toda, qualquer, Vossa Senhoria*), entre **palavras repetidas** (*passo a passo*) e no 'a' singular antes de palavra no plural.",
+      "exemplo": "Tem crase em 'O aluno obedeceu ___ professora'?\n\n**Passo 1:** Troque 'professora' por uma palavra masculina: 'professor'.\n**Passo 2:** Leia a frase: 'O aluno obedeceu **ao** professor.'\n**Passo 3:** Como apareceu **'ao'**, a crase é obrigatória!\n**Resultado:** 'O aluno obedeceu **à** professora.'",
+      "errosComuns": [
+        "Colocar crase antes de verbo ('começou à falar' está errado).",
+        "Colocar crase antes de 'qualquer', 'toda' ou 'uma' ('à todas as pessoas' está errado).",
+        "Usar crase em 'de segunda à sexta' (se tem só 'de' sem artigo, o par é só 'a', sem crase: *de segunda a sexta*; só tem crase em *da segunda à sexta*).",
+        "Usar crase depois da preposição 'para' ('para às 15h' está errado; o certo é *para as 15h*)."
+      ],
+      "dica": "Troque a palavra feminina por uma masculina: **se der AO, tem crase (À)**! E lembre: **diante de verbo e masculino, crase é crime**."
+    },
+    "Acentuação gráfica": {
+      "conceito": "O acento gráfico marca a sílaba mais forte (tônica) de certas palavras. As regras mais cobradas são:\n- **Proparoxítonas** (antepenúltima sílaba forte): **TODAS** têm acento (*público, técnico, árvore*).\n- **Oxítonas** (última sílaba forte): acentuam-se as terminadas em **A, E, O, EM** (e plurais), como *café, também, armazém*.\n- **Paroxítonas** (penúltima sílaba forte): acentuam-se as que terminam em **R, X, N, L, I(s), US, UM/UNS, ÃO(s), Ã(s), PS, ditongo** (ex.: *fêmur, látex, tórax, hífen, íons*). Não acentue paroxítonas terminadas em A, E, O, EM (por isso *item* não tem acento!).\n- **Hiatos I e U:** acentuam-se quando o **i** ou **u** fica sozinho na sílaba (ou com 's') formando hiato com a vogal anterior (*sa-ú-de, sa-í-da, pa-ís*).\n\nPelo Novo Acordo Ortográfico, perderam o acento os ditongos abertos **ei/oi** em paroxítonas (*ideia, heroico, assembleia, jiboia*) e as vogais dobradas (*voo, enjoo, leem, veem*).",
+      "exemplo": "Por que 'país' tem acento e 'ideia' não tem?\n\n**Passo 1 (país):** Separe as sílabas: pa-**ís**. O 'i' é forte, forma hiato com o 'a' e está seguido apenas de 's'. Pela regra do hiato, **leva acento**.\n**Passo 2 (ideia):** Separe as sílabas: i-**dei**-a. É uma paroxítona com ditongo aberto 'ei'. Pelo Novo Acordo, **não leva mais acento**.",
+      "errosComuns": [
+        "Acentuar 'item' ou 'hifens' (paroxítonas terminadas em -em/-ens não têm acento).",
+        "Acentuar palavras que perderam o acento na reforma: *ideia, assembleia, heroico, voo, enjoo, veem*.",
+        "Achar que 'rubrica' e 'gratuito' são proparoxítonas (a pronúncia correta é paroxítona: ru-BRI-ca e gra-TUI-to, sem acento)."
+      ],
+      "dica": "Proparoxítona: **todas** acentuadas. Paroxítona: decore o **R-X-N-L** (*fêmur, látex, hífen, fácil*). E lembre: **a ideia da jiboia no voo deu enjoo** (nenhuma tem acento!)."
+    },
+    "Conjunções e orações subordinadas": {
+      "conceito": "**Conjunções** são palavras que ligam duas frases (orações) dando um sentido a essa ligação — como causa, tempo, condição ou contraste. Conhecer o sentido das principais conjunções garante pontos fáceis:\n- **Concessão** (um obstáculo que NÃO impede a ação): *embora, ainda que, mesmo que, apesar de que*.\n- **Proporção** (duas coisas crescem/diminuem juntas): *à medida que, à proporção que, quanto mais... mais*.\n- **Condição:** *se, caso, desde que*.\n\nTambém caem as **orações subordinadas substantivas**, que começam com 'que' ou 'se' e podem ser trocadas pela palavra **ISSO**. Quando a frase antes do 'que' não tem sujeito (ex.: *É importante **que você estude*** -> *ISSO é importante*), ela é **subjetiva** (funciona como sujeito).",
+      "exemplo": "Qual é o sentido da expressão destacada em: '**Mesmo que** chova amanhã, iremos ao parque'?\n\n**Passo 1:** Observe a relação entre as duas ideias: a chuva é um obstáculo, mas **não impede** a ida ao parque.\n**Passo 2:** Tente substituir 'mesmo que' por '**embora**': 'Embora chova amanhã, iremos ao parque.' Faz todo sentido!\n**Resultado:** A locução tem valor de **concessão**.",
+      "errosComuns": [
+        "Confundir **concessão** ('ainda que', 'embora') com **condição** ('se', 'caso').",
+        "Escrever ou confundir 'à medida que' (proporção) com 'na medida em que' (causa).",
+        "Não testar a troca por 'ISSO' nas orações substantivas para descobrir se ela faz papel de sujeito ou de objeto."
+      ],
+      "dica": "Se der para trocar a conjunção por **EMBORA**, é **concessão**. Se a oração com 'que' virar **ISSO** antes do verbo ('ISSO é fundamental'), é **subjetiva**."
+    },
+    "Plural dos substantivos compostos": {
+      "conceito": "Nos **substantivos compostos** (palavras com hífen), nem sempre as duas partes vão para o plural. A regra depende da classe gramatical de cada pedaço:\n- **Vão os DOIS para o plural:** quando os dois são palavras variáveis (substantivo, adjetivo ou numeral). Ex.: *sexta-feira -> sextas-feiras*; *amor-perfeito -> amores-perfeitos*.\n- **Vai só o SEGUNDO para o plural:** quando o primeiro pedaço é **verbo** ou palavra invariável (**advérbio**). Ex.: *guarda-chuva -> guarda-chuvas* ('guarda' vem do verbo guardar); *abaixo-assinado -> abaixo-assinados* ('abaixo' é advérbio).\n- **Vai só o PRIMEIRO:** quando ligados pela preposição 'de' (*pé-de-moleque -> pés-de-moleque*).",
+      "exemplo": "Qual é o plural de 'beija-flor' e 'segunda-feira'?\n\n**Passo 1 (beija-flor):** 'beija' é verbo (não vai para o plural) + 'flor' é substantivo (vai para o plural). Resultado: **beija-flores**.\n**Passo 2 (segunda-feira):** 'segunda' é numeral (variável) + 'feira' é substantivo (variável). Ambos vão para o plural. Resultado: **segundas-feiras**.",
+      "errosComuns": [
+        "Colocar verbo no plural (escrever 'guardas-chuvas' ou 'beijas-flores' — verbo nunca ganha 's' assim).",
+        "Colocar advérbio no plural (escrever 'abaixos-assinados' ou 'altos-falantes').",
+        "Esquecer de flexionar os dois elementos nos dias da semana (escrever 'sexta-feiras' em vez de *sextas-feiras*)."
+      ],
+      "dica": "**Verbo e advérbio são preguiçosos: não vão para o plural!** Só substantivo, adjetivo e numeral aceitam o 's'."
+    },
+    "Concordância verbal e nominal": {
+      "conceito": "**Concordância** é fazer as palavras combinarem em singular/plural e masculino/feminino.\n\nNa **concordância verbal**, o verbo combina com o sujeito — mesmo quando o sujeito vem **depois** do verbo (*Restam poucas vagas*). Fique atento a três queridinhos de concurso:\n1) **Haver** (sentido de existir) e **Fazer** (tempo decorrido) **não têm sujeito e ficam sempre no singular**: *Houve problemas*, *Faz dois anos*.\n2) Na voz passiva com **se** (*Alugam-se salas*), o verbo concorda com o sujeito no plural.\n3) Com expressões como **'A maioria dos...'**, o verbo pode ficar no singular **ou** no plural (*A maioria dos alunos passou / passaram*).\n\nNa **concordância nominal**, lembre que **anexo** concorda com o nome (*Seguem anexas as cópias*), **é proibido** só varia se tiver artigo (*É proibido entrada* / *É proibida a entrada*), e **meio/bastante** quando modificam adjetivo não variam (*meio cansada*, *bastante confusos*).",
+      "exemplo": "Corrija a frase: 'Fazem três meses que houveram problemas e seguem anexo as notas.'\n\n**Passo 1:** 'Fazer' indicando tempo fica no singular -> **Faz** três meses.\n**Passo 2:** 'Haver' no sentido de existir fica no singular -> **houve** problemas.\n**Passo 3:** 'Anexo' concorda com 'as notas' (feminino plural) -> seguem **anexas** as notas.\n**Frase correta:** '**Faz** três meses que **houve** problemas e seguem **anexas** as notas.'",
+      "errosComuns": [
+        "Usar 'houveram' no sentido de existir ou 'fazem' para indicar tempo passado.",
+        "Deixar 'Aluga-se apartamentos' no singular (o certo é *Alugam-se apartamentos*, pois 'apartamentos são alugados').",
+        "Variar 'bastante' quando ele equivale a 'muito' ('bastantes confusos' está errado; o certo é *bastante confusos*)."
+      ],
+      "dica": "**Haver (= existir) e Fazer (= tempo) são teimosos: nunca vão para o plural!** E teste o 'bastante' trocando por 'muito': se der 'muitos', usa 'bastantes'; se der 'muito', fica 'bastante'."
+    },
+    "Regência verbal e nominal": {
+      "conceito": "**Regência** é saber se um verbo ou um nome exige (ou proíbe) uma **preposição** (como *a, de, em, com, para*) antes do seu complemento.\n\nAlguns verbos mudam de sentido conforme a preposição — e são os favoritos das bancas:\n- **Assistir:** no sentido de *ver* pede **a** (*assistir ao filme*); no sentido de *ajudar/socorrer* **não** pede preposição (*o médico assistiu o paciente*).\n- **Aspirar** e **Visar:** no sentido de *desejar/almejar* pedem **a** (*aspirar ao cargo*, *visar ao cargo*).\n- **Preferir:** quem prefere, prefere **uma coisa A outra** (nunca use 'mais... do que').\n- **Implicar** (acarretar): **não** usa 'em' (*implica mudanças*, e não 'implica em mudanças').\n- **Esquecer/Lembrar:** sem 'se', não usa 'de' (*Esqueci o prazo*); com 'se', usa 'de' (*Esqueci-me do prazo*).\n\nAtenção também ao pronome relativo **que**: se o verbo pedir preposição, ela vem **antes** do 'que' (*O cargo **a que** aspiramos*).",
+      "exemplo": "Corrija a frase: 'Prefiro mais café do que chá, e essa escolha implica em mais energia.'\n\n**Passo 1:** O verbo 'preferir' rejeita 'mais' e 'do que'; ele pede a preposição **a** -> 'Prefiro café **a** chá'.\n**Passo 2:** O verbo 'implicar' (no sentido de causar/acarretar) não usa a preposição 'em' -> 'implica mais energia'.\n**Frase correta:** 'Prefiro café **a** chá, e essa escolha **implica** mais energia.'",
+      "errosComuns": [
+        "Escrever 'implica em', 'preferir mais... do que' ou 'esqueci do livro' (na norma-padrão, os três estão errados).",
+        "Esquecer de jogar a preposição para antes do 'que' (escrever 'o filme que assisti' em vez de *o filme **a que** assisti*).",
+        "Confundir 'assistir' (ver -> pede 'a') com 'assistir' (socorrer -> sem preposição)."
+      ],
+      "dica": "**Preferir** é ciumento: não aceita 'mais', nem 'muito', nem 'do que' — só aceita **A** (*prefiro X a Y*)."
+    },
+    "Pontuação": {
+      "conceito": "A **vírgula** não serve para marcar onde você respira, mas para organizar a estrutura lógica da frase. A regra número 1 de todas as provas é uma proibição: **NUNCA separe o sujeito do verbo, nem o verbo do seu complemento**, com uma única vírgula.\n\nOnde a vírgula **deve** ser usada?\n1) Para isolar **orações ou termos deslocados** para o início da frase (como tempo, lugar ou finalidade: *Para evitar erros, revisamos tudo*).\n2) Para isolar **explicações no meio da frase** (sempre com **duas** vírgulas — uma para abrir e outra para fechar, como parênteses: *Os alunos, que estudaram muito, passaram*).\n3) Para separar itens de uma lista.",
+      "exemplo": "Qual frase está pontuada corretamente?\n(A) Os técnicos, consertaram o servidor ontem.\n(B) Ontem, os técnicos consertaram o servidor.\n\n**Passo 1:** Em (A), a vírgula separa o sujeito ('Os técnicos') do verbo ('consertaram'). **Errado!**\n**Passo 2:** Em (B), a palavra 'Ontem' (adjunto adverbial de tempo) foi deslocada para o começo da frase e separada por vírgula. **Correto!**",
+      "errosComuns": [
+        "Colocar uma vírgula entre o sujeito e o verbo (especialmente quando o sujeito é comprido).",
+        "Abrir uma vírgula no meio da frase para explicar algo e esquecer de colocar a segunda vírgula para fechar.",
+        "Separar o verbo do seu objeto direto ('A equipe realizou, uma cópia')."
+      ],
+      "dica": "Ache o **sujeito** e o **verbo**: se houver **uma única vírgula** separando os dois, a alternativa está **ERRADA**!"
+    },
+    "Sentido denotativo e conotativo": {
+      "conceito": "Uma mesma palavra pode ser usada de duas formas:\n- **Sentido denotativo (literal):** é o sentido real, de dicionário (*A bomba explodiu no terreno*).\n- **Sentido conotativo (figurado):** é o sentido criativo, simbólico ou metafórico (*A notícia caiu como uma bomba* = causou choque).\n\nNesse mesmo assunto, as provas também cobram **parônimos** (palavras muito parecidas na escrita, mas com sentidos diferentes), como:\n- **Retificar** (corrigir) vs. **Ratificar** (confirmar)\n- **Discrição** (ser discreto) vs. **Descrição** (descrever algo)\n- **Mandado** (ordem judicial) vs. **Mandato** (período de cargo político)\n- **Flagrante** (no ato) vs. **Fragrante** (perfumado)\n- **Vultoso** (enorme, de grande valor) vs. **Vultuoso** (inchado).",
+      "exemplo": "Classifique a palavra 'coração' nas duas frases:\n1) O médico examinou o coração do paciente.\n2) Ela tem um coração de ouro.\n\n**Passo 1:** Na frase 1, 'coração' é o órgão do corpo mesmo -> sentido **denotativo (real)**.\n**Passo 2:** Na frase 2, ninguém tem um órgão feito de metal; significa que ela é muito bondosa -> sentido **conotativo (figurado)**.",
+      "errosComuns": [
+        "Trocar denotativo por conotativo na hora de marcar a alternativa.",
+        "Confundir *retificar* (corrigir) com *ratificar* (confirmar).",
+        "Escrever 'mandato de prisão' (o certo é *mandado*) ou 'fragrante delito' (o certo é *flagrante*)."
+      ],
+      "dica": "**D**enotativo = **D**icionário (real). **C**onotativo = **C**riativo (figurado). E **RE**tificar = deixar **RE**to (corrigir)."
+    },
+    "Clareza e construção textual": {
+      "conceito": "Um texto claro é aquele que o leitor entende de primeira, sem ficar em dúvida sobre o que o autor quis dizer. Quando a frase permite **mais de uma interpretação**, temos o problema chamado **ambiguidade** (duplo sentido).\n\nO maior causador de ambiguidade em provas é o uso solto dos pronomes possessivos **seu/sua** quando há duas pessoas na frase. Por exemplo: *'Pedro disse a Lucas que sua moto quebrou.'* A moto é de Pedro ou de Lucas? Não dá para saber!\n\nOutros problemas de clareza incluem o **pleonasmo vicioso** (repetição desnecessária, como *subir para cima* ou *elo de ligação*) e a ordem confusa das palavras.",
+      "exemplo": "Identifique o problema na frase: 'A gerente avisou a funcionária que seu relatório estava pronto.'\n\n**Passo 1:** Pergunte: de quem é o relatório? Pode ser da gerente ou pode ser da funcionária.\n**Passo 2:** Como a palavra 'seu' gera duplo sentido, o problema é **ambiguidade**.\n**Como corrigir:** Troque 'seu' por 'o relatório dela' (se for da funcionária) ou 'o próprio relatório' (se for da gerente).",
+      "errosComuns": [
+        "Não perceber o duplo sentido causado por 'seu/sua' porque a frase parece gramaticalmente correta.",
+        "Confundir ambiguidade (duplo sentido) com pleonasmo (repetição de ideia)."
+      ],
+      "dica": "Viu **seu/sua** numa frase com **duas pessoas**? Desconfie na hora: quase sempre é **ambiguidade**!"
+    },
+    "Classes de palavras": {
+      "conceito": "**Classes de palavras** são os grupos em que dividimos todas as palavras da língua (substantivo, adjetivo, verbo, advérbio, pronome, conjunção, preposição...).\n\nEm provas de concurso, o campeão disparado de questões é a palavra **'QUE'**, porque ela muda de classe conforme a frase. Os dois papéis principais são:\n1) **Pronome relativo:** retoma uma palavra (substantivo) que veio logo antes. Dá para trocar por **o qual / a qual / os quais / as quais**.\n2) **Conjunção integrante:** liga uma frase a um verbo ou nome, e a frase inteira do 'que' pode ser trocada por **ISSO** (não dá para trocar por 'o qual').",
+      "exemplo": "Classifique a palavra 'que' em: 'O livro **que** comprei ontem é ótimo.'\n\n**Passo 1:** Tente trocar 'que' por 'o qual': 'O livro **o qual** comprei ontem é ótimo.'\n**Passo 2:** Fez sentido perfeito e retoma o substantivo 'livro'.\n**Resultado:** É um **pronome relativo**.",
+      "errosComuns": [
+        "Confundir o 'que' pronome relativo (troca por 'o qual') com o 'que' conjunção integrante (troca a oração por 'ISSO').",
+        "Esquecer que o mesmo vocábulo pode mudar de classe dependendo da frase onde está."
+      ],
+      "dica": "Teste do **QUE**: trocou por **o qual / a qual** = **pronome relativo**. Trocou a frase toda por **ISSO** = **conjunção integrante**."
+    },
+    "Flexão verbal": {
+      "conceito": "**Flexão verbal** é conjugar o verbo corretamente no tempo e na pessoa certos. A grande armadilha das provas está nos **verbos derivados** de **VER, VIR, TER e PÔR**.\n\nNo dia a dia, muita gente fala errado, mas na norma-padrão o verbo derivado **copia exatamente a conjugação do verbo-mãe**:\n- Derivados de **TER** (*manter, conter, reter, deter*): se eles **tiverem** -> se eles **mantiverem** (nunca 'manterem').\n- Derivados de **VER** (*rever, prever*): se você **vir** -> se você **revir** (nunca 'rever').\n- Derivados de **VIR** (*intervir, convir, provir*): se eles **viessem** -> se eles **interviessem** (nunca 'intervissem').\n- Derivados de **PÔR** (*propor, repor, compor, dispor*): quando ele **puser** -> quando ele **propuser / repuser** (nunca 'propor / repor').",
+      "exemplo": "Complete corretamente: 'Quando o diretor ___ (propor) o acordo e os funcionários ___ (manter) o combinado, tudo dará certo.'\n\n**Passo 1:** 'Propor' vem de **PÔR**. Como fica 'pôr'? 'Quando ele **puser**'. Então: **propuser**.\n**Passo 2:** 'Manter' vem de **TER**. Como fica 'ter'? 'Quando eles **tiverem**'. Então: **mantiverem**.\n**Resultado:** 'Quando o diretor **propuser** o acordo e os funcionários **mantiverem** o combinado...'",
+      "errosComuns": [
+        "Usar o infinitivo no lugar do futuro do subjuntivo: 'se você rever' (certo: *revir*), 'quando ele propor' (certo: *propuser*), 'se eles manterem' (certo: *mantiverem*).",
+        "Confundir 'intervir' (derivado de VIR -> *interveio, interviessem*) com verbos regulares ('interviu' e 'intervissem' não existem!)."
+      ],
+      "dica": "Corte o prefixo e conjugue o **verbo-mãe** (ter, ver, vir, pôr), depois cole o prefixo de volta: **tiverem -> mantiverem**, **puser -> propuser**, **vir -> revir**!"
+    }
+  }
+}
