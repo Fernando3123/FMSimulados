@@ -31,16 +31,6 @@
       ],
       "dica": "Viu a frase **'do restante'**? Pare, subtraia o que já foi gasto e só depois calcule a nova fração sobre o que sobrou."
     },
-    "Regra de três": {
-      "conceito": "A **regra de três** serve para descobrir um valor desconhecido comparando grandezas ligadas entre si (como trabalhadores, horas, dias e produção). Na regra de três **simples**, temos 2 grandezas; na **composta**, temos 3 ou mais.\n\nO segredo de tudo é descobrir se cada grandeza é **diretamente proporcional** ou **inversamente proporcional** em relação à grandeza onde está o X:\n- **Direta:** quando uma aumenta, a outra também aumenta (ex.: mais paredes para pintar = mais dias).\n- **Inversa:** quando uma aumenta, a outra diminui (ex.: mais pintores trabalhando = menos dias).\n\nDepois de montar a tabela, você isola a fração do X de um lado e multiplica todas as outras do outro lado — mantendo na ordem original as diretas e **invertendo de cabeça para baixo** as inversas.",
-      "exemplo": "4 pintores pintam 8 paredes em 3 dias. Quantos dias 2 pintores levarão para pintar 16 paredes?\n\n**Passo 1:** Monte a tabela:\nPintores | Paredes | Dias\n4        | 8       | 3\n2        | 16      | X\n**Passo 2:** Compare cada coluna com **Dias**:\n- Pintores: se diminuo os pintores, preciso de MAIS dias (**inversa** -> inverte para 2/4).\n- Paredes: se aumento as paredes, preciso de MAIS dias (**direta** -> mantém 8/16).\n**Passo 3:** Monte a conta isolando 3/X:\n3 / X = (2 / 4) × (8 / 16)\nSimplificando: 3 / X = (1 / 2) × (1 / 2) = 1 / 4\n**Passo 4:** Multiplique cruzado:\nX = 3 × 4 = **12 dias**.",
-      "errosComuns": [
-        "Multiplicar cruzado direto sem verificar se alguma grandeza é inversamente proporcional.",
-        "Comparar as colunas entre si, em vez de comparar todas sempre com a coluna do X.",
-        "Esquecer de inverter a fração das grandezas inversas antes de multiplicar."
-      ],
-      "dica": "Sempre pergunte para cada coluna: 'Se eu AUMENTAR isso, o meu X aumenta ou diminui?'. Se for ao contrário, **inverte a fração**!"
-    },
     "Porcentagem": {
       "conceito": "**Porcentagem** (%) nada mais é do que uma fração dividida por 100. Dizer 20% significa 20 de cada 100 (ou 20/100 = 0,20). Para achar a porcentagem de um valor, basta multiplicar o valor pelo número da porcentagem e dividir por 100.\n\nEm provas, caem muito **aumentos e descontos sucessivos**. O grande segredo aqui é lembrar que cada nova porcentagem incide sobre o **valor atualizado**, e nunca sobre o valor inicial.\n\nQuando o problema não dá um preço inicial (fala apenas em porcentagens), você pode **inventar que o preço inicial é R$ 100,00**. Isso transforma a conta em algo muito mais fácil e visual.",
       "exemplo": "Uma camisa custava R$ 200,00. Ela sofreu um aumento de 10% e, no mês seguinte, teve um desconto de 10%. Qual é o preço final?\n\n**Passo 1:** Calcule o aumento de 10% sobre R$ 200,00:\n10% de 200 = (10 × 200) / 100 = R$ 20,00.\nNovo preço: 200 + 20 = R$ 220,00.\n**Passo 2:** Calcule o desconto de 10% sobre o **novo preço** (R$ 220,00):\n10% de 220 = (10 × 220) / 100 = R$ 22,00.\n**Passo 3:** Subtraia o desconto:\n220 - 22 = **R$ 198,00**.\n(Note que não voltou para R$ 200,00!)",
@@ -51,27 +41,6 @@
       ],
       "dica": "Se o enunciado não der o preço inicial, **chute R$ 100,00**. O resultado final comparado com 100 já te dá a porcentagem exata!"
     },
-    "Juros simples": {
-      "conceito": "**Juros** são o 'aluguel' do dinheiro: o valor extra que você paga num empréstimo ou recebe num investimento. Nos **juros simples**, a taxa incide sempre sobre o valor inicial (o **Capital**), então o juro de cada mês é sempre o mesmo valor fixo.\n\nA fórmula clássica é **J = C × i × t**, onde:\n- **J** = Juros (só o rendimento/acréscimo)\n- **C** = Capital (dinheiro inicial)\n- **i** = taxa de juros (em formato decimal, ou seja, dividida por 100)\n- **t** = tempo\n\nDepois de achar os juros, se a questão pedir o **Montante (M)**, basta somar o capital inicial com os juros: **M = C + J**.",
-      "exemplo": "Um capital de R$ 2.000,00 foi aplicado a juros simples de 2% ao mês durante 1 ano. Qual foi o montante final?\n\n**Passo 1:** Deixe taxa e tempo na mesma unidade:\nTaxa = 2% ao mês = 0,02.\nTempo = 1 ano = **12 meses**.\n**Passo 2:** Aplique a fórmula J = C × i × t:\nJ = 2.000 × 0,02 × 12\nJ = 40 × 12 = **R$ 480,00** (esses são apenas os juros).\n**Passo 3:** Calcule o montante (M = C + J):\nM = 2.000 + 480 = **R$ 2.480,00**.",
-      "errosComuns": [
-        "Misturar taxa mensal com tempo em anos (ou taxa anual com tempo em meses) sem converter antes.",
-        "Calcular os juros (J) e marcar essa resposta quando a questão pediu o **Montante** (M = C + J).",
-        "Esquecer de dividir a taxa por 100 (usar 2 em vez de 0,02)."
-      ],
-      "dica": "Antes de fazer qualquer conta, cheque o casamento: **taxa ao mês pede tempo em meses; taxa ao ano pede tempo em anos**."
-    },
-    "Equação do 2º grau": {
-      "conceito": "Uma **equação do 2º grau** tem a letra elevada ao quadrado (x²) e segue o modelo **ax² + bx + c = 0**. O objetivo é achar as **raízes**, ou seja, os valores de x que tornam a conta igual a zero.\n\nPara resolver, o método mais seguro é a fórmula de **Bhaskara**, em duas etapas:\n1) Calcule o Delta: **Δ = b² - 4 × a × c**\n2) Calcule o x: **x = (-b ± √Δ) / (2 × a)**\n\nTambém existe o atalho de **Soma e Produto** (quando a = 1): dois números que somados dão **-b** e multiplicados dão **c**.",
-      "exemplo": "Encontre as raízes de: x² - 7x + 10 = 0\n\n**Passo 1:** Identifique os coeficientes:\na = 1, b = -7, c = 10.\n**Passo 2:** Calcule o Delta:\nΔ = (-7)² - 4 × 1 × 10\nΔ = 49 - 40 = **9**.\n**Passo 3:** Tire a raiz do Delta: √9 = 3.\n**Passo 4:** Aplique na segunda parte da fórmula (lembrando que -b troca o sinal de -7 para +7):\nx = (7 ± 3) / (2 × 1)\n- Com sinal de mais: x1 = (7 + 3) / 2 = 10 / 2 = **5**\n- Com sinal de menos: x2 = (7 - 3) / 2 = 4 / 2 = **2**\nAs raízes são **2 e 5**.",
-      "errosComuns": [
-        "Esquecer de trocar o sinal do 'b' na fórmula (-b) quando o b já é negativo.",
-        "Deixar o resultado negativo ao elevar b ao quadrado (ex.: fazer (-7)² = -49 em vez de +49).",
-        "Esquecer de igualar a equação a zero antes de identificar a, b e c.",
-        "Achar o valor de x e esquecer de reler o que o enunciado pediu (como 'o dobro desse número')."
-      ],
-      "dica": "Se o número da frente (a) for 1, tente de cabeça antes de Bhaskara: **quais dois números multiplicados dão c e somados dão -b?**"
-    },
     "Equações e sistemas do 1º grau": {
       "conceito": "Uma **equação do 1º grau** é como uma balança equilibrada onde precisamos descobrir um valor desconhecido (x). A regra de ouro é: o que muda de lado no sinal de igual **muda de operação** (o que soma passa subtraindo; o que multiplica passa dividindo).\n\nJá um **sistema do 1º grau** aparece quando há **duas letras desconhecidas** (como carros e motos, ou cadernos e canetas) e duas informações diferentes no texto. Para resolver, você isola uma letra em uma equação e substitui na outra (método da substituição), ou soma/subtrai as equações para eliminar uma letra.\n\nQuando o problema usa palavras como 'ultrapassar' ou 'no mínimo', usamos uma **inequação** (sinais > ou <), resolvida do mesmo jeito que a equação.",
       "exemplo": "Em uma lanchonete, 2 salgados e 1 suco custam R$ 19,00. Já 1 salgado e 1 suco custam R$ 12,00. Qual é o preço de cada um?\n\n**Passo 1:** Monte as duas equações (x = salgado, y = suco):\n(1) 2x + y = 19\n(2) x + y = 12\n**Passo 2:** Isole o y na equação (2):\ny = 12 - x\n**Passo 3:** Substitua esse y na equação (1):\n2x + (12 - x) = 19\nx + 12 = 19\nx = 19 - 12 -> **x = R$ 7,00** (salgado).\n**Passo 4:** Ache o y usando y = 12 - x:\ny = 12 - 7 -> **y = R$ 5,00** (suco).",
@@ -81,15 +50,6 @@
         "Descobrir o valor de uma letra e responder o valor da outra sem perceber."
       ],
       "dica": "Antes de começar a conta, escreva no rascunho o que cada letra significa (ex.: **c = carros, m = motos**). Isso evita responder a variável errada no final."
-    },
-    "Expressões algébricas e fatoração": {
-      "conceito": "**Expressões algébricas** são contas que misturam números e letras. **Fatorar** significa reescrever uma soma ou subtração como uma **multiplicação** de pedaços menores, para poder 'cortar' (simplificar) o que se repete em cima e embaixo de uma fração.\n\nDois modelos clássicos (produtos notáveis) resolvem quase todas as questões de concurso:\n1) **Diferença de dois quadrados:** a² - b² = (a - b)(a + b). Ex.: x² - 9 = (x - 3)(x + 3).\n2) **Trinômio quadrado perfeito:** a² + 2ab + b² = (a + b)² (ou com sinal de menos no meio: (a - b)²).\n\nSó podemos cortar termos numa fração quando eles estão **multiplicando** todo o resto — nunca quando estão apenas somando ou subtraindo.",
-      "exemplo": "Simplifique a expressão: (x² - 16) / (x² + 8x + 16), para x ≠ -4.\n\n**Passo 1:** Fatore o numerador (diferença de dois quadrados, pois 16 = 4²):\nx² - 16 = (x - 4)(x + 4)\n**Passo 2:** Fatore o denominador (quadrado perfeito: raiz de x² é x, raiz de 16 é 4, e 2 × x × 4 = 8x):\nx² + 8x + 16 = (x + 4)² = (x + 4)(x + 4)\n**Passo 3:** Reescreva a fração:\n[(x - 4)(x + 4)] / [(x + 4)(x + 4)]\n**Passo 4:** Corte um (x + 4) de cima com um (x + 4) de baixo:\nResultado = **(x - 4) / (x + 4)**.",
-      "errosComuns": [
-        "Cortar o x² de cima com o x² de baixo diretamente quando há soma ou subtração (isso é proibido na matemática!).",
-        "Achar que (x + 4)² é igual a x² + 16, esquecendo o termo do meio (2 × x × 4 = 8x)."
-      ],
-      "dica": "Viu **x² menos um número com raiz exata** (4, 9, 16, 25...)? Na hora transforme em **(x - raiz)(x + raiz)**."
     },
     "Unidades de medida e conversões": {
       "conceito": "Muitas questões de matemática são simples na conta, mas têm uma armadilha: misturam **unidades diferentes** (metros com centímetros, horas com segundos, m³ com litros). Antes de calcular, tudo precisa falar a mesma língua.\n\nAs conversões que mais caem em concurso são:\n- **Comprimento:** 1 km = 1.000 m | 1 m = 100 cm\n- **Tempo:** 1 hora = 60 minutos = 3.600 segundos | 1 minuto = 60 segundos\n- **Volume e capacidade:** **1 m³ = 1.000 litros** | **1 litro = 1.000 mL = 1.000 cm³**\n- **Área rural:** 1 hectare (ha) = 10.000 m²\n- **Velocidade:** para passar de km/h para m/s, **divida por 3,6**; de m/s para km/h, **multiplique por 3,6**.",
@@ -130,16 +90,6 @@
         "Confundir moda (quem mais repete) com o maior número da lista."
       ],
       "dica": "**Moda** = o que mais aparece (como roupa na moda). **Mediana** = o do **meio** depois de **ordenar**!"
-    },
-    "Função do 1º grau": {
-      "conceito": "Uma **função do 1º grau** (ou função afim) tem a cara **f(x) = ax + b** (ou y = ax + b). Ela representa situações com um valor fixo mais um valor que varia por unidade (como corrida de aplicativo: bandeirada fixa + preço por quilômetro).\n\nNo gráfico, essa função sempre forma uma **linha reta**:\n- O número **a** (que multiplica o x) define a inclinação: se **a > 0**, a reta sobe (**crescente**); se **a < 0**, a reta desce (**decrescente**).\n- O número **b** (que fica sozinho) é exatamente o ponto onde a reta corta o eixo vertical (**eixo y**), ou seja, é sempre igual a **f(0)**.",
-      "exemplo": "Uma corrida de aplicativo cobra R$ 5,00 fixos mais R$ 2,00 por quilômetro rodado, seguindo a função f(x) = 2x + 5. Quanto custa uma corrida de 8 km?\n\n**Passo 1:** Identifique que x = 8 (quilômetros).\n**Passo 2:** Substitua x por 8 na função:\nf(8) = 2 × 8 + 5\n**Passo 3:** Resolva primeiro a multiplicação:\nf(8) = 16 + 5 = **R$ 21,00**.\n(Note também que a = 2 > 0, então o preço cresce; e b = 5 > 0, então o gráfico corta o eixo y no ponto 5.)",
-      "errosComuns": [
-        "Trocar quem é 'a' e quem é 'b' quando a função aparece fora de ordem (ex.: y = 5 - 3x tem a = -3 e b = 5).",
-        "Esquecer que f(0) sempre entrega o valor de 'b' direto.",
-        "Errar o sinal ao substituir um número negativo em x (como f(-1))."
-      ],
-      "dica": "**'a'** manda na subida/descida (+ sobe, - desce). **'b'** é o ponto onde a reta **b**ate no eixo Y!"
     },
     "Divisão proporcional": {
       "conceito": "A **divisão diretamente proporcional** serve para repartir um valor (como um prêmio, lucro ou despesa) de forma justa conforme o esforço, tempo ou investimento de cada pessoa: quem contribuiu mais, recebe mais.\n\nO jeito mais fácil de resolver sem decorar fórmulas complicadas é o **método das partes (ou constante k)**:\n1) Some todos os números proporcionais para saber quantas 'fatias' existem ao todo.\n2) Divida o valor total por essa soma para descobrir quanto vale **1 fatia (k)**.\n3) Multiplique o valor de 1 fatia pela quantidade de fatias de quem a questão perguntou.",
@@ -264,16 +214,6 @@
         "Levar uma fala irônica a sério, marcando que o personagem está sendo otimista ou sincero."
       ],
       "dica": "**Antítese** = palavras opostas. **Paradoxo** = ideia absurda/contraditória. **Ironia** = crítica disfarçada de elogio ou brincadeira."
-    },
-    "Função sintática dos termos": {
-      "conceito": "**Análise sintática** é entender qual papel cada pedaço desempenha dentro da frase (quem faz a ação, o que sofre a ação, como a ação acontece).\n\nOs termos que mais caem na prova são:\n- **Sujeito:** de quem ou do que o verbo fala. Atenção à voz passiva com 'se' (*Divulgaram-se os dados* = *Os dados foram divulgados* -> 'os dados' é **sujeito paciente**, não objeto!).\n- **Adjunto adverbial:** indica uma circunstância do verbo (tempo, lugar, **modo**, como *falou com entusiasmo* = falou entusiasticamente).\n- **Predicativo do objeto:** é uma característica/qualidade dada ao objeto pelo sujeito (ex.: *O chefe achou a ideia **ótima*** -> 'ótima' qualifica o objeto 'a ideia').",
-      "exemplo": "Na frase 'O juiz julgou improcedente o pedido', qual é a função de 'improcedente'?\n\n**Passo 1:** Ache o verbo ('julgou') e o sujeito ('O juiz').\n**Passo 2:** Pergunte ao verbo: julgou o quê? Resposta: 'o pedido' (objeto direto).\n**Passo 3:** A palavra 'improcedente' é uma qualidade atribuída a quem? Ao 'pedido' (o objeto), no momento do julgamento.\n**Resultado:** 'Improcedente' é **predicativo do objeto**.",
-      "errosComuns": [
-        "Achar que tudo o que vem depois do verbo é objeto direto (esquecendo o sujeito paciente na voz passiva com 'se').",
-        "Confundir predicativo do sujeito (qualidade do sujeito) com predicativo do objeto (qualidade do objeto).",
-        "Confundir adjunto adverbial de modo ('com calma') com objeto indireto."
-      ],
-      "dica": "Viu verbo + **SE** (ex.: *Alugam-se casas*)? Tente reescrever com 'foram/são' (*Casas são alugadas*). Se fizer sentido, o termo é **sujeito paciente**!"
     },
     "Crase": {
       "conceito": "A **crase (à)** é apenas a fusão de dois 'a's: a preposição **a** (pedida pelo verbo ou nome anterior) + o artigo feminino **a** (que acompanha a palavra feminina seguinte). Por exemplo: quem entrega, entrega algo **a** alguém + **a** diretora = **à diretora**.\n\nO teste mais famoso e infalível é **trocar a palavra feminina por uma masculina parecida**. Se na frase masculina aparecer **'ao'**, na feminina tem **crase (à)**. Se aparecer apenas 'a' ou 'o', não tem crase.\n\nTambém guarde as **proibições absolutas** (nunca use crase): antes de **verbo**, antes de **palavra masculina**, antes de **pronomes indefinidos/de tratamento** (*toda, qualquer, Vossa Senhoria*), entre **palavras repetidas** (*passo a passo*) e no 'a' singular antes de palavra no plural.",
