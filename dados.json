@@ -2545,6 +2545,1506 @@
           "acertos": 0,
           "minhaAnotacao": "",
           "criadoEm": "2026-11-15T16:33:04.720Z"
+        },
+        {
+          "id": "id-gem-40ace7dabf",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "O IBGE e o Censo Agropecuário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Sobre o cronograma e o histórico do Censo Agropecuário no Brasil, conforme apresentado no material oficial de preparação para o 12º Censo Agropecuário, Florestal e Aquícola, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "A coleta de dados do 12º Censo Agropecuário ocorrerá em 2027, tendo como referência os dados do ano de 2026.",
+            "B": "O primeiro Censo Agropecuário brasileiro foi realizado em 1936, mesmo ano em que o IBGE iniciou suas atividades.",
+            "C": "Entre 1940 e 1985, os Censos Agropecuários ocorreram ininterruptamente em intervalos fixos de cinco anos.",
+            "D": "A coleta do 12º Censo Agropecuário será executada em 2026, tomando como referência a produção registrada em 2025.",
+            "E": "No século XXI, o Brasil realizou três edições do Censo Agropecuário, nos anos de 2000, 2007 e 2017."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: a coleta do 12º Censo Agropecuário, Florestal e Aquícola será realizada em 2027, tendo como referência os dados do ano de 2026. B está errada porque o primeiro Censo Agropecuário ocorreu em 1920, e o IBGE foi fundado em 1936. C está errada porque de 1940 a 1970 a periodicidade foi decenal (a cada dez anos), passando a quinquenal apenas a partir de 1975. D inverte os anos de coleta e referência. E está errada porque no século XXI foram realizados apenas dois Censos Agropecuários (2007 e 2017). Apostila, cap. O 12º Censo Agropecuário, Florestal e Aquícola, p. 8-9.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-6a9bb5c30d",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "O IBGE e o Censo Agropecuário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Para compreender o escopo do 12º Censo Agropecuário, Florestal e Aquícola, é necessário distinguir os três ramos de atividades investigados. De acordo com os conceitos adotados pelo IBGE, a atividade aquícola refere-se",
+          "alternativas": {
+            "A": "ao cultivo, manejo ou exploração de matas ciliares e áreas alagadas, incluindo o extrativismo vegetal.",
+            "B": "exclusivamente à pesca extrativa artesanal realizada em rios, lagos e regiões costeiras do país.",
+            "C": "à criação e à multiplicação de plantas e animais cujo ciclo de vida natural ocorre total ou parcialmente em meio aquático.",
+            "D": "à irrigação de lavouras temporárias e permanentes com utilização de recursos hídricos superficiais ou subterrâneos.",
+            "E": "ao beneficiamento industrial de pescados e à comercialização de produtos derivados de espécies marinhas."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C reproduz exatamente a definição de aquícola na apostila: criação e multiplicação de plantas e animais cujo ciclo de vida em condições naturais se dá total ou parcialmente em meio aquático. A descreve aspectos ligados à atividade florestal. B confunde aquicultura (criação/multiplicação) com pesca extrativa. D trata de técnica agrícola (irrigação). E refere-se a atividades industriais e comerciais que não definem o conceito de aquícola. Apostila, cap. O Censo Agropecuário, Florestal e Aquícola, p. 7.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-b4ecd393c6",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "O IBGE e o Censo Agropecuário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Para cobrir todo o território brasileiro e executar o planejamento, a coordenação, a execução e o monitoramento de suas atividades técnicas e administrativas, o IBGE dispõe de uma rede nacional de pesquisa e disseminação vinculada à sua Presidência. Essa rede é composta por",
+          "alternativas": {
+            "A": "26 Superintendências Estaduais, distribuídas apenas nos estados, e 566 Agências municipais.",
+            "B": "27 Superintendências Estaduais, sendo 26 nas capitais e 1 no Distrito Federal, além de 566 Agências municipais.",
+            "C": "27 Superintendências Estaduais e 5.569 Agências municipais, correspondendo a uma agência por município brasileiro.",
+            "D": "5 Superintendências Regionais, 27 Escritórios Estaduais e 566 Postos de Coleta permanentes.",
+            "E": "27 Superintendências Estaduais, subordinadas ao Ministério do Planejamento, e 645 Agências distritais."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: a rede nacional do IBGE é composta por 27 Superintendências Estaduais (SES), sendo 26 nas capitais e 1 no Distrito Federal, e 566 Agências municipais, todas vinculadas à Presidência do Instituto. A omite a SES do Distrito Federal. C confunde o número de Agências (566) com o total de municípios brasileiros (5.569). D inventa Superintendências Regionais e Postos de Coleta permanentes. E traz subordinação e quantidade de agências incorretas (645 é o número aproximado de subdistritos). Apostila, cap. O Instituto Brasileiro de Geografia Estatística, p. 5.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-27357bccb6",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "O IBGE e o Censo Agropecuário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Entre os resultados esperados dentro do objetivo do 12º Censo Agropecuário, Florestal e Aquícola, encontra-se a produção de edições digitais com análises e tabulações sobre cerca de 5,1 milhões de estabelecimentos agropecuários, bem como a",
+          "alternativas": {
+            "A": "substituição definitiva dos registros administrativos municipais por cadastros fiscais rurais elaborados pelo IBGE.",
+            "B": "divulgação nominal dos produtores rurais de maior faturamento para subsidiar a cobrança de tributos federais.",
+            "C": "restrição das tabulações apenas às grandes regiões do país, sem detalhamento em nível municipal.",
+            "D": "estruturação de um cadastro de estabelecimentos agropecuários específico para a implementação de pesquisas amostrais.",
+            "E": "eliminação da estratificação por tipologias produtivas, tratando agricultura familiar e patronal de forma homogênea."
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta e consta explicitamente entre os itens esperados dentro do objetivo do Censo Agropecuário: estruturar um cadastro de estabelecimentos agropecuários específico para a implementação de pesquisas amostrais. A e B são incorretas porque o IBGE produz informações estatísticas e preserva o sigilo, não realizando atividade fiscal ou divulgação nominal. C está errada porque os resultados são referidos a municípios, unidades da federação e grandes regiões. E está errada porque um dos objetivos é justamente oferecer informações estratificadas segundo diferentes tipologias (agricultura familiar, médio produtor, patronal, PCTs etc.). Apostila, cap. O 12º Censo Agropecuário, Florestal e Aquícola, p. 9.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-299b7b68f7",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "O IBGE e o Censo Agropecuário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "No que diz respeito à concepção, abrangência e impactos do 12º Censo Agropecuário, Florestal e Aquícola, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "A concepção da pesquisa desconsidera parâmetros internacionais, seguindo apenas normas internas criadas para o território brasileiro.",
+            "B": "A abrangência dos resultados limita-se aos limites políticos dos estados, não permitindo agregações por biomas ou terras indígenas.",
+            "C": "As informações coletadas servem exclusivamente para o cálculo do preço de alimentos nos supermercados urbanos.",
+            "D": "A pesquisa segue apenas diretrizes do Programa Nacional de Fortalecimento da Agricultura Familiar (Pronaf), dispensando recomendações da ONU.",
+            "E": "A pesquisa considera recomendações da FAO e gera dados que possibilitam avaliar políticas públicas como o Pronaf, além de agregações por recortes como biomas e unidades de conservação."
+          },
+          "gabarito": "E",
+          "comentario": "A alternativa E está correta: a pesquisa leva em conta as recomendações da Estratégia Global para o Aprimoramento das Estatísticas Agropecuárias e do Programa Mundial de Censos Agropecuários da FAO, permite agregações por recortes territoriais (Unidades de Conservação, Terras Indígenas, Territórios Quilombolas oficialmente delimitados, Biomas, Projetos de Assentamentos) e possibilita avaliar políticas públicas como o Pronaf. A e D contradizem a adoção de recomendações da FAO. B restringe indevidamente a abrangência. C reduz de forma incorreta o impacto das informações censitárias. Apostila, cap. O 12º Censo Agropecuário, Florestal e Aquícola, p. 10.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-7b55e0e659",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estrutura censitária e funções",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Para executar o 12º Censo Agropecuário, Florestal e Aquícola, a estrutura organizacional censitária do IBGE divide-se em estrutura permanente e estrutura temporária. Pertencem exclusivamente à estrutura temporária:",
+          "alternativas": {
+            "A": "Diretoria de Pesquisas (DPE), Superintendências Estaduais (SES) e Postos Censitários.",
+            "B": "Centro Nacional de Qualidade (CNQ), Centro Estadual de Qualidade (CEQ) e Postos Censitários.",
+            "C": "Coordenação de Estatísticas Agropecuárias (COAGRO), Diretoria de Geociências (DGC) e CNQ.",
+            "D": "Superintendências Estaduais (SES), Agências municipais e Centro Estadual de Qualidade (CEQ).",
+            "E": "Presidência, Coordenação de Estatísticas Agropecuárias (COAGRO) e Postos Censitários."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: segundo o organograma da Estrutura Censitária Simplificada, pertencem ao quadro temporário de servidores o Centro Nacional de Qualidade (CNQ), o Centro Estadual de Qualidade (CEQ) e os Postos Censitários. A, C, D e E misturam órgãos da estrutura permanente (Presidência, DGC, DPE, COAGRO, SES e Agências) com unidades temporárias. Apostila, cap. Estrutura Organizacional Censitária, p. 12-13.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-0ea0200959",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estrutura censitária e funções",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "No âmbito da estrutura temporária do 12º Censo Agropecuário, o Centro Nacional de Qualidade (CNQ) exerce papel estratégico no controle dos dados. Sobre o CNQ, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "É vinculado às Superintendências Estaduais e realiza diretamente a entrevista presencial nos grandes estabelecimentos.",
+            "B": "É composto por Assistentes Operacionais Regionais e Agentes Censitários Administrativos com atuação municipal.",
+            "C": "É vinculado à Sede, monitora a qualidade dos dados coletados em nível nacional e orienta o trabalho dos Centros Estaduais de Qualidade (CEQ).",
+            "D": "Substitui a Coordenação de Estatísticas Agropecuárias (COAGRO) durante o período de coleta, assumindo a gestão administrativa dos postos.",
+            "E": "Atua apenas após o encerramento definitivo da coleta de campo, sem contato com os centros estaduais."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: o CNQ é vinculado à Sede, tem como responsabilidade monitorar a qualidade dos dados coletados no Censo Agropecuário e orienta o trabalho dos CEQs, contribuindo com uma visão da coleta em nível nacional. A confunde o vínculo do CNQ com o do CEQ e atribui função do Recenseador. B cita cargos do Posto Censitário (AOR e ACA), enquanto o CNQ é composto por Analistas Censitários Nacionais e Agentes Censitários de Qualidade. D e E contrariam o papel de monitoramento contínuo e vinculação do CNQ à Sede/COAGRO. Apostila, cap. Estrutura Organizacional Censitária, p. 12-14.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-8930e5d899",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estrutura censitária e funções",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Durante a coleta de dados em um estado, são identificados erros recorrentes no preenchimento de quesitos sobre efetivos animais em determinada região. Na estrutura do Centro Estadual de Qualidade (CEQ), qual profissional tem a atribuição específica de supervisionar a qualidade dos dados coletados em campo, orientando os ACSs e os Recenseadores na correção dos erros identificados ou na necessidade de reforço de treinamentos?",
+          "alternativas": {
+            "A": "Agente Censitário de Informática (ACI).",
+            "B": "Agente Censitário Administrativo (ACA).",
+            "C": "Assistente Operacional Regional (AOR).",
+            "D": "Agente Censitário de Qualidade (ACQ).",
+            "E": "Analista Censitário Nacional."
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta: o Agente Censitário de Qualidade (ACQ) é o responsável por supervisionar a qualidade dos dados coletados em campo, orientando os Agentes Censitários Supervisores (ACS) e os Recenseadores na correção de erros identificados ou na necessidade de reforço de treinamentos. A (ACI), B (ACA) e C (AOR) atuam no Posto Censitário em funções de TI, apoio administrativo e gestão do posto, respectivamente. E (Analista Censitário Nacional) atua no CNQ, em nível nacional, coordenando os ACQs do CNQ. Apostila, cap. Estrutura Organizacional Censitária, p. 14-15.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-61438b4638",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estrutura censitária e funções",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um Posto Censitário foi instalado para atender a um conjunto de municípios sob a jurisdição de uma Agência do IBGE. De acordo com o organograma da estrutura temporária, a equipe de servidores temporários que compõe o Posto Censitário é formada por:",
+          "alternativas": {
+            "A": "AOR, ACA, ACI, ACR, ACS e Recenseador.",
+            "B": "Analista Censitário Estadual, ACQ, AOR, ACR, ACS e Recenseador.",
+            "C": "AOR, ACA, ACI, ACQ, ACS e Recenseador.",
+            "D": "Analista Censitário Nacional, AOR, ACI, ACR, ACS e Recenseador.",
+            "E": "ACA, ACI, ACR, ACS, Recenseador e Guia-intérprete permanente."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: a equipe do Posto Censitário é composta exatamente pelos seis cargos temporários citados na apostila: Assistente Operacional Regional (AOR), Agente Censitário Administrativo (ACA), Agente Censitário de Informática (ACI), Agente Censitário Regional (ACR), Agente Censitário Supervisor (ACS) e Recenseador. B, C e D incluem cargos do CEQ ou do CNQ (Analistas e ACQ), que não integram o Posto Censitário. E omite o AOR e inventa a figura de guia-intérprete permanente como cargo do posto. Apostila, cap. Estrutura Organizacional Censitária, p. 13-14.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-698c325cc6",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estrutura censitária e funções",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Em um Posto Censitário, surgiram simultaneamente três demandas: (1) garantir que as instruções operacionais, técnicas e administrativas do posto sejam cumpridas; (2) organizar documentação e prestar suporte às rotinas administrativas do gestor do posto; e (3) resolver uma falha de configuração na rede de computadores e nos DMCs do posto. Os profissionais responsáveis, respectivamente, pelas demandas 1, 2 e 3 são:",
+          "alternativas": {
+            "A": "ACR, ACS e ACA.",
+            "B": "AOR, ACA e ACI.",
+            "C": "AOR, ACI e ACA.",
+            "D": "ACR, AOR e ACI.",
+            "E": "ACS, ACA e ACI."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: (1) o Assistente Operacional Regional (AOR) é responsável por gerir o posto censitário e garantir que as instruções operacionais, técnicas e administrativas sejam observadas; (2) o Agente Censitário Administrativo (ACA) apoia as atividades administrativas executadas pelo AOR; e (3) o Agente Censitário de Informática (ACI) presta apoio relativo às questões de tecnologia da informação ao AOR. As demais alternativas trocam as funções entre os cargos. Apostila, cap. Estrutura Organizacional Censitária, p. 15.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-58f4d3a557",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estrutura censitária e funções",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Subordinado ao Assistente Operacional Regional (AOR), o Agente Censitário Regional (ACR) desempenha funções essenciais de coordenação no âmbito do Posto Censitário. Assinale a alternativa que apresenta atribuições próprias do ACR.",
+          "alternativas": {
+            "A": "Realizar a coleta presencial diária em todos os setores rurais do município e prestar suporte de informática ao AOR.",
+            "B": "Coordenar os Analistas Censitários Estaduais no CEQ e definir o orçamento das Superintendências Estaduais.",
+            "C": "Gerenciar o trabalho dos ACSs, acompanhar a produtividade da equipe de coleta, solucionar pendências da Supervisão de Qualidade e, junto com o AOR, organizar e ministrar o treinamento dos ACSs.",
+            "D": "Substituir o Recenseador em todas as entrevistas agendadas pelos produtores e gerenciar exclusivamente a folha de pagamento do posto.",
+            "E": "Supervisionar a qualidade dos dados em âmbito nacional e orientar diretamente o trabalho do Centro Nacional de Qualidade (CNQ)."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: o ACR é subordinado ao AOR, gerencia o trabalho dos ACSs, acompanha a produtividade de toda a equipe de coleta, a cobertura territorial e os prazos, soluciona pendências da Supervisão de Qualidade e, juntamente com o AOR, organiza e ministra o treinamento dos ACSs. A mistura funções do Recenseador e do ACI. B e E atribuem competências do CEQ/CNQ. D distorce o papel gerencial do ACR. Apostila, cap. Estrutura Organizacional Censitária, p. 15-16.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-423904bbb9",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estrutura censitária e funções",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "A função do Agente Censitário Supervisor (ACS) serve de elo entre aqueles que coletam as informações e aqueles que gerenciam o Posto Censitário. Entre as atribuições do ACS previstas na apostila, inclui-se",
+          "alternativas": {
+            "A": "gerir e responder alertas no Sistema de Indicadores de Desempenho (SIGC) e gerenciar as solicitações do Centro Estadual de Qualidade (CEQ).",
+            "B": "coordenar as atividades dos Agentes Censitários de Qualidade (ACQ) lotados na Sede do IBGE.",
+            "C": "prestar exclusivamente apoio de tecnologia da informação ao Assistente Operacional Regional (AOR).",
+            "D": "alterar os limites dos setores censitários sempre que o Recenseador relatar dificuldade de acesso.",
+            "E": "elaborar as leis municipais de criação de distritos e atualizar a malha político-administrativa do estado."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: entre as atribuições listadas para o ACS estão realizar treinamentos, apoiar técnica e operacionalmente os Recenseadores, analisar relatórios de produção, gerir e responder alertas no Sistema de Indicadores de Desempenho (SIGC), monitorar a cobertura e o cronograma, gerenciar as solicitações do CEQ e executar diferentes tipos de coleta conforme solicitado pelo IBGE. B refere-se ao Analista Censitário Nacional. C refere-se ao ACI. D e E não são atribuições do ACS. Apostila, cap. Estrutura Organizacional Censitária, p. 17.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-8e0175fc28",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estrutura censitária e funções",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Durante a rotina de trabalho em campo, um produtor rural informa ao Recenseador que não poderá responder ao questionário naquele momento, pois está em meio à ordenha, mas se dispõe a recebê-lo no dia seguinte às 14h. Considerando as atribuições do Recenseador, a conduta adequada é",
+          "alternativas": {
+            "A": "encerrar a visita e excluir o estabelecimento da lista prévia por recusa do informante.",
+            "B": "preencher o questionário por estimativa visual a partir da porteira, evitando o retorno ao local.",
+            "C": "encaminhar imediatamente o caso ao ACA para que o setor administrativo realize a entrevista por telefone.",
+            "D": "deixar o DMC com o produtor para que ele mesmo preencha as respostas e devolva o aparelho no Posto Censitário.",
+            "E": "agendar a entrevista conforme solicitado pelo informante e gerenciar sua realização, zelando pelo DMC e pela confidencialidade dos dados."
+          },
+          "gabarito": "E",
+          "comentario": "A alternativa E está correta: entre as atribuições expressas do Recenseador está agendar entrevistas, se solicitado pelo informante, e gerenciar sua realização, além de zelar pela integridade do DMC e pela confidencialidade das informações coletadas. A está errada porque pedir reagendamento não é recusa nem autoriza exclusão. B contraria a coleta presencial com entrevista. C atribui coleta ao ACA. D viola o dever de zelar pela integridade do DMC e o procedimento de coleta. Apostila, cap. Estrutura Organizacional Censitária, p. 18.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-4de20e78d4",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estrutura censitária e funções",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Após transmitir questionários coletados durante a semana, um Recenseador é convocado a comparecer ao Posto Censitário, onde seu supervisor aponta inconsistências em dados de dois estabelecimentos. De acordo com as orientações sobre o funcionamento do Posto Censitário e as responsabilidades da equipe, é correto afirmar que",
+          "alternativas": {
+            "A": "o Recenseador deve comparecer ao Posto Censitário sempre que requisitado e, caso a supervisão indique necessidade de corrigir algum dado coletado, deverá retornar a campo.",
+            "B": "o Recenseador pode recusar o retorno a campo, cabendo ao supervisor corrigir os dados diretamente no sistema sem nova visita.",
+            "C": "apenas o Recenseador pode apoiar tarefas administrativas do posto, sendo proibido aos agentes censitários ministrar treinamentos.",
+            "D": "o comparecimento ao Posto Censitário ocorre somente no primeiro e no último dia de contrato do Recenseador.",
+            "E": "qualquer erro identificado pela supervisão implica a transferência imediata do setor para o Centro Estadual de Qualidade (CEQ)."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: a apostila estabelece que, sempre que requisitado, o Recenseador deverá comparecer ao Posto Censitário para que o supervisor avalie seu trabalho e corrija possíveis falhas; caso a supervisão indique necessidade de corrigir algum dado coletado, o Recenseador deverá retornar a campo. B e D contrariam diretamente essa regra. C inverte a orientação da p. 15, segundo a qual todo agente censitário deverá ministrar treinamentos sempre que necessário e apoiar nas demais tarefas administrativas. E não tem respaldo na apostila. Apostila, cap. Estrutura Organizacional Censitária, p. 15 e 19.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-33cec0b97d",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Instrumentos de trabalho",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Antes de iniciar o deslocamento para a área onde realizará a coleta, um Recenseador precisa identificar onde seu setor censitário está localizado dentro do território do município e planejar os meios e vias para chegar até ele. Qual instrumento de trabalho, fixado no posto de coleta, deve ser consultado especificamente para essa finalidade?",
+          "alternativas": {
+            "A": "Lista Prévia de Endereços.",
+            "B": "Manual do Recenseador.",
+            "C": "Mapa Municipal Estatístico (MME).",
+            "D": "Descritivo do Setor.",
+            "E": "Questionário Eletrônico do DMC."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: o Mapa Municipal Estatístico (MME) fica fixado no posto de coleta, traz a visão geral de todos os setores censitários do município e suas vias de acesso, e deve ser consultado para que o Recenseador identifique onde seu setor se localiza no município e planeje os meios para acessá-lo. A lista endereços do setor. B reúne conceitos e procedimentos. D descreve o contorno interno/perímetro do setor. E registra dados dos estabelecimentos. Apostila, cap. Instrumentos de trabalho, p. 20.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-ee9dc16897",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Instrumentos de trabalho",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "No conjunto de instrumentos disponibilizados ao Recenseador, o Mapa do Setor Censitário e o Descritivo do Setor atuam de forma complementar. Em relação a esses dois instrumentos, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "O Mapa do Setor Censitário apresenta apenas o polígono em branco, sem retratar elementos que facilitem o reconhecimento em campo.",
+            "B": "O Mapa do Setor Censitário é a representação gráfica da área a ser recenseada e, em seu verso, consta a descrição dos seus limites, que corresponde ao Descritivo do Setor.",
+            "C": "O Descritivo do Setor substitui integralmente o mapa, dispensando a representação gráfica em setores rurais.",
+            "D": "O Descritivo do Setor é fixado na parede do posto de coleta e traz a visão geral de todos os municípios da Superintendência Estadual.",
+            "E": "O Mapa do Setor Censitário serve apenas para uso do AOR no planejamento administrativo, não sendo entregue ao Recenseador."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: o Mapa do Setor Censitário é uma representação gráfica da área geográfica a ser recenseada (retratando elementos que facilitam o reconhecimento em campo) e em seu verso consta a descrição dos seus limites; o Descritivo do Setor é o texto com informações que definem todo o contorno do setor. A erra ao dizer que não retrata elementos de reconhecimento. C erra ao dizer que um dispensa o outro. D confunde com o MME. E está errada porque o mapa é entregue ao Recenseador. Apostila, cap. Instrumentos de trabalho, p. 20.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-dc9016051c",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Instrumentos de trabalho",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "No Dispositivo Móvel de Coleta (DMC), o Recenseador tem acesso à Lista de Endereços, também chamada de lista prévia. Sobre a composição dessa lista e os procedimentos de atualização em campo, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "É formada apenas por cadastros fornecidos pelas prefeituras locais, cabendo ao Recenseador visitar somente os endereços já listados.",
+            "B": "É composta por endereços trabalhados em pesquisas anteriores e enriquecida por registros administrativos, devendo o Recenseador confirmar os existentes, incluir novos encontrados e excluir os não encontrados.",
+            "C": "Contém todos os estabelecimentos comerciais, escolas e residências do município, não podendo sofrer inclusões durante o percurso.",
+            "D": "Reúne exclusivamente propriedades com mais de 50 hectares, devendo as áreas menores ser ignoradas na atualização.",
+            "E": "É preenchida apenas após o término da coleta pelo ACS, com base nas anotações em papel feitas pelo Recenseador."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: a Lista de Endereços (lista prévia) é composta por endereços de estabelecimentos agropecuários trabalhados no setor em pesquisas anteriores, enriquecida por informações de registros administrativos. Em campo, o Recenseador deve visitar todos os estabelecimentos (mesmo os ausentes na lista) e atualizar a relação: confirmar os que continuam presentes, incluir novos encontrados e excluir os não encontrados. A erra sobre a origem e sobre visitar apenas os listados. C, D e E contrariam o escopo agropecuário e o papel do Recenseador. Apostila, cap. Instrumentos de trabalho, p. 21.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-3deadf3e32",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Instrumentos de trabalho",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "O Questionário eletrônico carregado no DMC é o instrumento destinado ao registro das informações sobre os estabelecimentos agropecuários. De acordo com a apostila, estão entre os quesitos abordados nesse questionário:",
+          "alternativas": {
+            "A": "identificação e características do estabelecimento, do produtor ou administradora e da produção, área do estabelecimento e distribuição do uso das terras.",
+            "B": "escolaridade de todos os vizinhos do setor, valor venal de imóveis urbanos e histórico eleitoral do produtor.",
+            "C": "somente o nome completo do produtor, o número do CPF e a distância até a capital do estado.",
+            "D": "exclusivamente a área total do estabelecimento e o número de residências existentes nos setores vizinhos.",
+            "E": "relatórios contábeis de indústrias urbanas, faturamento de lojas locais e censo escolar do distrito."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta e lista exatamente os grupos de quesitos citados na apostila: identificação, localização e características do estabelecimento; identificação e características do produtor ou administradora; identificação e características da produção; área do estabelecimento; e distribuição do uso das terras, entre outros. B, C, D e E trazem informações alheias ao Censo Agropecuário ou incompletas de forma restritiva. Apostila, cap. Instrumentos de trabalho, p. 21-22.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-406705051d",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Instrumentos de trabalho",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Além dos mapas e do DMC, o Recenseador conta com o Manual do Recenseador. Sobre a finalidade e os momentos de utilização desse instrumento, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "Destina-se exclusivamente à fase de treinamento presencial, devendo ser devolvido ao posto antes do início da coleta em campo.",
+            "B": "Serve apenas para orientar o trabalho dos Analistas Censitários Nacionais na elaboração dos questionários.",
+            "C": "Substitui o acompanhamento do ACS, dispensando o Recenseador de reportar dúvidas operacionais à supervisão.",
+            "D": "Reúne orientações para compreender conceitos, aplicar procedimentos e utilizar sistemas, sendo usado no treinamento e como fonte de consulta no planejamento e na execução em campo.",
+            "E": "Contém unicamente o texto descritivo do perímetro de cada setor censitário do município."
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta: o Manual do Recenseador reúne as orientações necessárias para compreender conceitos, aplicar procedimentos e utilizar os sistemas relevantes para a coleta, sendo utilizado durante o treinamento e também como fonte de consulta para o planejamento e a execução das atividades em campo. A restringe indevidamente o uso ao treinamento. B indica público errado. C ignora que o Recenseador deve sempre se reportar ao ACS em caso de dúvidas. E confunde o Manual com o Descritivo do Setor. Apostila, cap. Instrumentos de trabalho, p. 22.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-d829130bd0",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Instrumentos de trabalho",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Sobre o setor censitário e o Mapa do Setor Censitário digital disponível no DMC, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "O setor censitário é a maior unidade territorial definida pelo IBGE, coincidindo sempre com a área total de um distrito.",
+            "B": "No Censo Agropecuário, o setor censitário é a menor área geográfica definida pelo IBGE, prioritariamente em áreas rurais, e seu mapa digital no DMC exibe imagem de satélite com os limites destacados em cor adequada.",
+            "C": "O Mapa do Setor Censitário digital apresenta apenas a área interna do setor, ocultando completamente as áreas ao seu redor.",
+            "D": "O DMC é um aparelho de rádio transmissor sem tela, utilizado apenas para comunicação por voz com o Posto Censitário.",
+            "E": "A garantia de que o setor censitário seja totalmente percorrido é responsabilidade exclusiva do AOR, sem participação do Recenseador."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: o setor censitário é a menor área geográfica definida pelo IBGE e constitui a unidade territorial de coleta do Censo Agropecuário, prioritariamente em áreas rurais; no DMC (um tablet), o Mapa do Setor Censitário digital é exibido por meio de imagem obtida por satélites, apresentando a área do setor e as áreas ao seu redor, com os limites do setor destacados em cor adequada. A erra ao dizer que é a maior unidade. C erra porque o mapa digital mostra também as áreas ao redor. D erra a definição de DMC. E erra porque observar os limites e garantir o percurso total é responsabilidade do Recenseador, com ajuda do ACS. Apostila, cap. Instrumentos de trabalho, p. 20-21.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-4caa31bbd9",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Navegação em campo",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Ao planejar seu deslocamento a pé em um setor censitário rural utilizando um mapa na escala 1:50.000, um Recenseador mede com régua a distância em linha reta entre a estrada principal e um estabelecimento agropecuário, encontrando exatamente 5 cm no mapa. A distância real correspondente no terreno é de",
+          "alternativas": {
+            "A": "250 metros.",
+            "B": "500 metros.",
+            "C": "1,5 quilômetro.",
+            "D": "2,5 quilômetros.",
+            "E": "5,0 quilômetros."
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta. Na escala 1:50.000, cada 1 cm no mapa corresponde a 50.000 cm na realidade (500 m ou 0,5 km). Calculando passo a passo: Passo 1: 5 cm x 50.000 = 250.000 cm; Passo 2: 250.000 cm / 100 = 2.500 metros; Passo 3: 2.500 m / 1.000 = 2,5 km. As demais alternativas apresentam erros de multiplicação ou de conversão de unidades. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 24-25.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-4ef64cbc0d",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Navegação em campo",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Durante o reconhecimento de um setor rural, um Recenseador observa um símbolo desconhecido no mapa do setor e precisa também estimar rapidamente a distância entre duas fazendas usando a escala gráfica impressa. Segundo as orientações de navegação em campo, ele deve",
+          "alternativas": {
+            "A": "deduzir o significado do símbolo pela cor predominante na imagem e calcular a distância apenas após caminhar o trajeto.",
+            "B": "consultar sempre a legenda antes de interpretar qualquer símbolo e, para estimativa rápida na escala gráfica, medir a distância com os dedos (polegar e indicador) na escala e transferi-la ao trecho desejado.",
+            "C": "ignorar símbolos que não estejam no centro do setor e utilizar a escala gráfica apenas em áreas urbanas.",
+            "D": "consultar o Descritivo do Setor para decifrar as cores da legenda e multiplicar a distância em dedos por 50.000.",
+            "E": "substituir o mapa em papel exclusivamente pelo GPS do DMC, pois a legenda não se aplica a mapas rurais."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: a apostila orienta expressamente que nunca se deve interpretar um símbolo no mapa sem antes consultar a legenda, e apresenta como forma rápida de usar a escala gráfica medir a distância com os dedos (polegar e indicador) diretamente na escala e transferir essa mesma medida para o trecho que se deseja medir. A, C, D e E contrariam essas orientações práticas. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 23-25.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-fb247f0456",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Navegação em campo",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Na interpretação de imagens de satélite (ou orbitais) para navegação em campo, o Recenseador deve observar quatro características principais dos elementos representados: forma, tamanho, localização e cores. Ao identificar, na imagem de satélite do seu setor, uma edificação com telhado e galpão que não consta na lista prévia de endereços, o Recenseador deve",
+          "alternativas": {
+            "A": "desconsiderar a construção, pois somente os endereços previamente carregados na lista devem ser visitados.",
+            "B": "registrar o estabelecimento no DMC apenas pela imagem de satélite, sem necessidade de visita presencial.",
+            "C": "visitar a nova unidade identificada dentro do setor e, se aplicável ao Censo Agropecuário, registrá-la devidamente no DMC.",
+            "D": "solicitar ao ACI que apague a imagem de satélite desatualizada antes de continuar o percurso.",
+            "E": "marcar o local como setor a ser excluído, pois construções fora da lista pertencem a outro recenseador."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: a apostila destaca que, ao observar imagens de satélite (considerando forma, tamanho, localização e cores), pode ocorrer de um endereço não estar na lista prévia, mas ser identificado pela imagem ou em campo; nesse caso, o Recenseador deve certificar-se de que essas novas unidades identificadas sejam devidamente visitadas e registradas no DMC. A, B, D e E violam o princípio da cobertura completa do setor e da coleta presencial. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 26-27.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-c6ce0ff908",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Navegação em campo",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "O Descritivo do Setor censitário é composto por cinco partes: Ponto Inicial e Ponto Final; Descrição do Perímetro; Setores a serem excluídos; Estruturas territoriais não setorizadas; e Acessibilidade e Observações. Caso o Recenseador constate que o Ponto Inicial indicado no descritivo é de difícil acesso no momento da coleta, qual procedimento deve adotar?",
+          "alternativas": {
+            "A": "Aguardar a abertura de nova estrada pela prefeitura, paralisando a coleta do setor por tempo indeterminado.",
+            "B": "Adotar outro ponto de mais fácil acesso para iniciar o trabalho e comunicar sempre o Supervisor para avaliação e orientação sobre o percurso.",
+            "C": "Transferir o setor para o Recenseador do setor vizinho, sem necessidade de comunicação ao Posto Censitário.",
+            "D": "Alterar definitivamente o perímetro do setor no mapa, excluindo o trecho próximo ao ponto inicial original.",
+            "E": "Iniciar a coleta em outro ponto e dispensar qualquer aviso à supervisão, desde que conclua o trabalho no prazo."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: embora o ponto inicial geralmente corresponda a um local de fácil acesso, caso não seja possível utilizá-lo, o Recenseador pode adotar outro ponto de mais fácil acesso para iniciar o trabalho, devendo comunicar sempre o Supervisor para que ele avalie as mudanças e oriente sobre o percurso. A e C são procedimentos indevidos. D viola a proibição de alterar o perímetro. E omite a obrigação de comunicar o Supervisor. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 28 e 30.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-13230e8d3e",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Navegação em campo",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Na descrição do perímetro de setores censitários rurais, além de corpos hídricos, rodovias, estradas, ferrovias e caminhos secundários, o Recenseador pode encontrar limites definidos por \"linhas secas\". Sobre esse tipo de delimitador e a conduta diante de dificuldades na identificação do limite em campo, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "Linhas secas são leitos de rios temporários que secaram durante a estiagem, podendo o Recenseador ajustar o perímetro do setor para o rio mais próximo.",
+            "B": "Linhas secas são estradas vicinais sem pavimentação que podem ser redefinidas pelo Recenseador caso não constem na imagem de satélite.",
+            "C": "Linhas secas são cercas elétricas construídas entre fazendas, sendo facultativo ao Recenseador respeitá-las durante a coleta.",
+            "D": "Linhas secas são linhas imaginárias utilizadas apenas em setores urbanos de alta densidade, nunca ocorrendo em setores rurais.",
+            "E": "Linhas secas são retas que definem um limite sem estarem materializadas no terreno; havendo inconsistência ou dificuldade para identificar o limite, o Recenseador deve comunicar imediatamente à supervisão, não podendo alterar o perímetro em hipótese alguma."
+          },
+          "gabarito": "E",
+          "comentario": "A alternativa E está correta: linhas secas são retas que definem um limite sem estarem materializadas no terreno (conectando pontos visíveis ou representando distância fixa a partir de um elemento visível, como uma faixa de 10 km ao norte de um rio). Diante de inconsistências ou dificuldades na identificação de limites, o Recenseador deve comunicar imediatamente à supervisão e não pode alterar o perímetro do setor em hipótese alguma. A, B, C e D definem incorretamente linha seca ou admitem alteração indevida do perímetro. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 29-30.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-339cbff293",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Navegação em campo",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Ao analisar o Descritivo do Setor antes de sair a campo, um Recenseador designado para um setor rural verifica que o campo \"Setores a serem excluídos\" traz listados três códigos de setores censitários contidos dentro do perímetro de sua área. Diante dessa informação, o Recenseador deve",
+          "alternativas": {
+            "A": "não realizar a coleta de informações nesses setores listados, pois eles não fazem parte de sua responsabilidade e outro Recenseador será encarregado deles.",
+            "B": "realizar a coleta nesses três setores prioritariamente e depois percorrer o restante da área rural.",
+            "C": "coletar apenas os estabelecimentos agropecuários maiores dentro desses setores e deixar os menores para o outro Recenseador.",
+            "D": "excluir do DMC todos os endereços situados ao redor desses três setores, mantendo apenas os que estiverem dentro deles.",
+            "E": "ignorar a listagem do campo, pois todo elemento geográfico contido dentro do polígono principal pertence ao mesmo Recenseador."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: o item \"Setores a serem excluídos\" indica setores contidos dentro do perímetro do setor (como um setor urbano dentro de uma área rural) que devem ser excluídos do trabalho do Recenseador, pois não fazem parte de sua responsabilidade e outro Recenseador fará a coleta nesses locais. B, C, D e E levariam à invasão de setor alheio ou à omissão de área própria. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 30.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-cf78d5978f",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Navegação em campo",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "No Descritivo do Setor de uma área rural da Região Norte, constam dois registros importantes: no campo \"Estruturas territoriais não setorizadas\", aparece o nome de um pequeno aglomerado rural; no campo \"Acessibilidade e Observações\", consta \"RESTRIÇÃO DE ACESSO: ACESSO FLUVIAL A PARTIR DO POLO BASE\". Com base na apostila, como o Recenseador deve proceder em relação a esses dois registros?",
+          "alternativas": {
+            "A": "Deve deixar de recensear o aglomerado rural, pois estruturas não setorizadas são excluídas da coleta, e alugar embarcação por conta própria sem avisar o posto.",
+            "B": "Deve recensear o aglomerado rural apenas se ele possuir mais de 50 domicílios, dispensando planejamento logístico para o trajeto fluvial.",
+            "C": "Deve recensear normalmente a estrutura territorial não setorizada, com atenção especial ao acesso e à abordagem, e realizar planejamento logístico prévio junto à supervisão devido à restrição de acesso fluvial.",
+            "D": "Deve solicitar a criação imediata de um novo setor censitário para o aglomerado rural antes de iniciar qualquer entrevista.",
+            "E": "Deve realizar a entrevista dos moradores do aglomerado rural por telefone, evitando o deslocamento fluvial."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: estruturas territoriais não setorizadas (agrupamentos humanos que não possuem a quantidade mínima de domicílios para formar um setor destacado) devem ser recenseadas normalmente dentro do setor, exigindo atenção especial quanto ao acesso e à abordagem. Já informações de restrição de acesso (como acesso fluvial com uso de embarcação e maior tempo de deslocamento) registradas em \"Acessibilidade e Observações\" exigem planejamento logístico prévio junto à supervisão. A, B, D e E contrariam essas orientações. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 31.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-2b0ba4e3c2",
+          "materia": "Matemática",
+          "assunto": "Números naturais e inteiros",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Às 6h da manhã, a temperatura em um posto de coleta serrano era de -4 °C. Até o meio-dia, a temperatura subiu 15 °C. Entre o meio-dia e as 20h, caiu 9 °C e, até a meia-noite, caiu mais 5 °C. Qual era a temperatura registrada à meia-noite?",
+          "alternativas": {
+            "A": "-5 °C",
+            "B": "-3 °C",
+            "C": "-1 °C",
+            "D": "2 °C",
+            "E": "3 °C"
+          },
+          "gabarito": "B",
+          "comentario": "Partindo de -4 °C: ao subir 15 °C, chega a -4 + 15 = 11 °C. Caindo 9 °C, vai para 11 - 9 = 2 °C. Caindo mais 5 °C, termina em 2 - 5 = -3 °C (alternativa B). A letra A erra ao desconsiderar parte da subida; C e E cometem erros de sinal na subtração final; D para o cálculo às 20h, antes da última queda.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-f432334e7f",
+          "materia": "Matemática",
+          "assunto": "Números naturais e inteiros",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Uma coordenação censitária precisa distribuir 430 caixas de material de coleta entre postos de apoio usando uma van que transporta, no máximo, 24 caixas por viagem. Qual é o número mínimo de viagens necessárias para transportar todas as caixas?",
+          "alternativas": {
+            "A": "16",
+            "B": "17",
+            "C": "18",
+            "D": "19",
+            "E": "22"
+          },
+          "gabarito": "C",
+          "comentario": "Dividindo 430 por 24, obtém-se quociente 17 e resto 22 (pois 17 × 24 = 408 e 430 - 408 = 22). Como ainda restam 22 caixas após 17 viagens completas, é necessária mais 1 viagem, totalizando 18 viagens (alternativa C). A letra B ignora as 22 caixas restantes; E confunde o resto com o número de viagens; A e D resultam de erros na divisão.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-85ca62f2f1",
+          "materia": "Matemática",
+          "assunto": "Números naturais e inteiros",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Em uma divisão de dois números naturais, o divisor é 18, o quociente é 15 e o resto é o maior possível. Qual é o valor do dividendo?",
+          "alternativas": {
+            "A": "270",
+            "B": "271",
+            "C": "285",
+            "D": "287",
+            "E": "288"
+          },
+          "gabarito": "D",
+          "comentario": "Em uma divisão euclidiana, o maior resto possível é sempre uma unidade menor que o divisor, logo resto = 18 - 1 = 17. Aplicando a relação Dividendo = divisor × quociente + resto: 18 × 15 + 17 = 270 + 17 = 287 (alternativa D). A letra A considera resto zero; B usa resto 1; C soma o quociente (15) em vez do resto; E soma o próprio divisor (18).",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-e94cce1935",
+          "materia": "Matemática",
+          "assunto": "Números naturais e inteiros",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um supervisor organizou um lote de questionários em pilhas. Ele percebeu que, fazendo pilhas com 8 questionários cada, sobravam 5; fazendo pilhas com 12 questionários cada, também sobravam 5. Sabendo que o lote tem entre 110 e 140 questionários, quantos questionários há nesse lote?",
+          "alternativas": {
+            "A": "125",
+            "B": "129",
+            "C": "133",
+            "D": "137",
+            "E": "141"
+          },
+          "gabarito": "A",
+          "comentario": "Retirando os 5 questionários que sobram, a quantidade restante deve ser múltiplo comum de 8 e 12. O MMC(8, 12) = 24. Os múltiplos de 24 são 24, 48, 72, 96, 120, 144... Somando 5 a cada um, obtemos 101, 125, 149... O único valor entre 110 e 140 é 125 (alternativa A). As letras B, C e D não deixam resto 5 em ambas as divisões; E excede o limite de 140 e também não satisfaz a condição.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-d7b408b000",
+          "materia": "Matemática",
+          "assunto": "Razão e proporção",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Em um setor censitário com 240 domicílios visitados, 150 estavam ocupados por moradores e os demais estavam vagos. Qual é a razão entre o número de domicílios vagos e o total de domicílios visitados nesse setor?",
+          "alternativas": {
+            "A": "3/8",
+            "B": "3/5",
+            "C": "5/8",
+            "D": "5/3",
+            "E": "8/3"
+          },
+          "gabarito": "A",
+          "comentario": "O número de domicílios vagos é 240 - 150 = 90. A razão entre vagos e o total é 90/240. Simplificando numerador e denominador por 30, obtemos 3/8 (alternativa A). A letra B calcula a razão entre vagos e ocupados (90/150); C calcula ocupados pelo total (150/240); D e E invertem os termos das razões.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-d12bd68ce9",
+          "materia": "Matemática",
+          "assunto": "Razão e proporção",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um prêmio de R$ 1.100,00 será dividido entre dois recenseadores de forma inversamente proporcional ao número de erros de preenchimento que cada um cometeu no mês. O primeiro cometeu 2 erros e o segundo cometeu 3 erros. Quanto receberá o recenseador que cometeu menos erros?",
+          "alternativas": {
+            "A": "R$ 440,00",
+            "B": "R$ 550,00",
+            "C": "R$ 600,00",
+            "D": "R$ 660,00",
+            "E": "R$ 720,00"
+          },
+          "gabarito": "D",
+          "comentario": "Na divisão inversamente proporcional a 2 e 3, as partes são k/2 e k/3. Somando: k/2 + k/3 = 1.100 => 5k/6 = 1.100 => k = 1.320. Quem cometeu 2 erros recebe 1.320/2 = R$ 660,00 (alternativa D). A letra A corresponde ao valor de quem cometeu 3 erros (ou divisão diretamente proporcional); B divide igualmente; C e E decorrem de erros de cálculo na constante de proporcionalidade.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-0ecdac43e4",
+          "materia": "Matemática",
+          "assunto": "Razão e proporção",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Em um posto de coleta, a razão entre o número de mulheres e o número de homens na equipe é de 3 para 5. Sabendo que há 14 homens a mais do que mulheres nessa equipe, qual é o total de pessoas que trabalham nesse posto?",
+          "alternativas": {
+            "A": "35",
+            "B": "42",
+            "C": "48",
+            "D": "52",
+            "E": "56"
+          },
+          "gabarito": "E",
+          "comentario": "Representando mulheres por 3k e homens por 5k, a diferença é 5k - 3k = 14 => 2k = 14 => k = 7. O total de pessoas é 3k + 5k = 8k = 8 × 7 = 56 (alternativa E). A letra A indica apenas o número de homens (35); B, C e D resultam de valores incorretos para k ou soma errada das partes.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-9d8424c09a",
+          "materia": "Matemática",
+          "assunto": "Regra de três simples",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um recenseador realiza, em ritmo constante, 18 entrevistas a cada 3 horas de trabalho. Mantendo esse mesmo ritmo, quantas entrevistas ele realizará em 5 horas de trabalho?",
+          "alternativas": {
+            "A": "24",
+            "B": "27",
+            "C": "30",
+            "D": "32",
+            "E": "36"
+          },
+          "gabarito": "C",
+          "comentario": "As grandezas são diretamente proporcionais: 18 entrevistas estão para 3 horas assim como x está para 5 horas. Logo, x = (18 × 5) / 3 = 90 / 3 = 30 entrevistas (alternativa C). As demais alternativas correspondem a ritmos diferentes de 6 entrevistas por hora (A seria para 4 horas; E seria para 6 horas; B e D são erros aritméticos).",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-9a3bdd8293",
+          "materia": "Matemática",
+          "assunto": "Regra de três simples",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Uma equipe de 6 recenseadores consegue concluir o levantamento de um bairro em 12 dias, trabalhando no mesmo ritmo. Se mais 2 recenseadores com a mesma produtividade forem integrados à equipe desde o início, em quantos dias o levantamento desse bairro será concluído?",
+          "alternativas": {
+            "A": "8",
+            "B": "9",
+            "C": "10",
+            "D": "14",
+            "E": "16"
+          },
+          "gabarito": "B",
+          "comentario": "Com mais 2 pessoas, a equipe passa a ter 6 + 2 = 8 recenseadores. Como número de trabalhadores e tempo são grandezas inversamente proporcionais, temos 8 × x = 6 × 12 => 8x = 72 => x = 9 dias (alternativa B). A letra E erra ao tratar as grandezas como diretamente proporcionais (8 × 12 / 6 = 16); C subtrai 2 dias diretamente; A e D são erros de cálculo.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-882d30c26c",
+          "materia": "Matemática",
+          "assunto": "Regra de três simples",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um carro utilizado pela equipe do censo consome 15 litros de combustível para percorrer 180 km em estrada. Para percorrer uma distância de 240 km nas mesmas condições, quantos litros de combustível esse carro consumirá?",
+          "alternativas": {
+            "A": "20",
+            "B": "22",
+            "C": "24",
+            "D": "25",
+            "E": "28"
+          },
+          "gabarito": "A",
+          "comentario": "Consumo e distância são grandezas diretamente proporcionais: 15/180 = x/240. Simplificando, o carro faz 12 km/L, logo 240 / 12 = 20 litros (alternativa A). As demais alternativas resultam de erros na simplificação da proporção ou no cálculo do rendimento por litro.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-50b4c9aec8",
+          "materia": "Matemática",
+          "assunto": "Regra de três simples",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Para ir do posto de coleta até uma comunidade rural, um veículo leva 1 hora e 40 minutos trafegando à velocidade média constante de 60 km/h. Se fizer o mesmo trajeto à velocidade média constante de 80 km/h, quanto tempo levará?",
+          "alternativas": {
+            "A": "55 minutos",
+            "B": "1 hora",
+            "C": "1 hora e 05 minutos",
+            "D": "1 hora e 10 minutos",
+            "E": "1 hora e 15 minutos"
+          },
+          "gabarito": "E",
+          "comentario": "Convertendo 1 hora e 40 minutos para minutos, obtemos 100 minutos. Velocidade e tempo são inversamente proporcionais: 80 × x = 60 × 100 => 80x = 6.000 => x = 75 minutos, o que equivale a 1 hora e 15 minutos (alternativa E). As letras A, B, C e D decorrem de erros na conversão de horas para minutos ou na aplicação da proporção inversa.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-4782e5129b",
+          "materia": "Matemática",
+          "assunto": "Equações do 1º grau",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um recenseador comprou 4 pranchetas de mesmo preço e um bloco de notas que custou R$ 14,00, pagando o total de R$ 90,00. Qual foi o preço de cada prancheta?",
+          "alternativas": {
+            "A": "R$ 17,50",
+            "B": "R$ 18,00",
+            "C": "R$ 19,00",
+            "D": "R$ 22,50",
+            "E": "R$ 26,00"
+          },
+          "gabarito": "C",
+          "comentario": "Chamando de x o preço de cada prancheta, montamos a equação 4x + 14 = 90 => 4x = 76 => x = 19, logo R$ 19,00 (alternativa C). A letra D divide 90 por 4 sem descontar o bloco; E soma 14 a 90 antes de dividir por 4; A e B decorrem de erros na subtração ou divisão.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-d3a65c7da3",
+          "materia": "Matemática",
+          "assunto": "Equações do 1º grau",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um entrevistador já percorreu 1/3 das ruas de seu setor pela manhã e 1/4 do total de ruas à tarde. Se ainda faltam 15 ruas para concluir o setor, quantas ruas esse setor possui ao todo?",
+          "alternativas": {
+            "A": "30",
+            "B": "36",
+            "C": "42",
+            "D": "48",
+            "E": "60"
+          },
+          "gabarito": "B",
+          "comentario": "Sendo x o total de ruas, temos x/3 + x/4 + 15 = x. Multiplicando toda a equação pelo MMC(3, 4) = 12: 4x + 3x + 180 = 12x => 7x + 180 = 12x => 5x = 180 => x = 36 ruas (alternativa B). A letra E erra ao multiplicar 15 por 4; A, C e D não satisfazem a soma das frações com o restante de 15 ruas.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-f457998d90",
+          "materia": "Matemática",
+          "assunto": "Equações do 1º grau",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Em três dias de coleta, um recenseador visitou ao todo 117 domicílios. No segundo dia, ele visitou 9 domicílios a mais do que no primeiro dia; no terceiro dia, visitou o dobro de domicílios do primeiro dia. Quantos domicílios ele visitou no segundo dia?",
+          "alternativas": {
+            "A": "27",
+            "B": "30",
+            "C": "33",
+            "D": "36",
+            "E": "54"
+          },
+          "gabarito": "D",
+          "comentario": "Sendo x a quantidade do primeiro dia, o segundo dia teve x + 9 e o terceiro teve 2x. Somando: x + (x + 9) + 2x = 117 => 4x = 108 => x = 27. Como a questão pede o segundo dia, calculamos 27 + 9 = 36 domicílios (alternativa D). A letra A informa o valor do primeiro dia; E informa o valor do terceiro dia; B e C resultam de erros na montagem da equação.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-6a2840702d",
+          "materia": "Matemática",
+          "assunto": "Leitura de tabelas e gráficos",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "A tabela abaixo apresenta o número de domicílios visitados por um recenseador durante uma semana de trabalho:\nSegunda-feira: 28 | Terça-feira: 35 | Quarta-feira: 31 | Quinta-feira: 26 | Sexta-feira: 40.\nQual é a diferença entre o total de domicílios visitados nos dois dias mais produtivos e o total visitado nos dois dias menos produtivos?",
+          "alternativas": {
+            "A": "21",
+            "B": "23",
+            "C": "25",
+            "D": "28",
+            "E": "31"
+          },
+          "gabarito": "A",
+          "comentario": "Os dois dias mais produtivos foram sexta-feira (40) e terça-feira (35), somando 40 + 35 = 75. Os dois dias menos produtivos foram quinta-feira (26) e segunda-feira (28), somando 26 + 28 = 54. A diferença é 75 - 54 = 21 (alternativa A). As demais alternativas resultam da escolha incorreta dos dias extremos ou de erro na subtração.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-1d67609abe",
+          "materia": "Matemática",
+          "assunto": "Leitura de tabelas e gráficos",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "O quadro a seguir mostra a distribuição dos domicílios pesquisados em um distrito, segundo o tipo de abastecimento de água:\nRede geral: 320 | Poço ou nascente: 56 | Carro-pipa: 24.\nQual porcentagem do total de domicílios pesquisados é abastecida pela rede geral?",
+          "alternativas": {
+            "A": "64%",
+            "B": "72%",
+            "C": "75%",
+            "D": "80%",
+            "E": "84%"
+          },
+          "gabarito": "D",
+          "comentario": "O total de domicílios pesquisados é 320 + 56 + 24 = 400. A fração atendida pela rede geral é 320/400 = 4/5 = 0,80 = 80% (alternativa D). As letras A, B, C e E correspondem a erros na soma do total de domicílios ou na conversão da fração para porcentagem.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-d5056e1f1b",
+          "materia": "Matemática",
+          "assunto": "Leitura de tabelas e gráficos",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um gráfico de barras apresenta a quantidade de questionários concluídos por uma agência do IBGE em quatro meses consecutivos:\nAgosto: 500 | Setembro: 650 | Outubro: 520 | Novembro: 624.\nQual foi o percentual de aumento na quantidade de questionários concluídos de outubro para novembro?",
+          "alternativas": {
+            "A": "15%",
+            "B": "18%",
+            "C": "20%",
+            "D": "24%",
+            "E": "25%"
+          },
+          "gabarito": "C",
+          "comentario": "De outubro (520) para novembro (624), o aumento absoluto foi de 624 - 520 = 104 questionários. Dividindo o aumento pelo valor inicial de outubro: 104 / 520 = 1/5 = 0,20 = 20% (alternativa C). As demais alternativas decorrem de usar novembro ou agosto como base de comparação ou de erro na divisão.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-d655aecfca",
+          "materia": "Matemática",
+          "assunto": "Leitura de tabelas e gráficos",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "A tabela abaixo registra os questionários aplicados por duas equipes (Alfa e Beta) nas zonas urbana e rural:\nEquipe Alfa — Urbana: 180 | Rural: 70\nEquipe Beta — Urbana: 140 | Rural: 110.\nConsiderando o total geral de questionários aplicados pelas duas equipes, qual porcentagem corresponde aos questionários da zona rural?",
+          "alternativas": {
+            "A": "22%",
+            "B": "28%",
+            "C": "30%",
+            "D": "32%",
+            "E": "36%"
+          },
+          "gabarito": "E",
+          "comentario": "O total geral é (180 + 70) + (140 + 110) = 250 + 250 = 500 questionários. O total da zona rural é 70 + 110 = 180. A porcentagem correspondente é 180/500 = 36/100 = 36% (alternativa E). A letra A calcula 110/500 (apenas rural da equipe Beta); B calcula 70/250 (apenas rural na equipe Alfa); C e D são erros de cálculo.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-92cdfeff52",
+          "materia": "Matemática",
+          "assunto": "Leitura de mapas, croquis e escalas",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "No mapa de um setor censitário desenhado na escala 1:25.000, a distância em linha reta entre a escola municipal e o posto de saúde mede 6 cm. Qual é a distância real, em quilômetros, entre esses dois locais?",
+          "alternativas": {
+            "A": "0,15 km",
+            "B": "1,5 km",
+            "C": "2,5 km",
+            "D": "15 km",
+            "E": "150 km"
+          },
+          "gabarito": "B",
+          "comentario": "Na escala 1:25.000, cada 1 cm no mapa equivale a 25.000 cm reais. Assim, 6 cm equivalem a 6 × 25.000 = 150.000 cm. Dividindo por 100 para converter em metros obtemos 1.500 m, e dividindo por 1.000 para quilômetros obtemos 1,5 km (alternativa B). As letras A, D e E resultam de erros na movimentação da vírgula ao converter unidades; C ignora a multiplicação por 6.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-ca7b54bfa4",
+          "materia": "Matemática",
+          "assunto": "Leitura de mapas, croquis e escalas",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Uma estrada vicinal tem 4,5 km de extensão real. Em um mapa rodoviário construído na escala 1:50.000, qual será o comprimento dessa estrada, em centímetros?",
+          "alternativas": {
+            "A": "4,5 cm",
+            "B": "5 cm",
+            "C": "6 cm",
+            "D": "7,5 cm",
+            "E": "9 cm"
+          },
+          "gabarito": "E",
+          "comentario": "Convertendo 4,5 km para centímetros: 4,5 km = 4.500 m = 450.000 cm. Dividindo pelo fator de escala 50.000, obtemos 450.000 / 50.000 = 9 cm (alternativa E). As letras A, B, C e D decorrem de erros na conversão de quilômetros para centímetros ou na divisão por 50.000.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-59107c4f59",
+          "materia": "Matemática",
+          "assunto": "Leitura de mapas, croquis e escalas",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Ao analisar o croqui de um loteamento, um recenseador verificou que uma avenida com 800 metros de comprimento real está representada por um segmento de 4 cm. Qual é a escala utilizada nesse croqui?",
+          "alternativas": {
+            "A": "1:2.000",
+            "B": "1:4.000",
+            "C": "1:20.000",
+            "D": "1:40.000",
+            "E": "1:200.000"
+          },
+          "gabarito": "C",
+          "comentario": "Convertendo 800 metros para centímetros, temos 800 × 100 = 80.000 cm. A escala é a razão entre a medida no desenho e a medida real: 4 / 80.000. Dividindo ambos os termos por 4, obtemos 1 / 20.000, ou 1:20.000 (alternativa C). As letras A e E erram o número de zeros na conversão de metros para centímetros; B e D erram a simplificação por 4.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-f3dfd55d2a",
+          "materia": "Matemática",
+          "assunto": "Leitura de mapas, croquis e escalas",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Seguindo o croqui de um bairro com ruas perpendiculares, um recenseador parte do ponto P, caminha 300 m para o norte, vira à direita e caminha 450 m para o leste, vira novamente à direita e caminha 300 m para o sul, chegando ao ponto Q. Qual é a distância em linha reta do ponto Q de volta ao ponto P, e em qual direção ele deve caminhar para retornar diretamente de Q a P?",
+          "alternativas": {
+            "A": "450 m para o oeste",
+            "B": "450 m para o leste",
+            "C": "600 m para o norte",
+            "D": "750 m para o oeste",
+            "E": "1.050 m para o sul"
+          },
+          "gabarito": "A",
+          "comentario": "O deslocamento de 300 m para o norte é exatamente compensado pelo deslocamento final de 300 m para o sul. Assim, o ponto Q fica alinhado horizontalmente com o ponto P, a 450 m a leste dele. Para voltar diretamente de Q até P, o recenseador deve caminhar 450 m para o oeste (alternativa A). A letra B indica o sentido contrário (afastaria ainda mais de P); C, D e E somam trechos já compensados.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-dbb86c0b9f",
+          "materia": "Matemática",
+          "assunto": "Áreas, perímetros e volumes",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Uma sala retangular usada como posto de coleta tem 12 metros de comprimento e 8 metros de largura. Deseja-se instalar rodapé em todo o contorno dessa sala, descontando-se apenas o vão de uma porta com 1 metro de largura. Quantos metros de rodapé serão necessários?",
+          "alternativas": {
+            "A": "38 m",
+            "B": "39 m",
+            "C": "40 m",
+            "D": "41 m",
+            "E": "95 m"
+          },
+          "gabarito": "B",
+          "comentario": "O perímetro da sala retangular é 2 × (12 + 8) = 2 × 20 = 40 metros. Descontando 1 metro referente ao vão da porta, são necessários 40 - 1 = 39 metros de rodapé (alternativa B). A letra C esquece de descontar a porta; D soma o vão em vez de subtrair; E calcula a área (12 × 8 = 96) e subtrai 1; A resulta de erro na subtração.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-e1b77175bb",
+          "materia": "Matemática",
+          "assunto": "Áreas, perímetros e volumes",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um terreno no formato de um triângulo possui base medindo 24 metros e altura relativa a essa base medindo 15 metros. Sabendo que o metro quadrado desse terreno foi avaliado em R$ 150,00, qual é o valor total do terreno?",
+          "alternativas": {
+            "A": "R$ 13.500,00",
+            "B": "R$ 18.000,00",
+            "C": "R$ 24.000,00",
+            "D": "R$ 27.000,00",
+            "E": "R$ 54.000,00"
+          },
+          "gabarito": "D",
+          "comentario": "A área do triângulo é (base × altura) / 2 = (24 × 15) / 2 = 12 × 15 = 180 m². Multiplicando pelo valor do metro quadrado: 180 × 150 = R$ 27.000,00 (alternativa D). A letra E esquece de dividir por 2 na fórmula da área do triângulo (360 × 150 = 54.000); A, B e C decorrem de erros de multiplicação.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-ca6c146877",
+          "materia": "Matemática",
+          "assunto": "Áreas, perímetros e volumes",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Uma caixa-d'água no formato de paralelepípedo reto-retângulo possui dimensões internas de 2 metros de comprimento, 1,5 metro de largura e 1 metro de altura. Estando inicialmente vazia, ela recebe 1.800 litros de água. Sabendo que 1 m³ equivale a 1.000 litros, qual é a altura, em centímetros, atingida pela água dentro da caixa?",
+          "alternativas": {
+            "A": "30 cm",
+            "B": "40 cm",
+            "C": "45 cm",
+            "D": "50 cm",
+            "E": "60 cm"
+          },
+          "gabarito": "E",
+          "comentario": "O volume de 1.800 litros equivale a 1.800 / 1.000 = 1,8 m³. A área da base da caixa é 2 × 1,5 = 3 m². Como Volume = Área da base × altura, temos 1,8 = 3 × h => h = 0,6 m. Convertendo para centímetros: 0,6 × 100 = 60 cm (alternativa E). As letras A, B, C e D resultam de erros no cálculo da área da base ou na divisão de 1,8 por 3.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-4706205ab1",
+          "materia": "Língua Portuguesa",
+          "assunto": "Sinônimos, antônimos e homônimos",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Leia o trecho: \"A equipe atuou de maneira diligente durante toda a coleta de dados no setor rural, conferindo cada endereço antes do registro final.\" No contexto apresentado, a palavra \"diligente\" pode ser substituída, sem prejuízo de sentido, por:",
+          "alternativas": {
+            "A": "apressada",
+            "B": "zelosa",
+            "C": "hesitante",
+            "D": "indiferente",
+            "E": "impaciente"
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta porque \"diligente\" significa cuidadoso, aplicado, zeloso na execução de uma tarefa. A) \"Apressada\" indica pressa excessiva, o que contraria o cuidado descrito. C) \"Hesitante\" remete a dúvida ou insegurança. D) \"Indiferente\" expressa falta de interesse, sentido oposto ao do trecho. E) \"Impaciente\" indica falta de calma, não correspondendo à dedicação da equipe.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-34b916f4c9",
+          "materia": "Língua Portuguesa",
+          "assunto": "Sinônimos, antônimos e homônimos",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Considere a frase: \"O relatório preliminar apontou que as alterações observadas no fluxo migratório da região foram efêmeras.\" O vocábulo que expressa sentido ANTÔNIMO ao de \"efêmeras\", nesse contexto, é:",
+          "alternativas": {
+            "A": "imprecisas",
+            "B": "superficiais",
+            "C": "duradouras",
+            "D": "provisórias",
+            "E": "contestáveis"
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta porque \"efêmeras\" significa passageiras, de curta duração; seu antônimo é \"duradouras\". A) \"Imprecisas\" opõe-se a exatas. B) \"Superficiais\" opõe-se a profundas. D) \"Provisórias\" é sinônimo aproximado de efêmeras, não antônimo. E) \"Contestáveis\" opõe-se a incontestáveis.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-dcd26dbeb6",
+          "materia": "Língua Portuguesa",
+          "assunto": "Sinônimos, antônimos e homônimos",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Assinale a alternativa que preenche, correta e respectivamente, as lacunas do período: \"Durante a _____ extraordinária, o coordenador decidiu _____ os dados incorretos antes da publicação, evitando um prejuízo _____ ao cronograma.\"",
+          "alternativas": {
+            "A": "seção – ratificar – eminente",
+            "B": "sessão – ratificar – iminente",
+            "C": "cessão – retificar – eminente",
+            "D": "seção – retificar – iminente",
+            "E": "sessão – retificar – iminente"
+          },
+          "gabarito": "E",
+          "comentario": "A alternativa E está correta: \"sessão\" refere-se a reunião ou tempo de duração de um encontro; \"retificar\" significa corrigir; \"iminente\" significa prestes a acontecer. A, C e D erram ao empregar \"seção\" (divisão/departamento) ou \"cessão\" (ato de ceder) e \"eminente\" (ilustre/elevado). B erra ao usar \"ratificar\" (confirmar), quando o contexto exige corrigir dados incorretos.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-9156fcd8a8",
+          "materia": "Língua Portuguesa",
+          "assunto": "Sinônimos, antônimos e homônimos",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Assinale a alternativa em que a palavra destacada entre aspas foi empregada INADEQUADAMENTE quanto ao seu significado.",
+          "alternativas": {
+            "A": "O servidor pediu para \"sustar\" a divulgação da tabela até a conferência final.",
+            "B": "A diretoria decidiu \"deferir\" o pedido de acesso aos mapas atualizados.",
+            "C": "O supervisor precisou \"delatar\" o prazo de entrega dos questionários em cinco dias.",
+            "D": "Os técnicos conseguiram \"aferir\" com precisão a área total do setor censitário.",
+            "E": "A nova lei buscou \"descriminar\" a conduta, retirando-lhe o caráter de crime."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C é a incorreta (gabarito), pois \"delatar\" significa denunciar; para indicar prorrogação ou ampliação de prazo, o termo adequado é \"dilatar\". A) \"Sustar\" (suspender, interromper) está correto. B) \"Deferir\" (conceder, aprovar) está correto. D) \"Aferir\" (medir, avaliar) está correto. E) \"Descriminar\" (deixar de considerar crime) está correto.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-d622baac43",
+          "materia": "Língua Portuguesa",
+          "assunto": "Sinônimos, antônimos e homônimos",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Leia o fragmento: \"À primeira vista, a mudança parecia simples, mas, a rigor, exigia a revisão completa de todo o cadastro municipal.\" A expressão \"a rigor\", empregada no trecho, equivale a:",
+          "alternativas": {
+            "A": "em sentido estrito",
+            "B": "de modo aproximado",
+            "C": "com severidade extrema",
+            "D": "por mera formalidade",
+            "E": "em caráter provisório"
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta porque a locução \"a rigor\" significa estritamente falando, com exatidão, em sentido estrito. B) \"De modo aproximado\" indica o contrário de precisão. C) \"Com severidade extrema\" confunde a expressão com o sentido isolado do substantivo rigor (dureza). D) \"Por mera formalidade\" distorce a ideia de exigência real. E) \"Em caráter provisório\" refere-se a tempo, sem relação com a expressão.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-dd4dedc164",
+          "materia": "Língua Portuguesa",
+          "assunto": "Vozes verbais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Assinale a alternativa em que o verbo está empregado na voz reflexiva.",
+          "alternativas": {
+            "A": "Entregaram-se os formulários preenchidos no posto de coleta.",
+            "B": "O recenseador preparou-se com antecedência para a entrevista.",
+            "C": "Precisa-se de voluntários para a conferência dos endereços.",
+            "D": "Os mapas digitais foram atualizados pela equipe técnica.",
+            "E": "A coordenadora revisou os relatórios antes do envio final."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta porque na voz reflexiva quem pratica a ação também a recebe (o recenseador preparou a si mesmo). A) Está na voz passiva sintética (os formulários foram entregues). C) Está na voz ativa, com indeterminação de quem pratica a ação. D) Está na voz passiva analítica. E) Está na voz ativa.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-0dd056d6fb",
+          "materia": "Língua Portuguesa",
+          "assunto": "Vozes verbais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Transpondo a frase \"Os técnicos conferiram os registros cadastrais ontem\" para a voz passiva analítica, mantendo o mesmo tempo verbal, obtém-se:",
+          "alternativas": {
+            "A": "Os registros cadastrais eram conferidos pelos técnicos ontem.",
+            "B": "Os registros cadastrais têm sido conferidos pelos técnicos ontem.",
+            "C": "Conferiram-se os registros cadastrais pelos técnicos ontem.",
+            "D": "Os registros cadastrais foram conferidos pelos técnicos ontem.",
+            "E": "Os registros cadastrais seriam conferidos pelos técnicos ontem."
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta porque \"conferiram\" está no pretérito perfeito do indicativo; na voz passiva analítica, o auxiliar \"ser\" assume o mesmo tempo (\"foram\") seguido do particípio (\"conferidos\"). A) Usa pretérito imperfeito (\"eram\"). B) Usa tempo composto incompatível com \"ontem\". C) Usa forma sintética com agente expresso, contrariando o pedido de passiva analítica. E) Usa futuro do pretérito (\"seriam\").",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-59df670639",
+          "materia": "Língua Portuguesa",
+          "assunto": "Vozes verbais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "A frase \"Novas diretrizes de atendimento serão publicadas no portal oficial\" corresponde, na voz passiva sintética, a:",
+          "alternativas": {
+            "A": "Publicar-se-ão novas diretrizes de atendimento no portal oficial.",
+            "B": "Publicar-se-á novas diretrizes de atendimento no portal oficial.",
+            "C": "Publicam-se novas diretrizes de atendimento no portal oficial.",
+            "D": "Publicaram-se novas diretrizes de atendimento no portal oficial.",
+            "E": "Publicar-se-iam novas diretrizes de atendimento no portal oficial."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: mantém o futuro do presente (\"serão publicadas\" equivale a \"publicar-se-ão\"), aplica a mesóclise exigida pelo início de frase no futuro e concorda no plural com \"novas diretrizes\". B) Erra na concordância ao deixar o verbo no singular. C) Altera o tempo para o presente. D) Altera o tempo para o passado. E) Altera o tempo para o futuro do pretérito.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-6ee23c1b59",
+          "materia": "Língua Portuguesa",
+          "assunto": "Vozes verbais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Assinale a alternativa cuja frase NÃO admite transposição para a voz passiva, segundo a norma-padrão.",
+          "alternativas": {
+            "A": "A equipe revisou o cronograma das visitas domiciliares.",
+            "B": "O sistema registrou todas as alterações do formulário.",
+            "C": "O coordenador distribuiu os dispositivos móveis pela manhã.",
+            "D": "A central validou os dados enviados pelo setor norte.",
+            "E": "Os entrevistadores dependem da colaboração dos moradores."
+          },
+          "gabarito": "E",
+          "comentario": "A alternativa E está correta porque o verbo \"depender\" exige a preposição \"de\" (quem depende, depende de algo), não possuindo complemento direto que possa ser transformado no termo sobre o qual recai a ação na voz passiva. A, B, C e D possuem verbos com complemento direto e admitem passiva (\"O cronograma foi revisado\", \"Todas as alterações foram registradas\", \"Os dispositivos móveis foram distribuídos\", \"Os dados foram validados\").",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-03c946a968",
+          "materia": "Língua Portuguesa",
+          "assunto": "Emprego dos pronomes",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Ao redigir uma correspondência oficial dirigida a um diretor de órgão público, o emprego do pronome de tratamento deve seguir a norma-padrão. Assinale a frase correta:",
+          "alternativas": {
+            "A": "Vossa Senhoria podeis encaminhar o vosso parecer ainda hoje.",
+            "B": "Vossa Senhoria deve encaminhar o seu parecer ainda hoje.",
+            "C": "Sua Senhoria deve encaminhar o vosso parecer ainda hoje.",
+            "D": "Vossa Senhoria deveis encaminhar o seu parecer ainda hoje.",
+            "E": "Sua Senhoria pode encaminhar o vosso parecer ainda hoje."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta porque os pronomes de tratamento exigem verbo e pronomes possessivos na terceira pessoa (\"deve\", \"seu\"), usando-se \"Vossa\" quando se fala diretamente com a autoridade. A e D erram ao flexionar o verbo na segunda pessoa do plural (\"podeis\", \"deveis\"). C e E erram ao usar \"Sua\" (usado quando se fala da autoridade, e não com ela) e o possessivo \"vosso\".",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-4f7aaa391a",
+          "materia": "Língua Portuguesa",
+          "assunto": "Emprego dos pronomes",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Assinale a alternativa em que o emprego do pronome pessoal está em conformidade com a norma-padrão.",
+          "alternativas": {
+            "A": "O supervisor trouxe os mapas para mim conferir antes da saída.",
+            "B": "Entre eu e você, não houve qualquer divergência sobre o roteiro.",
+            "C": "O coordenador encontrou-lhe no posto de coleta pela manhã.",
+            "D": "Os relatórios estavam prontos, mas ninguém os entregou no prazo.",
+            "E": "O formulário está preenchido; basta entregar ele na secretaria."
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta porque \"os\" substitui adequadamente \"os relatórios\" junto ao verbo \"entregar\", e o pronome indefinido \"ninguém\" atrai o pronome para antes do verbo. A) Antes de verbo no infinitivo, usa-se \"eu\" (\"para eu conferir\"). B) Após a preposição \"entre\", usa-se \"mim\" (\"Entre mim e você\"). C) Quem encontra, encontra alguém (sem preposição), exigindo \"encontrou-o\" em vez de \"encontrou-lhe\". E) O pronome reto \"ele\" não deve ser usado como complemento direto; o padrão exige \"entregá-lo\".",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-551a4e4082",
+          "materia": "Língua Portuguesa",
+          "assunto": "Emprego dos pronomes",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Assinale a alternativa em que a colocação do pronome oblíquo átono respeita integralmente a norma-padrão.",
+          "alternativas": {
+            "A": "Me informaram que o treinamento começaria às oito horas.",
+            "B": "Não entregarei-lhe os documentos sem a assinatura do responsável.",
+            "C": "Em se tratando de dados sigilosos, o cuidado precisa ser redobrado.",
+            "D": "Sempre lembramos-nos das orientações passadas na capacitação.",
+            "E": "Os dados que coletaram-se ontem já estão disponíveis no servidor."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta porque a construção formada pela preposição \"em\" seguida de gerúndio exige próclise (\"Em se tratando\"). A) A norma-padrão não admite iniciar frase com pronome oblíquo átono (o correto é \"Informaram-me\"). B) A palavra negativa \"não\" atrai o pronome (\"Não lhe entregarei\"), além de não se usar ênclise no futuro do presente. D) \"Sempre\" atrai próclise (\"Sempre nos lembramos\"), e a forma enclítica correta perderia o \"s\" final (\"lembramo-nos\"). E) O pronome relativo \"que\" exige próclise (\"que se coletaram\").",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-11f715c311",
+          "materia": "Língua Portuguesa",
+          "assunto": "Emprego dos pronomes",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Leia o trecho: \"A entrevista presencial e a pesquisa telefônica são métodos complementares: _____ reduz custos operacionais em centros urbanos, enquanto _____ assegura o atendimento em locais sem sinal de telefonia.\" Para retomar corretamente os termos já citados, as lacunas devem ser preenchidas, respectivamente, por:",
+          "alternativas": {
+            "A": "essa – aquela",
+            "B": "aquela – esta",
+            "C": "essa – esta",
+            "D": "esta – essa",
+            "E": "esta – aquela"
+          },
+          "gabarito": "E",
+          "comentario": "A alternativa E está correta: na retomada de dois elementos mencionados anteriormente, usa-se \"esta\" para o mais próximo (\"a pesquisa telefônica\", que reduz custos em centros urbanos) e \"aquela\" para o mais distante (\"a entrevista presencial\", que assegura atendimento onde não há sinal de telefonia). A, C e D empregam \"essa\" indevidamente nessa oposição binária. B inverte a referência lógica dos métodos.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-1bb0237d90",
+          "materia": "Língua Portuguesa",
+          "assunto": "Emprego dos pronomes",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Assinale a alternativa em que o pronome relativo está empregado em total conformidade com a norma-padrão.",
+          "alternativas": {
+            "A": "A pesquisadora cujas anotações orientaram o levantamento recebeu elogios.",
+            "B": "O município onde percorremos durante a semana possui três distritos rurais.",
+            "C": "A reunião onde definimos as metas durou mais de duas horas.",
+            "D": "O coordenador cujo o relatório foi premiado assumirá a nova unidade.",
+            "E": "O formulário que os campos estavam incompletos foi devolvido à equipe."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta porque \"cujas\" indica posse (as anotações da pesquisadora), concorda em gênero e número com o termo seguinte (\"anotações\") e não admite artigo depois dele. B) O verbo \"percorrer\" não pede a preposição \"em\", portanto não cabe \"onde\" (o correto é \"que\"). C) \"Onde\" só deve ser usado para lugar físico; para \"reunião\", usa-se \"em que\" ou \"na qual\". D) É incorreto colocar artigo após \"cujo\" (\"cujo o\"). E) A ideia de posse exige \"cujos campos\".",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-b7279683b9",
+          "materia": "Língua Portuguesa",
+          "assunto": "Sequência lógica de frases e parágrafos",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Considere os quatro períodos abaixo, que compõem um parágrafo coeso sobre o planejamento do censo:\n1. Com base nos dados obtidos nessas visitas, os gestores públicos definem prioridades de investimento em saúde, educação e infraestrutura.\n2. Para que esse retrato seja confiável, é indispensável capacitar adequadamente os recenseadores antes do trabalho de campo.\n3. O censo demográfico tem como objetivo retratar com precisão as condições de vida da população de um país.\n4. Uma vez concluída a etapa de treinamento, as equipes visitam os domicílios para coletar as informações previstas no questionário.\nA sequência lógica correta desses períodos para formar um parágrafo coerente é:",
+          "alternativas": {
+            "A": "3 – 1 – 2 – 4",
+            "B": "3 – 2 – 4 – 1",
+            "C": "2 – 4 – 3 – 1",
+            "D": "4 – 1 – 3 – 2",
+            "E": "1 – 3 – 2 – 4"
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: o período 3 apresenta o tema (\"retratar com precisão\"); o 2 retoma \"esse retrato\" e introduz a capacitação; o 4 retoma \"a etapa de treinamento\" e descreve as visitas domiciliares; o 1 retoma \"nessas visitas\" e fecha com o uso dos dados. A) Coloca 1 antes de mencionar as visitas. C, D e E iniciam o parágrafo com expressões que dependem de informações ainda não apresentadas (\"esse retrato\", \"a etapa de treinamento\", \"nessas visitas\").",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-a8cf32f17a",
+          "materia": "Língua Portuguesa",
+          "assunto": "Sequência lógica de frases e parágrafos",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Leia os cinco trechos numerados a seguir, originalmente dispostos fora de ordem:\n1. Diante desse cenário, diversas cidades passaram a investir na ampliação de ciclovias e na integração do transporte coletivo.\n2. O crescimento acelerado da frota de automóveis particulares transformou a rotina das grandes metrópoles nas últimas décadas.\n3. Embora essas medidas demandem altos recursos iniciais, os resultados costumam aparecer na redução do tempo médio de deslocamento.\n4. Como consequência direta desse aumento, os congestionamentos tornaram-se mais frequentes e elevaram os níveis de poluição do ar.\n5. Além do ganho na mobilidade, a menor circulação de veículos individuais contribui para melhorar a qualidade de vida dos moradores.\nA ordem que restabelece a sequência lógica e coesa do texto é:",
+          "alternativas": {
+            "A": "2 – 1 – 4 – 3 – 5",
+            "B": "4 – 2 – 1 – 5 – 3",
+            "C": "2 – 4 – 1 – 3 – 5",
+            "D": "1 – 3 – 5 – 2 – 4",
+            "E": "2 – 4 – 3 – 1 – 5"
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: o trecho 2 introduz o aumento da frota; o 4 apresenta a consequência \"desse aumento\" (congestionamentos e poluição); o 1 traz a reação \"diante desse cenário\" (investimento em ciclovias e transporte); o 3 avalia \"essas medidas\" e cita a redução do tempo de deslocamento; o 5 acrescenta outro benefício \"além do ganho na mobilidade\". A) Quebra o elo entre 2 e 4. B e D iniciam com retomadas sem referente prévio. E) Coloca \"essas medidas\" (3) antes de citá-las (1).",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-ccf80bbaf0",
+          "materia": "Língua Portuguesa",
+          "assunto": "Sequência lógica de frases e parágrafos",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Observe os três períodos numerados a seguir, nos quais os conectivos responsáveis pela sequência lógica foram omitidos:\n1. A digitalização dos registros públicos agiliza o atendimento ao cidadão e reduz o consumo de papel.\n2. _____, a transição para o ambiente digital exige investimentos contínuos em segurança da informação para evitar vazamentos.\n3. _____, órgãos governamentais precisam equilibrar inovação tecnológica e proteção de dados pessoais.\nAssinale a alternativa que preenche, correta e respectivamente, as lacunas, mantendo a relação de contraste no período 2 e de conclusão no período 3:",
+          "alternativas": {
+            "A": "Portanto – Entretanto",
+            "B": "Além disso – Contudo",
+            "C": "Porquanto – Logo",
+            "D": "Todavia – Por conseguinte",
+            "E": "Ademais – Conquanto"
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta porque \"Todavia\" estabelece oposição/contraste em relação às vantagens citadas no período 1, e \"Por conseguinte\" introduz a conclusão decorrente dos dois períodos anteriores. A) Inverte as relações (conclusão antes de contraste). B) Usa adição (\"Além disso\") e contraste (\"Contudo\"). C) \"Porquanto\" indica causa ou explicação, não contraste. E) \"Ademais\" indica adição, e \"Conquanto\" equivale a \"embora\", não expressando conclusão.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-52faab1e76",
+          "materia": "Língua Portuguesa",
+          "assunto": "Flexão verbal",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Assinale a alternativa que preenche, correta e respectivamente, as lacunas da frase: \"Quando os supervisores _____ ao posto amanhã e _____ que a equipe _____ todos os registros atualizados desde a semana passada, aprovarão o trabalho.\"",
+          "alternativas": {
+            "A": "vierem – virem – manteve",
+            "B": "virem – verem – manteve",
+            "C": "vierem – verem – manteu",
+            "D": "virem – virem – mantiveram",
+            "E": "vinherem – virem – manteu"
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: o futuro do subjuntivo de \"vir\" é \"vierem\", o futuro do subjuntivo de \"ver\" é \"virem\", e o pretérito perfeito do indicativo de \"manter\" (conjugado como \"ter\", concordando com \"a equipe\") é \"manteve\". B e D confundem \"vir\" com \"ver\" na primeira lacuna, e D ainda erra a concordância de \"mantiveram\". C e E apresentam formas inexistentes na norma-padrão (\"verem\", \"manteu\", \"vinherem\").",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-8f34f23e85",
+          "materia": "Língua Portuguesa",
+          "assunto": "Flexão verbal",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Assinale a alternativa em que a forma verbal destacada entre aspas está flexionada CORRETAMENTE segundo a norma-padrão.",
+          "alternativas": {
+            "A": "O coordenador \"interviu\" prontamente para resolver o impasse no setor.",
+            "B": "Os documentos não \"caberam\" na pasta destinada ao arquivamento.",
+            "C": "Se a diretoria \"propor\" um novo calendário, faremos os ajustes necessários.",
+            "D": "Caso ela \"reavesse\" os dados apagados, o relatório seria entregue hoje.",
+            "E": "Os técnicos \"detiveram\" a falha no sistema antes da perda dos arquivos."
+          },
+          "gabarito": "E",
+          "comentario": "A alternativa E está correta porque \"deter\" segue a conjugação de \"ter\" (tiveram -> detiveram). A) \"Intervir\" segue \"vir\", sendo correto \"interveio\". B) O pretérito perfeito de \"caber\" é \"couberam\". C) \"Propor\" segue \"pôr\" no futuro do subjuntivo, sendo correto \"propuser\". D) \"Reaver\" segue \"haver\", sendo correto \"reouvesse\".",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-2c0cd965f4",
+          "materia": "Língua Portuguesa",
+          "assunto": "Flexão verbal",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Assinale a alternativa em que todas as formas verbais estão corretamente flexionadas conforme a norma-padrão.",
+          "alternativas": {
+            "A": "Se não houvessem atrasos, nós requeríamos a liberação imediata do lote.",
+            "B": "Quando eles requiserem a certidão, o setor proverá os recursos necessários.",
+            "C": "Embora o sistema contenha filtros automáticos, ninguém previu aquela oscilação.",
+            "D": "O gestor manteu a equipe unida para que os prazos fossem cumpridos.",
+            "E": "Eles despuseram os cadernos na mesa e trouceram as planilhas impressas."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: \"conter\" segue \"ter\" (\"contenha\") e \"prever\" segue \"ver\" (\"previu\"). A) \"Haver\" no sentido de existir é impessoal (\"houvesse\"), e o contexto pede \"requereríamos\". B) \"Requerer\" não segue \"querer\" no futuro do subjuntivo; o correto é \"requererem\". D) O correto é \"manteve\". E) As formas corretas são \"dispuseram\" e \"trouxeram\".",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-1d56757ce7",
+          "materia": "Língua Portuguesa",
+          "assunto": "Regência verbal e nominal",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Assinale a alternativa em que a regência nominal está em total conformidade com a norma-padrão.",
+          "alternativas": {
+            "A": "O coordenador mostrou-se favorável à ampliação do horário de atendimento.",
+            "B": "O novo manual é acessível por todos os recenseadores da região.",
+            "C": "A equipe demonstrou total aversão com atrasos injustificados.",
+            "D": "A proposta apresentada é compatível nos recursos disponíveis.",
+            "E": "O relatório final foi análogo por aquele entregue no ano anterior."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta porque o adjetivo \"favorável\" rege a preposição \"a\", que se funde ao artigo feminino de \"ampliação\", formando \"à\". B) \"Acessível\" rege a preposição \"a\" (\"acessível a todos\"). C) \"Aversão\" rege \"a\" ou \"por\", não \"com\". D) \"Compatível\" rege \"com\" (\"compatível com os recursos\"). E) \"Análogo\" rege \"a\" (\"análogo àquele\").",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-09a9496085",
+          "materia": "Língua Portuguesa",
+          "assunto": "Regência verbal e nominal",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Leia o período: \"A proposta é compatível _____ orçamento previsto, benéfica _____ moradores da zona rural e isenta _____ tarifas adicionais.\" As lacunas são preenchidas, correta e respectivamente, por:",
+          "alternativas": {
+            "A": "ao – pelos – a",
+            "B": "com o – aos – de",
+            "C": "pelo – com os – em",
+            "D": "com o – nos – por",
+            "E": "do – aos – com"
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta porque a norma-padrão estabelece as regências nominais \"compatível com\" (com o orçamento), \"benéfica a\" (aos moradores) e \"isenta de\" (de tarifas). A, C, D e E empregam preposições incompatíveis com ao menos dois dos adjetivos da frase.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-627b60fe41",
+          "materia": "Língua Portuguesa",
+          "assunto": "Regência verbal e nominal",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Na língua portuguesa, alguns verbos mudam de sentido ou exigem preposições específicas segundo a norma-padrão. Assinale a alternativa em que a regência verbal está CORRETA para o sentido indicado entre parênteses.",
+          "alternativas": {
+            "A": "O servidor visava o cargo de supervisão desde o início do contrato. (almejar)",
+            "B": "A nova regra implicou em mudanças imediatas no cadastro. (acarretar)",
+            "C": "O técnico procedeu a conferência dos endereços no aplicativo. (realizar)",
+            "D": "A equipe preferiu revisar o roteiro a iniciar a coleta sem mapas. (dar primazia)",
+            "E": "Os participantes desobedeceram o regulamento do processo seletivo. (descumprir)"
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta porque o verbo \"preferir\" exige a preposição \"a\" entre os termos comparados (preferir uma coisa a outra). A) \"Visar\" no sentido de almejar exige preposição \"a\" (\"visava ao cargo\"). B) \"Implicar\" no sentido de acarretar não admite a preposição \"em\" (\"implicou mudanças\"). C) \"Proceder\" no sentido de realizar exige a preposição \"a\" (\"procedeu à conferência\"). E) \"Desobedecer\" exige a preposição \"a\" (\"desobedeceram ao regulamento\").",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
         }
       ],
       "simulados": [],
