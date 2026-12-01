@@ -311,6 +311,20 @@ async function carregarBancoCompartilhado(){
       if(!Array.isArray(localProj.questoes)) localProj.questoes = [];
       if(!Array.isArray(localProj.simulados)) localProj.simulados = [];
 
+      // Remove questões descartadas no banco compartilhado (lista de ids em "questoesRemovidas")
+      if(Array.isArray(sharedProj.questoesRemovidas) && sharedProj.questoesRemovidas.length){
+        const idsRem = new Set(sharedProj.questoesRemovidas);
+        const antes = localProj.questoes.length;
+        localProj.questoes = localProj.questoes.filter(q => !idsRem.has(q.id));
+        if(localProj.questoes.length !== antes){
+          alterou = true;
+          if(ui.simuladoTemp && ui.simuladoTemp.questoes && ui.simuladoTemp.questoes.some(x => idsRem.has(x.id))){
+            ui.simuladoTemp = null; saveSimuladoTemp(null);
+            if(ui.subtela === 'prova') ui.subtela = 'montar';
+          }
+        }
+      }
+
       const mapaLocal = new Map(localProj.questoes.map(q => [q.id, q]));
       const sharedQuestoes = Array.isArray(sharedProj.questoes) ? sharedProj.questoes : [];
 
@@ -335,7 +349,7 @@ async function carregarBancoCompartilhado(){
         }
       });
 
-      ['padraoQuestoes', 'treinoPorAssunto'].forEach(campo => {
+      ['padraoQuestoes', 'treinoPorAssunto', 'questoesRemovidas'].forEach(campo => {
         if(sharedProj[campo] !== undefined && JSON.stringify(localProj[campo]) !== JSON.stringify(sharedProj[campo])){
           localProj[campo] = sharedProj[campo];
           alterou = true;
