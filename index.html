@@ -283,6 +283,16 @@ function loadDB(){
   }
 }
 
+let aulas = {};
+async function carregarAulas(){
+  try{
+    const resp = await fetch('./aulas.json', { cache: 'no-store' });
+    if(!resp.ok) return;
+    aulas = await resp.json();
+    if(ui.subtela === 'estudar') render();
+  }catch(e){ console.warn('Não foi possível carregar aulas.json:', e); }
+}
+
 async function carregarBancoCompartilhado(){
   try{
     const resp = await fetch('./dados.json', { cache: 'no-store' });
@@ -315,7 +325,7 @@ async function carregarBancoCompartilhado(){
           });
           alterou = true;
         } else {
-          const camposSync = ['materia', 'assunto', 'banca', 'ano', 'enunciado', 'alternativas', 'correta', 'comentario'];
+          const camposSync = ['materia', 'assunto', 'banca', 'ano', 'enunciado', 'alternativas', 'gabarito', 'comentario'];
           camposSync.forEach(campo => {
             if(sq[campo] !== undefined && JSON.stringify(existente[campo]) !== JSON.stringify(sq[campo])){
               existente[campo] = sq[campo];
@@ -325,12 +335,12 @@ async function carregarBancoCompartilhado(){
         }
       });
 
-      if(sharedProj.padraoQuestoes && typeof sharedProj.padraoQuestoes === 'object'){
-        if(JSON.stringify(localProj.padraoQuestoes) !== JSON.stringify(sharedProj.padraoQuestoes)){
-          localProj.padraoQuestoes = sharedProj.padraoQuestoes;
+      ['padraoQuestoes', 'treinoPorAssunto'].forEach(campo => {
+        if(sharedProj[campo] !== undefined && JSON.stringify(localProj[campo]) !== JSON.stringify(sharedProj[campo])){
+          localProj[campo] = sharedProj[campo];
           alterou = true;
         }
-      }
+      });
     });
 
     if(!db.projetoAtual || !db.projetos[db.projetoAtual]){
@@ -392,6 +402,7 @@ let ui = {
   duplicatasCalculadas: null,
   modoZen: false,
   presetMontar: 'padrao',
+  estudoAssunto: null,
   qtdsPersonalizadas: (() => { try { return JSON.parse(localStorage.getItem('simulados_qtd_custom') || '{}'); } catch(e){ return {}; } })()
 };
 
@@ -516,6 +527,7 @@ function renderMain(){
     ['importar','Importar'],
     ['montar','Montar simulado'],
     ['historico','Histórico'],
+    ['estudar','Estudar'],
     ['estatisticas','Estatísticas']
   ];
   let tabsHtml = tabs.map(([id,label]) => `
@@ -531,6 +543,7 @@ function renderMain(){
   else if(ui.subtela === 'resultado') conteudo = renderResultado(p);
   else if(ui.subtela === 'historico') conteudo = renderHistorico(p);
   else if(ui.subtela === 'estatisticas') conteudo = renderEstatisticas(p);
+  else if(ui.subtela === 'estudar') conteudo = renderEstudar(p);
 
   return `
     <div id="main">
@@ -1321,6 +1334,135 @@ function renderHistorico(p){
   return `<div class="card">${lista}</div>`;
 }
 
+
+/* ===================== ABA: ESTUDAR ===================== */
+function formatarTextoAula(txt){
+  return escapeHtml(txt).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+}
+
+function calcularAssuntosEstudo(p){
+  const porId = {};
+  p.questoes.forEach(q => { porId[q.id] = q; });
+  const mapa = {};
+  p.questoes.forEach(q => {
+    if(!q.assunto) return;
+    const chave = q.materia + '||' + q.assunto;
+    if(!mapa[chave]) mapa[chave] = { materia: q.materia, assunto: q.assunto, total: 0, erros: 0, questoesErradas: new Set() };
+    mapa[chave].total++;
+  });
+  (p.simulados || []).forEach(sim => {
+    (sim.respostas || []).forEach(r => {
+      const q = porId[r.questaoId];
+      if(!q || !q.assunto || r.correta) return;
+      const item = mapa[q.materia + '||' + q.assunto];
+      if(!item) return;
+      item.erros++;
+      item.questoesErradas.add(q.id);
+    });
+  });
+  return Object.values(mapa);
+}
+
+function obterAula(materia, assunto){
+  return aulas && aulas[materia] && aulas[materia][assunto] ? aulas[materia][assunto] : null;
+}
+
+function renderEstudar(p){
+  const itens = calcularAssuntosEstudo(p);
+  if(itens.length === 0){
+    return `<div class="empty-state"><h3>Sem assuntos cadastrados</h3><p class="muted">As questões ainda não têm assunto definido.</p></div>`;
+  }
+  if(ui.estudoAssunto){
+    const sel = itens.find(i => i.materia === ui.estudoAssunto.materia && i.assunto === ui.estudoAssunto.assunto);
+    if(sel) return renderAulaAssunto(p, sel);
+    ui.estudoAssunto = null;
+  }
+
+  const cardItem = (i) => {
+    const temAula = !!obterAula(i.materia, i.assunto);
+    const badgeErro = i.erros > 0
+      ? `<span style="color:var(--bad, #c0392b);font-weight:600;">${i.erros} erro(s) em ${i.questoesErradas.size} questão(ões)</span>`
+      : `<span class="muted">Sem erros</span>`;
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;" data-acao="estudar-abrir" data-materia="${escapeAttr(i.materia)}" data-assunto="${escapeAttr(i.assunto)}">
+        <div>
+          <strong>${escapeHtml(i.assunto)}</strong>
+          <div class="muted">${escapeHtml(i.materia)} · ${i.total} questão(ões) no banco${temAula ? '' : ' · aula em breve'}</div>
+        </div>
+        <div>${badgeErro}</div>
+      </div>`;
+  };
+
+  const fracos = itens.filter(i => i.erros > 0).sort((a, b) => b.erros - a.erros || a.assunto.localeCompare(b.assunto));
+  const todos = itens.slice().sort((a, b) => a.materia.localeCompare(b.materia) || a.assunto.localeCompare(b.assunto));
+
+  const blocoFracos = fracos.length > 0
+    ? `<div class="card"><h3>Seus pontos fracos</h3><p class="muted" style="margin-top:0;">Assuntos em que você errou questões, do que mais errou para o que menos errou.</p>${fracos.map(cardItem).join('')}</div>`
+    : `<div class="card"><h3>Seus pontos fracos</h3><p class="muted">Você ainda não errou nenhuma questão com assunto definido. Faça um simulado e volte aqui — os assuntos em que errar aparecerão primeiro nesta lista.</p></div>`;
+
+  const materias = Array.from(new Set(todos.map(i => i.materia)));
+  const blocoTodos = `<div class="card"><h3>Todos os assuntos</h3>${materias.map(m => `
+      <h4 style="margin:14px 0 0;">${escapeHtml(m)}</h4>
+      ${todos.filter(i => i.materia === m).map(cardItem).join('')}`).join('')}</div>`;
+
+  return blocoFracos + blocoTodos;
+}
+
+function renderAulaAssunto(p, item){
+  const aula = obterAula(item.materia, item.assunto);
+  const qtdTreino = Math.min(item.total, parseInt(p.treinoPorAssunto, 10) || 10);
+  let corpo;
+  if(aula){
+    const erros = Array.isArray(aula.errosComuns) && aula.errosComuns.length
+      ? `<h4>Erros comuns</h4><ul>${aula.errosComuns.map(e => `<li>${formatarTextoAula(e)}</li>`).join('')}</ul>` : '';
+    corpo = `
+      <h4>Conceito</h4><p>${formatarTextoAula(aula.conceito || '')}</p>
+      ${aula.exemplo ? `<h4>Exemplo resolvido</h4><p>${formatarTextoAula(aula.exemplo)}</p>` : ''}
+      ${erros}
+      ${aula.dica ? `<h4>Dica de prova</h4><p>${formatarTextoAula(aula.dica)}</p>` : ''}`;
+  } else {
+    corpo = `<p class="muted">A aula deste assunto ainda não foi publicada. Enquanto isso, você pode treinar com as questões abaixo.</p>`;
+  }
+  return `
+    <div class="card">
+      <button class="btn secundario" data-acao="estudar-voltar">← Voltar</button>
+      <h3 style="margin-top:14px;">${escapeHtml(item.assunto)}</h3>
+      <div class="muted">${escapeHtml(item.materia)}${item.erros > 0 ? ` · você errou ${item.erros} vez(es) neste assunto` : ''}</div>
+      <div style="line-height:1.6;margin-top:10px;">${corpo}</div>
+      <div style="margin-top:18px;">
+        <button class="btn" data-acao="estudar-treinar" data-materia="${escapeAttr(item.materia)}" data-assunto="${escapeAttr(item.assunto)}">Treinar este assunto (${qtdTreino} questões)</button>
+      </div>
+    </div>`;
+}
+
+function treinarAssunto(materia, assunto){
+  const p = projetoAtual();
+  if(!p) return;
+  const errosPorId = {};
+  (p.simulados || []).forEach(sim => (sim.respostas || []).forEach(r => { if(!r.correta) errosPorId[r.questaoId] = (errosPorId[r.questaoId] || 0) + 1; }));
+  const pool = p.questoes.filter(q => q.materia === materia && q.assunto === assunto);
+  if(pool.length === 0){ alert('Nenhuma questão encontrada para este assunto.'); return; }
+  const qtd = Math.min(pool.length, parseInt(p.treinoPorAssunto, 10) || 10);
+  // Prioriza as questões que a pessoa já errou, depois completa com as demais
+  const erradas = embaralharArray(pool.filter(q => errosPorId[q.id]));
+  const outras = embaralharArray(pool.filter(q => !errosPorId[q.id]));
+  const selecionadas = erradas.concat(outras).slice(0, qtd);
+
+  ui.simuladoTemp = {
+    questoes: selecionadas.map(q => ({ id: q.id, ordemAlts: embaralharArray(Object.keys(q.alternativas).sort()) })),
+    respostas: {},
+    modoProva: false,
+    questaoAtualIdx: 0,
+    tempoInicio: Date.now(),
+    tempoDecorrido: 0
+  };
+  ui.descartadasTemp = {};
+  ui.marcadasTemp = new Set();
+  saveSimuladoTemp(ui.simuladoTemp);
+  ui.subtela = 'prova';
+  render();
+}
+
 function renderEstatisticas(p){
   if(!p.simulados || p.simulados.length === 0){
     return `<div class="empty-state"><h3>Faça ao menos um simulado para ver estatísticas</h3></div>`;
@@ -1590,6 +1732,9 @@ function ligarEventosGlobais(){
         saveDB(); render(); break;
       }
       case 'iniciar-simulado': iniciarSimulado(); break;
+      case 'estudar-abrir': ui.estudoAssunto = { materia: el.getAttribute('data-materia'), assunto: el.getAttribute('data-assunto') }; render(); window.scrollTo(0, 0); break;
+      case 'estudar-voltar': ui.estudoAssunto = null; render(); break;
+      case 'estudar-treinar': treinarAssunto(el.getAttribute('data-materia'), el.getAttribute('data-assunto')); break;
       case 'responder': responderQuestao(el.getAttribute('data-qid'), el.getAttribute('data-letra')); break;
       case 'nav-ir-questao': ui.simuladoTemp.questaoAtualIdx = parseInt(el.getAttribute('data-idx'), 10); render(); break;
       case 'mudar-questao': ui.simuladoTemp.questaoAtualIdx += parseInt(el.getAttribute('data-dir'), 10); render(); break;
@@ -1678,6 +1823,7 @@ function ligarEventosGlobais(){
 
 render();
 carregarBancoCompartilhado();
+carregarAulas();
 </script>
 </body>
 </html>
