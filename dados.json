@@ -2245,16 +2245,16 @@
           "assunto": "O IBGE e o Censo Agropecuário",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Entre os resultados esperados dentro do objetivo do 12º Censo Agropecuário, Florestal e Aquícola, encontra-se a produção de edições digitais com análises e tabulações sobre cerca de 5,1 milhões de estabelecimentos agropecuários, bem como a",
+          "enunciado": "Um dos resultados esperados do 12º Censo Agropecuário, Florestal e Aquícola é criar edições digitais com análises e tabelas sobre cerca de 5,1 milhões de estabelecimentos agropecuários. Outro resultado esperado é a",
           "alternativas": {
-            "A": "substituição definitiva dos registros administrativos municipais por cadastros fiscais rurais elaborados pelo IBGE.",
-            "B": "divulgação nominal dos produtores rurais de maior faturamento para subsidiar a cobrança de tributos federais.",
-            "C": "restrição das tabulações apenas às grandes regiões do país, sem detalhamento em nível municipal.",
-            "D": "estruturação de um cadastro de estabelecimentos agropecuários específico para a implementação de pesquisas amostrais.",
-            "E": "eliminação da estratificação por tipologias produtivas, tratando agricultura familiar e patronal de forma homogênea."
+            "A": "troca definitiva dos registros das prefeituras por cadastros de impostos rurais feitos pelo IBGE.",
+            "B": "divulgação do nome dos produtores rurais que mais ganham para ajudar a cobrar impostos federais.",
+            "C": "entrega de tabelas apenas para as grandes regiões do país, sem mostrar os dados por município.",
+            "D": "criação de um cadastro de estabelecimentos agropecuários voltado para pesquisas amostrais.",
+            "E": "retirada da divisão por tipos de produção, tratando agricultura familiar e patronal como iguais."
           },
           "gabarito": "D",
-          "comentario": "A alternativa D está correta e consta explicitamente entre os itens esperados dentro do objetivo do Censo Agropecuário: estruturar um cadastro de estabelecimentos agropecuários específico para a implementação de pesquisas amostrais. A e B são incorretas porque o IBGE produz informações estatísticas e preserva o sigilo, não realizando atividade fiscal ou divulgação nominal. C está errada porque os resultados são referidos a municípios, unidades da federação e grandes regiões. E está errada porque um dos objetivos é justamente oferecer informações estratificadas segundo diferentes tipologias (agricultura familiar, médio produtor, patronal, PCTs etc.). Apostila, cap. O 12º Censo Agropecuário, Florestal e Aquícola, p. 9.",
+          "comentario": "A letra D está correta. Um dos resultados esperados do Censo Agropecuário é montar um cadastro de estabelecimentos agropecuários voltado para pesquisas amostrais. A e B estão erradas porque o IBGE faz estatísticas e mantém o sigilo, sem cobrar impostos ou divulgar nomes. C está errada porque os dados saem por município, estado e grande região. E está errada porque o Censo separa os dados por tipos de produção (agricultura familiar, médio produtor, patronal, PCTs etc.). Apostila, cap. O 12º Censo Agropecuário, Florestal e Aquícola, p. 9.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -2325,7 +2325,7 @@
           "assunto": "Estrutura censitária e funções",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Durante a coleta de dados em um estado, são identificados erros recorrentes no preenchimento de quesitos sobre efetivos animais em determinada região. Na estrutura do Centro Estadual de Qualidade (CEQ), qual profissional tem a atribuição específica de supervisionar a qualidade dos dados coletados em campo, orientando os ACSs e os Recenseadores na correção dos erros identificados ou na necessidade de reforço de treinamentos?",
+          "enunciado": "Durante a coleta em um estado, surgem vários erros ao preencher perguntas sobre animais em uma região. No Centro Estadual de Qualidade (CEQ), quem supervisiona a qualidade dos dados em campo? Esse profissional também orienta os ACSs e os Recenseadores a corrigir erros ou reforçar treinamentos.",
           "alternativas": {
             "A": "Agente Censitário de Informática (ACI).",
             "B": "Agente Censitário Administrativo (ACA).",
@@ -2334,7 +2334,7 @@
             "E": "Analista Censitário Nacional."
           },
           "gabarito": "D",
-          "comentario": "A alternativa D está correta: o Agente Censitário de Qualidade (ACQ) é o responsável por supervisionar a qualidade dos dados coletados em campo, orientando os Agentes Censitários Supervisores (ACS) e os Recenseadores na correção de erros identificados ou na necessidade de reforço de treinamentos. A (ACI), B (ACA) e C (AOR) atuam no Posto Censitário em funções de TI, apoio administrativo e gestão do posto, respectivamente. E (Analista Censitário Nacional) atua no CNQ, em nível nacional, coordenando os ACQs do CNQ. Apostila, cap. Estrutura Organizacional Censitária, p. 14-15.",
+          "comentario": "A letra D está correta. O Agente Censitário de Qualidade (ACQ) supervisiona a qualidade dos dados coletados em campo. Ele também orienta os Agentes Censitários Supervisores (ACS) e os Recenseadores para corrigir erros ou reforçar treinamentos. A (ACI), B (ACA) e C (AOR) trabalham no Posto Censitário com informática, apoio administrativo e gestão do posto. E (Analista Censitário Nacional) atua no CNQ, em nível nacional, coordenando os ACQs do CNQ. Apostila, cap. Estrutura Organizacional Censitária, p. 14-15.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -2425,16 +2425,16 @@
           "assunto": "Estrutura censitária e funções",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Durante a rotina de trabalho em campo, um produtor rural informa ao Recenseador que não poderá responder ao questionário naquele momento, pois está em meio à ordenha, mas se dispõe a recebê-lo no dia seguinte às 14h. Considerando as atribuições do Recenseador, a conduta adequada é",
+          "enunciado": "Durante o trabalho em campo, um produtor rural diz ao Recenseador que não pode responder naquela hora porque está tirando leite. Porém, ele aceita recebê-lo no dia seguinte às 14h. De acordo com as funções do Recenseador, o correto a fazer é",
           "alternativas": {
-            "A": "encerrar definitivamente a visita de campo e excluir o estabelecimento da lista prévia por recusa formal do informante.",
-            "B": "preencher o questionário por estimativa visual a partir da porteira do imóvel, evitando novo deslocamento até o local.",
-            "C": "encaminhar imediatamente a ocorrência ao ACA para que a equipe administrativa do posto efetue a entrevista por telefone.",
-            "D": "entregar o DMC em confiança ao produtor para que ele preencha as respostas e devolva o aparelho no Posto Censitário.",
-            "E": "agendar a entrevista conforme solicitado e gerir sua realização, zelando pelo DMC e pela confidencialidade."
+            "A": "encerrar a visita de vez e tirar o estabelecimento da lista prévia por recusa do informante.",
+            "B": "preencher o questionário olhando da porteira do terreno, para evitar uma nova ida até o local.",
+            "C": "passar o caso logo ao ACA para que a equipe administrativa do posto faça a entrevista por telefone.",
+            "D": "deixar o DMC com o produtor para ele responder sozinho e devolver o aparelho no Posto Censitário.",
+            "E": "marcar a entrevista no horário pedido e cuidar para fazê-la, zelando pelo DMC e pelo sigilo."
           },
           "gabarito": "E",
-          "comentario": "A alternativa E está correta: entre as atribuições expressas do Recenseador está agendar entrevistas, se solicitado pelo informante, e gerenciar sua realização, além de zelar pela integridade do DMC e pela confidencialidade das informações coletadas. A está errada porque pedir reagendamento não é recusa nem autoriza exclusão. B contraria a coleta presencial com entrevista. C atribui coleta ao ACA. D viola o dever de zelar pela integridade do DMC e o procedimento de coleta. Apostila, cap. Estrutura Organizacional Censitária, p. 18.",
+          "comentario": "A letra E está correta. Faz parte do trabalho do Recenseador marcar entrevistas quando o informante pedir e cuidar para que elas aconteçam. Ele também deve cuidar do DMC e manter o sigilo das informações. A está errada porque pedir outro horário não é recusa nem permite excluir o local. B desrespeita a regra de entrevista presencial. C joga a coleta para o ACA. D quebra a regra de cuidar do DMC e o jeito certo de coletar. Apostila, cap. Estrutura Organizacional Censitária, p. 18.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -2445,16 +2445,16 @@
           "assunto": "Estrutura censitária e funções",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Após transmitir questionários coletados durante a semana, um Recenseador é convocado a comparecer ao Posto Censitário, onde seu supervisor aponta inconsistências em dados de dois estabelecimentos. De acordo com as orientações sobre o funcionamento do Posto Censitário e as responsabilidades da equipe, é correto afirmar que",
+          "enunciado": "Depois de enviar os questionários da semana, um Recenseador é chamado ao Posto Censitário. Lá, seu supervisor mostra erros nos dados de dois estabelecimentos. Sobre o Posto Censitário e os deveres da equipe, é correto dizer que",
           "alternativas": {
-            "A": "o Recenseador deve comparecer ao Posto sempre que requisitado e retornar a campo caso a supervisão indique correção de dados.",
-            "B": "o Recenseador pode recusar o retorno a campo, cabendo ao supervisor retificar os dados diretamente no sistema sem nova visita.",
-            "C": "somente o Recenseador pode apoiar rotinas administrativas do posto, ficando vedado aos agentes censitários ministrar treinamentos.",
-            "D": "o comparecimento presencial ao Posto Censitário ocorre apenas no primeiro e no último dia do contrato temporário do Recenseador.",
-            "E": "qualquer inconsistência identificada pela supervisão determina a transferência imediata do setor ao Centro Estadual de Qualidade."
+            "A": "o Recenseador deve ir ao Posto sempre que chamado e voltar a campo se o supervisor pedir correção.",
+            "B": "o Recenseador pode recusar a volta a campo, e o supervisor muda os dados no sistema sem nova visita.",
+            "C": "só o Recenseador pode ajudar em tarefas do posto, e os agentes censitários não podem dar treinamentos.",
+            "D": "o Recenseador só precisa ir ao Posto Censitário no primeiro e no último dia do seu contrato de trabalho.",
+            "E": "qualquer erro achado pelo supervisor faz o setor passar na mesma hora para o Centro Estadual de Qualidade."
           },
           "gabarito": "A",
-          "comentario": "A alternativa A está correta: a apostila estabelece que, sempre que requisitado, o Recenseador deverá comparecer ao Posto Censitário para que o supervisor avalie seu trabalho e corrija possíveis falhas; caso a supervisão indique necessidade de corrigir algum dado coletado, o Recenseador deverá retornar a campo. B e D contrariam diretamente essa regra. C inverte a orientação da p. 15, segundo a qual todo agente censitário deverá ministrar treinamentos sempre que necessário e apoiar nas demais tarefas administrativas. E não tem respaldo na apostila. Apostila, cap. Estrutura Organizacional Censitária, p. 15 e 19.",
+          "comentario": "A letra A está correta. A apostila diz que o Recenseador deve ir ao Posto Censitário sempre que chamado para o supervisor avaliar seu trabalho e corrigir falhas. Se for preciso corrigir algum dado, o Recenseador deve voltar a campo. B e D vão contra essa regra. C inverte a orientação da p. 15, que diz que todo agente censitário deve dar treinamentos quando precisar e ajudar nas tarefas administrativas. E não está na apostila. Apostila, cap. Estrutura Organizacional Censitária, p. 15 e 19.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -2465,7 +2465,7 @@
           "assunto": "Instrumentos de trabalho",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Antes de iniciar o deslocamento para a área onde realizará a coleta, um Recenseador precisa identificar onde seu setor censitário está localizado dentro do território do município e planejar os meios e vias para chegar até ele. Qual instrumento de trabalho, fixado no posto de coleta, deve ser consultado especificamente para essa finalidade?",
+          "enunciado": "Antes de sair para a coleta, um Recenseador precisa ver onde fica o seu setor censitário dentro do município. Ele também precisa planejar por quais caminhos chegar até lá. Qual material de trabalho, preso na parede do posto de coleta, serve para isso?",
           "alternativas": {
             "A": "Lista Prévia de Endereços.",
             "B": "Manual do Recenseador.",
@@ -2474,7 +2474,7 @@
             "E": "Questionário Eletrônico do DMC."
           },
           "gabarito": "C",
-          "comentario": "A alternativa C está correta: o Mapa Municipal Estatístico (MME) fica fixado no posto de coleta, traz a visão geral de todos os setores censitários do município e suas vias de acesso, e deve ser consultado para que o Recenseador identifique onde seu setor se localiza no município e planeje os meios para acessá-lo. A lista endereços do setor. B reúne conceitos e procedimentos. D descreve o contorno interno/perímetro do setor. E registra dados dos estabelecimentos. Apostila, cap. Instrumentos de trabalho, p. 20.",
+          "comentario": "A letra C está correta. O Mapa Municipal Estatístico (MME) fica preso no posto de coleta e mostra todos os setores censitários do município e os caminhos de acesso. O Recenseador consulta esse mapa para achar seu setor e planejar como chegar lá. A mostra a lista de endereços do setor. B traz conceitos e regras. D descreve os limites do setor. E registra os dados dos estabelecimentos. Apostila, cap. Instrumentos de trabalho, p. 20.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -2585,7 +2585,7 @@
           "assunto": "Navegação em campo",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Ao planejar seu deslocamento a pé em um setor censitário rural utilizando um mapa na escala 1:50.000, um Recenseador mede com régua a distância em linha reta entre a estrada principal e um estabelecimento agropecuário, encontrando exatamente 5 cm no mapa. A distância real correspondente no terreno é de",
+          "enunciado": "Um Recenseador usa um mapa na escala 1:50.000 para planejar seu caminho a pé em um setor censitário rural. Ele mede com régua a distância em linha reta da estrada principal até um estabelecimento agropecuário e acha exatamente 5 cm no mapa. Qual é essa distância real no terreno?",
           "alternativas": {
             "A": "250 metros.",
             "B": "500 metros.",
@@ -2594,7 +2594,7 @@
             "E": "5,0 quilômetros."
           },
           "gabarito": "D",
-          "comentario": "A alternativa D está correta. Na escala 1:50.000, cada 1 cm no mapa corresponde a 50.000 cm na realidade (500 m ou 0,5 km). Calculando passo a passo: Passo 1: 5 cm x 50.000 = 250.000 cm; Passo 2: 250.000 cm / 100 = 2.500 metros; Passo 3: 2.500 m / 1.000 = 2,5 km. As demais alternativas apresentam erros de multiplicação ou de conversão de unidades. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 24-25.",
+          "comentario": "A letra D está correta. Na escala 1:50.000, cada 1 cm no mapa vale 50.000 cm na realidade (500 metros ou 0,5 km). Fazendo a conta: 1) 5 cm x 50.000 = 250.000 cm; 2) 250.000 cm / 100 = 2.500 metros; 3) 2.500 m / 1.000 = 2,5 km. As outras opções têm erros de conta ou de troca de unidades. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 24-25.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -2625,16 +2625,16 @@
           "assunto": "Navegação em campo",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Na interpretação de imagens de satélite (ou orbitais) para navegação em campo, o Recenseador deve observar quatro características principais dos elementos representados: forma, tamanho, localização e cores. Ao identificar, na imagem de satélite do seu setor, uma edificação com telhado e galpão que não consta na lista prévia de endereços, o Recenseador deve",
+          "enunciado": "Ao olhar imagens de satélite (ou orbitais) para se guiar em campo, o Recenseador observa quatro pontos: forma, tamanho, localização e cores. Na imagem do seu setor, ele vê uma construção com telhado e galpão que não está na lista prévia de endereços. O que o Recenseador deve fazer?",
           "alternativas": {
-            "A": "desconsiderar a construção, pois somente os endereços previamente carregados na lista devem ser visitados.",
-            "B": "registrar o estabelecimento no DMC apenas pela imagem de satélite, sem necessidade de visita presencial.",
-            "C": "visitar a nova unidade identificada dentro do setor e, se aplicável ao Censo Agropecuário, registrá-la devidamente no DMC.",
-            "D": "solicitar ao ACI que apague a imagem de satélite desatualizada antes de continuar o percurso.",
-            "E": "marcar o local como setor a ser excluído, pois construções fora da lista pertencem a outro recenseador."
+            "A": "Ignorar a construção, pois só os endereços que já estão na lista prévia devem ser visitados.",
+            "B": "Cadastrar o local no DMC olhando só a imagem de satélite, sem precisar fazer visita pessoal.",
+            "C": "Visitar o novo local achado no setor e, se fizer parte do Censo Agropecuário, registrá-lo no DMC.",
+            "D": "Pedir ao ACI para apagar a imagem de satélite antiga antes de seguir com o trabalho em campo.",
+            "E": "Marcar o local como setor a ser excluído, pois construções fora da lista são de outro recenseador."
           },
           "gabarito": "C",
-          "comentario": "A alternativa C está correta: a apostila destaca que, ao observar imagens de satélite (considerando forma, tamanho, localização e cores), pode ocorrer de um endereço não estar na lista prévia, mas ser identificado pela imagem ou em campo; nesse caso, o Recenseador deve certificar-se de que essas novas unidades identificadas sejam devidamente visitadas e registradas no DMC. A, B, D e E violam o princípio da cobertura completa do setor e da coleta presencial. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 26-27.",
+          "comentario": "A letra C está correta. A apostila explica que, ao olhar imagens de satélite (observando forma, tamanho, localização e cores), pode aparecer um endereço que não estava na lista prévia. Nesse caso, o Recenseador deve visitar essa nova unidade e registrá-la no DMC, se for do Censo Agropecuário. A, B, D e E vão contra a regra de cobrir todo o setor e fazer coleta presencial. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 26-27.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -2685,16 +2685,16 @@
           "assunto": "Navegação em campo",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Ao analisar o Descritivo do Setor antes de sair a campo, um Recenseador designado para um setor rural verifica que o campo \"Setores a serem excluídos\" traz listados três códigos de setores censitários contidos dentro do perímetro de sua área. Diante dessa informação, o Recenseador deve",
+          "enunciado": "Antes de sair a campo, um Recenseador de setor rural lê o Descritivo do Setor. No campo \"Setores a serem excluídos\", aparecem três códigos de setores censitários que ficam dentro da área dele. Com essa informação, o Recenseador deve",
           "alternativas": {
-            "A": "não realizar a coleta de informações nesses setores listados, pois eles não fazem parte de sua responsabilidade e outro Recenseador será encarregado deles.",
-            "B": "realizar a coleta nesses três setores prioritariamente e depois percorrer o restante da área rural.",
-            "C": "coletar apenas os estabelecimentos agropecuários maiores dentro desses setores e deixar os menores para o outro Recenseador.",
-            "D": "excluir do DMC todos os endereços situados ao redor desses três setores, mantendo apenas os que estiverem dentro deles.",
-            "E": "ignorar a listagem do campo, pois todo elemento geográfico contido dentro do polígono principal pertence ao mesmo Recenseador."
+            "A": "não fazer coleta nesses setores listados, pois eles não são dele e outro Recenseador fará o trabalho lá.",
+            "B": "fazer a coleta primeiro nesses três setores listados e só depois percorrer o restante da sua área rural.",
+            "C": "coletar só os estabelecimentos maiores nesses setores e deixar os menores para o outro Recenseador fazer.",
+            "D": "apagar do DMC todos os endereços em volta desses três setores e ficar apenas com os que estão dentro deles.",
+            "E": "ignorar essa lista do campo, pois qualquer área dentro do mapa principal pertence sempre ao mesmo Recenseador."
           },
           "gabarito": "A",
-          "comentario": "A alternativa A está correta: o item \"Setores a serem excluídos\" indica setores contidos dentro do perímetro do setor (como um setor urbano dentro de uma área rural) que devem ser excluídos do trabalho do Recenseador, pois não fazem parte de sua responsabilidade e outro Recenseador fará a coleta nesses locais. B, C, D e E levariam à invasão de setor alheio ou à omissão de área própria. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 30.",
+          "comentario": "A letra A está correta. O campo \"Setores a serem excluídos\" mostra setores que ficam dentro do limite da área (como uma parte urbana dentro de uma área rural). O Recenseador não deve trabalhar neles, pois eles são responsabilidade de outro Recenseador. B, C, D e E fariam o Recenseador invadir a área de um colega ou deixar a própria área sem coleta. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 30.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -3325,7 +3325,7 @@
           "assunto": "Vozes verbais",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Assinale a alternativa em que o verbo está empregado na voz reflexiva.",
+          "enunciado": "Assinale a alternativa em que o verbo está na voz reflexiva.",
           "alternativas": {
             "A": "Entregaram-se os formulários preenchidos no posto de coleta.",
             "B": "O recenseador preparou-se com antecedência para a entrevista.",
@@ -3334,7 +3334,7 @@
             "E": "A coordenadora revisou os relatórios antes do envio final."
           },
           "gabarito": "B",
-          "comentario": "A alternativa B está correta porque na voz reflexiva quem pratica a ação também a recebe (o recenseador preparou a si mesmo). A) Está na voz passiva sintética (os formulários foram entregues). C) Está na voz ativa, com indeterminação de quem pratica a ação. D) Está na voz passiva analítica. E) Está na voz ativa.",
+          "comentario": "A letra B está correta. Na voz reflexiva, quem faz a ação também recebe a ação (o recenseador preparou a si mesmo). A está na voz passiva sintética (os formulários foram entregues). C está na voz ativa, sem dizer quem pratica a ação. D está na voz passiva analítica. E está na voz ativa.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -3385,7 +3385,7 @@
           "assunto": "Vozes verbais",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Assinale a alternativa cuja frase NÃO admite transposição para a voz passiva, segundo a norma-padrão.",
+          "enunciado": "Assinale a alternativa cuja frase NÃO pode ser passada para a voz passiva, de acordo com a norma-padrão.",
           "alternativas": {
             "A": "A equipe revisou o cronograma das visitas domiciliares.",
             "B": "O sistema registrou todas as alterações do formulário.",
@@ -3394,7 +3394,7 @@
             "E": "Os entrevistadores dependem da colaboração dos moradores."
           },
           "gabarito": "E",
-          "comentario": "A alternativa E está correta porque o verbo \"depender\" exige a preposição \"de\" (quem depende, depende de algo), não possuindo complemento direto que possa ser transformado no termo sobre o qual recai a ação na voz passiva. A, B, C e D possuem verbos com complemento direto e admitem passiva (\"O cronograma foi revisado\", \"Todas as alterações foram registradas\", \"Os dispositivos móveis foram distribuídos\", \"Os dados foram validados\").",
+          "comentario": "A letra E está correta. O verbo \"depender\" pede a preposição \"de\" (quem depende, depende de algo). Por isso, não tem complemento direto para virar sujeito na voz passiva. Já A, B, C e D podem ir para a voz passiva (\"O cronograma foi revisado\", \"Todas as alterações foram registradas\", \"Os dispositivos móveis foram distribuídos\" e \"Os dados foram validados\").",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -3465,7 +3465,7 @@
           "assunto": "Emprego dos pronomes",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Leia o trecho: \"A entrevista presencial e a pesquisa telefônica são métodos complementares: _____ reduz custos operacionais em centros urbanos, enquanto _____ assegura o atendimento em locais sem sinal de telefonia.\" Para retomar corretamente os termos já citados, as lacunas devem ser preenchidas, respectivamente, por:",
+          "enunciado": "Leia o trecho: \"A entrevista presencial e a pesquisa telefônica são métodos complementares: _____ reduz custos operacionais em centros urbanos, enquanto _____ assegura o atendimento em locais sem sinal de telefonia.\" Para retomar bem os dois termos já citados, os espaços devem ser preenchidos, na ordem, por:",
           "alternativas": {
             "A": "essa – aquela",
             "B": "aquela – esta",
@@ -3474,7 +3474,7 @@
             "E": "esta – aquela"
           },
           "gabarito": "E",
-          "comentario": "A alternativa E está correta: na retomada de dois elementos mencionados anteriormente, usa-se \"esta\" para o mais próximo (\"a pesquisa telefônica\", que reduz custos em centros urbanos) e \"aquela\" para o mais distante (\"a entrevista presencial\", que assegura atendimento onde não há sinal de telefonia). A, C e D empregam \"essa\" indevidamente nessa oposição binária. B inverte a referência lógica dos métodos.",
+          "comentario": "A letra E está correta. Quando retomamos dois itens já falados, usamos \"esta\" para o último citado (\"a pesquisa telefônica\", que reduz custos nas cidades) e \"aquela\" para o primeiro citado (\"a entrevista presencial\", que garante o atendimento onde não há sinal). A, C e D usam \"essa\" de forma errada nesse caso. B troca a ordem dos dois métodos.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -3505,7 +3505,7 @@
           "assunto": "Sequência lógica de frases e parágrafos",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Considere os quatro períodos abaixo, que compõem um parágrafo coeso sobre o planejamento do censo:\n1. Com base nos dados obtidos nessas visitas, os gestores públicos definem prioridades de investimento em saúde, educação e infraestrutura.\n2. Para que esse retrato seja confiável, é indispensável capacitar adequadamente os recenseadores antes do trabalho de campo.\n3. O censo demográfico tem como objetivo retratar com precisão as condições de vida da população de um país.\n4. Uma vez concluída a etapa de treinamento, as equipes visitam os domicílios para coletar as informações previstas no questionário.\nA sequência lógica correta desses períodos para formar um parágrafo coerente é:",
+          "enunciado": "Leia as quatro frases abaixo, que formam um parágrafo sobre o planejamento do censo:\n1. Com base nos dados obtidos nessas visitas, os gestores públicos definem prioridades de investimento em saúde, educação e infraestrutura.\n2. Para que esse retrato seja confiável, é indispensável capacitar adequadamente os recenseadores antes do trabalho de campo.\n3. O censo demográfico tem como objetivo retratar com precisão as condições de vida da população de um país.\n4. Uma vez concluída a etapa de treinamento, as equipes visitam os domicílios para coletar as informações previstas no questionário.\nQual é a ordem lógica correta dessas frases para formar um parágrafo com sentido?",
           "alternativas": {
             "A": "3 – 1 – 2 – 4",
             "B": "3 – 2 – 4 – 1",
@@ -3514,7 +3514,7 @@
             "E": "1 – 3 – 2 – 4"
           },
           "gabarito": "B",
-          "comentario": "A alternativa B está correta: o período 3 apresenta o tema (\"retratar com precisão\"); o 2 retoma \"esse retrato\" e introduz a capacitação; o 4 retoma \"a etapa de treinamento\" e descreve as visitas domiciliares; o 1 retoma \"nessas visitas\" e fecha com o uso dos dados. A) Coloca 1 antes de mencionar as visitas. C, D e E iniciam o parágrafo com expressões que dependem de informações ainda não apresentadas (\"esse retrato\", \"a etapa de treinamento\", \"nessas visitas\").",
+          "comentario": "A letra B está correta. A frase 3 apresenta o assunto (\"retratar com precisão\"). A frase 2 retoma \"esse retrato\" e fala de treinar os recenseadores. A frase 4 retoma \"a etapa de treinamento\" e fala das visitas às casas. A frase 1 retoma \"nessas visitas\" e fecha mostrando o uso dos dados. A coloca a frase 1 antes de falar das visitas. C, D e E começam com palavras que dependem de algo ainda não dito (\"esse retrato\", \"a etapa de treinamento\", \"nessas visitas\").",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -3525,7 +3525,7 @@
           "assunto": "Sequência lógica de frases e parágrafos",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Leia os cinco trechos numerados a seguir, originalmente dispostos fora de ordem:\n1. Diante desse cenário, diversas cidades passaram a investir na ampliação de ciclovias e na integração do transporte coletivo.\n2. O crescimento acelerado da frota de automóveis particulares transformou a rotina das grandes metrópoles nas últimas décadas.\n3. Embora essas medidas demandem altos recursos iniciais, os resultados costumam aparecer na redução do tempo médio de deslocamento.\n4. Como consequência direta desse aumento, os congestionamentos tornaram-se mais frequentes e elevaram os níveis de poluição do ar.\n5. Além do ganho na mobilidade, a menor circulação de veículos individuais contribui para melhorar a qualidade de vida dos moradores.\nA ordem que restabelece a sequência lógica e coesa do texto é:",
+          "enunciado": "Leia os cinco trechos abaixo, que estão fora de ordem:\n1. Diante desse cenário, diversas cidades passaram a investir na ampliação de ciclovias e na integração do transporte coletivo.\n2. O crescimento acelerado da frota de automóveis particulares transformou a rotina das grandes metrópoles nas últimas décadas.\n3. Embora essas medidas demandem altos recursos iniciais, os resultados costumam aparecer na redução do tempo médio de deslocamento.\n4. Como consequência direta desse aumento, os congestionamentos tornaram-se mais frequentes e elevaram os níveis de poluição do ar.\n5. Além do ganho na mobilidade, a menor circulação de veículos individuais contribui para melhorar a qualidade de vida dos moradores.\nQual é a ordem correta para o texto fazer sentido?",
           "alternativas": {
             "A": "2 – 1 – 4 – 3 – 5",
             "B": "4 – 2 – 1 – 5 – 3",
@@ -3534,7 +3534,7 @@
             "E": "2 – 4 – 3 – 1 – 5"
           },
           "gabarito": "C",
-          "comentario": "A alternativa C está correta: o trecho 2 introduz o aumento da frota; o 4 apresenta a consequência \"desse aumento\" (congestionamentos e poluição); o 1 traz a reação \"diante desse cenário\" (investimento em ciclovias e transporte); o 3 avalia \"essas medidas\" e cita a redução do tempo de deslocamento; o 5 acrescenta outro benefício \"além do ganho na mobilidade\". A) Quebra o elo entre 2 e 4. B e D iniciam com retomadas sem referente prévio. E) Coloca \"essas medidas\" (3) antes de citá-las (1).",
+          "comentario": "A letra C está correta. O trecho 2 começa falando do aumento de carros. O trecho 4 mostra o resultado \"desse aumento\" (trânsito parado e poluição). O trecho 1 traz a reação \"diante desse cenário\" (ciclovias e transporte coletivo). O trecho 3 comenta \"essas medidas\" e fala do tempo menor de viagem. O trecho 5 soma outro ganho \"além do ganho na mobilidade\". A separa o 2 do 4. B e D começam retomando algo que ainda não foi falado. E cita \"essas medidas\" (3) antes de explicar quais são (1).",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -3565,7 +3565,7 @@
           "assunto": "Flexão verbal",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Assinale a alternativa que preenche, correta e respectivamente, as lacunas da frase: \"Quando os supervisores _____ ao posto amanhã e _____ que a equipe _____ todos os registros atualizados desde a semana passada, aprovarão o trabalho.\"",
+          "enunciado": "Assinale a alternativa que completa corretamente, na ordem, os espaços da frase: \"Quando os supervisores _____ ao posto amanhã e _____ que a equipe _____ todos os registros atualizados desde a semana passada, aprovarão o trabalho.\"",
           "alternativas": {
             "A": "vierem – virem – manteve",
             "B": "virem – verem – manteve",
@@ -3574,7 +3574,7 @@
             "E": "vinherem – virem – manteu"
           },
           "gabarito": "A",
-          "comentario": "A alternativa A está correta: o futuro do subjuntivo de \"vir\" é \"vierem\", o futuro do subjuntivo de \"ver\" é \"virem\", e o pretérito perfeito do indicativo de \"manter\" (conjugado como \"ter\", concordando com \"a equipe\") é \"manteve\". B e D confundem \"vir\" com \"ver\" na primeira lacuna, e D ainda erra a concordância de \"mantiveram\". C e E apresentam formas inexistentes na norma-padrão (\"verem\", \"manteu\", \"vinherem\").",
+          "comentario": "A letra A está correta. O verbo \"vir\" no futuro fica \"vierem\" (quando eles vierem). O verbo \"ver\" fica \"virem\" (quando eles virem). E o verbo \"manter\" no passado, concordando com \"a equipe\", fica \"manteve\" (igual a \"ter\" -> \"teve\"). B e D trocam \"vir\" por \"ver\" no primeiro espaço, e D ainda erra em \"mantiveram\". C e E usam formas que não existem na norma-padrão (\"verem\", \"manteu\", \"vinherem\").",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -3625,7 +3625,7 @@
           "assunto": "Regência verbal e nominal",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Assinale a alternativa em que a regência nominal está em total conformidade com a norma-padrão.",
+          "enunciado": "Assinale a alternativa em que o uso da preposição depois do adjetivo ou substantivo (regência nominal) está totalmente correto.",
           "alternativas": {
             "A": "O coordenador mostrou-se favorável à ampliação do horário de atendimento.",
             "B": "O novo manual é acessível por todos os recenseadores da região.",
@@ -3634,7 +3634,7 @@
             "E": "O relatório final foi análogo por aquele entregue no ano anterior."
           },
           "gabarito": "A",
-          "comentario": "A alternativa A está correta porque o adjetivo \"favorável\" rege a preposição \"a\", que se funde ao artigo feminino de \"ampliação\", formando \"à\". B) \"Acessível\" rege a preposição \"a\" (\"acessível a todos\"). C) \"Aversão\" rege \"a\" ou \"por\", não \"com\". D) \"Compatível\" rege \"com\" (\"compatível com os recursos\"). E) \"Análogo\" rege \"a\" (\"análogo àquele\").",
+          "comentario": "A letra A está correta. Quem é \"favorável\", é favorável \"a\" algo. Juntando o \"a\" com o \"a\" de \"ampliação\", temos \"à\". B está errada porque o certo é \"acessível a todos\". C está errada porque \"aversão\" pede \"a\" ou \"por\", e não \"com\". D está errada porque o certo é \"compatível com os recursos\". E está errada porque o certo é \"análogo àquele\".",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -3645,7 +3645,7 @@
           "assunto": "Regência verbal e nominal",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Leia o período: \"A proposta é compatível _____ orçamento previsto, benéfica _____ moradores da zona rural e isenta _____ tarifas adicionais.\" As lacunas são preenchidas, correta e respectivamente, por:",
+          "enunciado": "Leia a frase: \"A proposta é compatível _____ orçamento previsto, benéfica _____ moradores da zona rural e isenta _____ tarifas adicionais.\" Os espaços ficam corretos, na ordem, com:",
           "alternativas": {
             "A": "ao – pelos – a",
             "B": "com o – aos – de",
@@ -3654,7 +3654,7 @@
             "E": "do – aos – com"
           },
           "gabarito": "B",
-          "comentario": "A alternativa B está correta porque a norma-padrão estabelece as regências nominais \"compatível com\" (com o orçamento), \"benéfica a\" (aos moradores) e \"isenta de\" (de tarifas). A, C, D e E empregam preposições incompatíveis com ao menos dois dos adjetivos da frase.",
+          "comentario": "A letra B está correta. De acordo com a norma-padrão, dizemos \"compatível com\" (com o orçamento), \"benéfica a\" (aos moradores) e \"isenta de\" (de tarifas). As outras opções usam preposições erradas em pelo menos duas partes da frase.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -3745,16 +3745,16 @@
           "assunto": "Divisão político-administrativa e setor censitário",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Conforme o panorama da divisão político-administrativa do Brasil em 2025 apresentado na apostila, além dos 26 Estados e do Distrito Federal, o país registra uma unidade singular destacada na representação cartográfica oficial. Trata-se de",
+          "enunciado": "Segundo a divisão político-administrativa do Brasil em 2025 mostrada na apostila, o país tem 26 Estados e 1 Distrito Federal. Além deles, o mapa oficial destaca mais uma unidade única. Qual é ela?",
           "alternativas": {
             "A": "1 Distrito Estadual (Fernando de Noronha).",
             "B": "2 Territórios Federais na Região Norte.",
-            "C": "1 Município Federal vinculado diretamente à Presidência.",
-            "D": "3 Regiões Metropolitanas com status de Unidade da Federação.",
-            "E": "1 Subdistrito Autônomo localizado no Distrito Federal."
+            "C": "1 Município Federal ligado à Presidência.",
+            "D": "3 Regiões Metropolitanas que são Estados.",
+            "E": "1 Subdistrito Autônomo no Distrito Federal."
           },
           "gabarito": "A",
-          "comentario": "A alternativa A está correta: a figura da divisão político-administrativa do Brasil em 2025 destaca 26 Estados, 1 Distrito Federal, 1 Distrito Estadual (Fernando de Noronha), 5.569 Municípios, 10.744 Distritos e 645 Subdistritos. B, C, D e E citam unidades inexistentes no material oficial. Apostila, cap. Divisão político-administrativa do Brasil, p. 33.",
+          "comentario": "A letra A está correta. O mapa da divisão político-administrativa do Brasil em 2025 mostra 26 Estados, 1 Distrito Federal, 1 Distrito Estadual (Fernando de Noronha), 5.569 Municípios, 10.744 Distritos e 645 Subdistritos. B, C, D e E citam unidades que não existem no material oficial. Apostila, cap. Divisão político-administrativa do Brasil, p. 33.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -3845,7 +3845,7 @@
           "assunto": "Estruturas territoriais e tipos de setor",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Um Recenseador atua em uma localidade rural onde os domicílios estão concentrados a distâncias normalmente não superiores a 50 metros entre si, estando essa localidade separada da franja da cidade mais próxima por 4 quilômetros e sem características de loteamento ou condomínio urbano. Na classificação de situação dos setores censitários do IBGE, essa área enquadra-se como",
+          "enunciado": "Um Recenseador trabalha em uma área rural com várias casas juntas, normalmente a até 50 metros uma da outra. Esse lugar fica a 4 quilômetros da borda da cidade mais próxima e não tem jeito de loteamento ou condomínio urbano. Para o IBGE, qual é a situação desse setor censitário?",
           "alternativas": {
             "A": "Aglomerado rural.",
             "B": "Núcleo urbano.",
@@ -3854,7 +3854,7 @@
             "E": "Área urbana de baixa densidade de edificações."
           },
           "gabarito": "A",
-          "comentario": "A alternativa A está correta: o Aglomerado rural caracteriza-se pelo caráter aglomerado de domicílios, normalmente distantes entre si não mais que 50 m, e separados da franja das cidades e vilas por mais de 1 km, com exceção dos núcleos urbanos. B está errada porque núcleos urbanos estão a menos de 1 km ou, superando essa distância, apresentam características urbanas (loteamentos, conjuntos habitacionais, condomínios). C refere-se a áreas com dispersão de domicílios. D e E são classificações de área urbana. Apostila, cap. Estruturas Territoriais, p. 36.",
+          "comentario": "A letra A está correta. O Aglomerado rural tem casas juntas, normalmente com até 50 m entre elas, e fica a mais de 1 km da borda de cidades e vilas (fora os núcleos urbanos). B está errada porque o núcleo urbano fica a menos de 1 km ou, se for mais longe, tem características urbanas (loteamentos, conjuntos habitacionais, condomínios). C é para áreas com casas espalhadas. D e E são tipos de área urbana. Apostila, cap. Estruturas Territoriais, p. 36.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -3865,16 +3865,16 @@
           "assunto": "Estruturas territoriais e tipos de setor",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Considere uma aglomeração composta por conjuntos habitacionais e condomínios residenciais que se encontra localizada a 2,5 quilômetros de distância da franja da cidade. De acordo com o quadro de classificações de situações dos setores censitários da apostila, essa aglomeração deve ser classificada como",
+          "enunciado": "Pense em um conjunto de casas formado por conjuntos habitacionais e condomínios residenciais. Ele fica a 2,5 quilômetros de distância da borda da cidade. Segundo a tabela de situações dos setores censitários da apostila, como essa área deve ser classificada?",
           "alternativas": {
-            "A": "Aglomerado rural, pois a distância de 2,5 km ultrapassa o limite de 1 km em relação à franja da cidade.",
-            "B": "Área rural (excluindo aglomerados), em razão do afastamento físico em relação ao perímetro do centro urbano.",
-            "C": "Núcleo urbano, pois, mesmo além de 1 km de cidades e vilas, possui conjuntos habitacionais e condomínios.",
-            "D": "Setor com Baixo Patamar Domiciliar, por se tratar de expansão recente localizada fora da franja urbana.",
-            "E": "Agrovila, por reunir concentração de domicílios residenciais em área externa aos limites da sede municipal."
+            "A": "Aglomerado rural, pois a distância de 2,5 km passa do limite de 1 km em relação à cidade.",
+            "B": "Área rural (excluindo aglomerados), por ficar bem afastada do limite da área do centro urbano.",
+            "C": "Núcleo urbano, pois, mesmo além de 1 km da cidade, tem conjuntos habitacionais e condomínios.",
+            "D": "Setor com Baixo Patamar Domiciliar, por ser uma expansão nova fora da borda da área urbana.",
+            "E": "Agrovila, porque junta várias casas residenciais em uma área fora dos limites da sede municipal."
           },
           "gabarito": "C",
-          "comentario": "A alternativa C está correta: o Núcleo urbano abrange aglomerações urbanas separadas das cidades e vilas por menos de 1 km ou que, superando essa distância, apresentem características urbanas (loteamentos, conjuntos habitacionais e condomínios). A ignora a exceção expressa dos núcleos urbanos. B refere-se à área rural dispersa. D e E referem-se a tipos de setores, não à situação de núcleo urbano (além de agrovila exigir vínculo a Projeto de Assentamento). Apostila, cap. Estruturas Territoriais, p. 36 e 38.",
+          "comentario": "A letra C está correta. O Núcleo urbano inclui áreas urbanas a menos de 1 km das cidades e vilas, ou a mais de 1 km quando têm características urbanas (loteamentos, conjuntos habitacionais e condomínios). A esquece essa exceção dos núcleos urbanos. B é para área rural com casas espalhadas. D e E são tipos de setores, e não a situação de núcleo urbano (além disso, Agrovila precisa ser ligada a Projeto de Assentamento). Apostila, cap. Estruturas Territoriais, p. 36 e 38.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -3965,7 +3965,7 @@
           "assunto": "Estruturas territoriais e tipos de setor",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Entre os tipos de setores censitários especiais, há um considerado muito importante para o Censo Agropecuário por apresentar concentração de estabelecimentos agropecuários, sendo formado por mais de 50 domicílios associados a Projetos de Assentamento. Esse tipo de setor denomina-se",
+          "enunciado": "Entre os tipos de setores censitários especiais, existe um muito importante para o Censo Agropecuário porque junta muitos estabelecimentos agropecuários. Ele é formado por mais de 50 domicílios ligados a Projetos de Assentamento. Qual é o nome desse tipo de setor?",
           "alternativas": {
             "A": "Setor com Baixo Patamar Domiciliar.",
             "B": "Alojamento/Acampamento.",
@@ -3974,7 +3974,7 @@
             "E": "Unidade prisional."
           },
           "gabarito": "D",
-          "comentario": "A alternativa D está correta: a Agrovila é o setor censitário com mais de 50 domicílios associados a Projetos de Assentamento, caracterizada pelo adensamento e concentração de domicílios de famílias de determinado assentamento rural, sendo muito importante para o Censo Agro. A refere-se a setores com baixa quantidade ou ausência de domicílios. B trata de moradia temporária ou instalação improvisada (barracas/tendas). C não é um tipo de setor. E refere-se a unidades prisionais com mais de 50 presos permanentes. Apostila, cap. Estruturas Territoriais, p. 37-38.",
+          "comentario": "A letra D está correta. A Agrovila é o setor censitário com mais de 50 domicílios ligados a Projetos de Assentamento. Ela concentra casas de famílias de um assentamento rural e é muito importante para o Censo Agro. A é para setores com poucos ou nenhum domicílio. B é para moradia temporária ou improvisada (barracas ou tendas). C não é um tipo de setor. E é para unidades prisionais com mais de 50 presos fixos. Apostila, cap. Estruturas Territoriais, p. 37-38.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -4005,16 +4005,16 @@
           "assunto": "Povos e Comunidades Tradicionais",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "De acordo com a definição apresentada na apostila para o 12º Censo Agropecuário, os Povos e Comunidades Tradicionais (PCTs) são caracterizados como grupos",
+          "enunciado": "Segundo a apostila do 12º Censo Agropecuário, os Povos e Comunidades Tradicionais (PCTs) são grupos",
           "alternativas": {
-            "A": "formados exclusivamente por populações indígenas e comunidades quilombolas residentes em áreas urbanas de baixa densidade ou em núcleos urbanos isolados.",
-            "B": "culturalmente diferenciados e autorreconhecidos, com organização própria, usando territórios e recursos naturais para sua reprodução com saberes tradicionais.",
-            "C": "constituídos unicamente por produtores rurais patronais que empregam técnicas tradicionais de manejo e cultivo do solo sem o uso de mecanização agrícola.",
-            "D": "definidos exclusivamente por ato administrativo ou decreto das prefeituras municipais, sem vinculação territorial ou relação com o uso de recursos naturais.",
-            "E": "restritos às populações extrativistas localizadas na Região Norte do Brasil que desenvolvem atividades sazonais de coleta vegetal em reservas federais."
+            "A": "formados somente por povos indígenas e comunidades quilombolas que vivem em áreas urbanas ou em núcleos isolados.",
+            "B": "com cultura e organização próprias, que se reconhecem assim e usam territórios e recursos com saberes tradicionais.",
+            "C": "formados apenas por produtores rurais patronais que cuidam da terra de forma antiga, sem usar máquinas no plantio.",
+            "D": "definidos somente por ordem ou decreto das prefeituras municipais, sem ligação com o território ou recursos naturais.",
+            "E": "limitados a grupos extrativistas que moram na Região Norte do Brasil e fazem coleta de plantas em reservas federais."
           },
           "gabarito": "B",
-          "comentario": "A alternativa B reproduz fielmente o conceito de Povos e Comunidades Tradicionais apresentado na apostila. A e E restringem indevidamente a diversidade de PCTs (que inclui povos ciganos, pescadores artesanais, caiçaras, caatingueiros, vazanteiros, pantaneiros, retireiros, morroquianos, fundos e fechos de pasto, entre outros, em todo o país). C e D distorcem completamente o conceito. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 39-40.",
+          "comentario": "A letra B traz certinho o conceito de Povos e Comunidades Tradicionais da apostila. A e E erram ao limitar demais os grupos (os PCTs incluem ciganos, pescadores artesanais, caiçaras, caatingueiros, vazanteiros, pantaneiros, retireiros, morroquianos, fundos e fechos de pasto e outros, em todo o país). C e D mudam totalmente o conceito. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 39-40.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -4025,16 +4025,16 @@
           "assunto": "Povos e Comunidades Tradicionais",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Durante uma entrevista em um estabelecimento agropecuário localizado próximo a uma região de várzea, o produtor declara ao Recenseador que se reconhece simultaneamente como pescador artesanal e vazanteiro. Considerando a orientação da apostila sobre multiplicidade de identidades e autodeclaração, o Recenseador deve",
+          "enunciado": "Durante uma entrevista perto de uma área de várzea, o produtor diz ao Recenseador que se reconhece, ao mesmo tempo, como pescador artesanal e vazanteiro. Seguindo a apostila sobre autodeclaração e mais de uma identidade, o Recenseador deve",
           "alternativas": {
-            "A": "solicitar ao informante que escolha apenas uma identidade, pois o sistema do DMC não admite o registro simultâneo de mais de uma comunidade.",
-            "B": "exigir documento oficial expedido por associação comunitária ou órgão público para comprovar qual das duas identidades é juridicamente válida.",
-            "C": "ajustar a resposta do produtor no questionário levando em conta apenas a atividade econômica que lhe proporciona maior rendimento bruto anual.",
-            "D": "registrar a autodeclaração do informante, reconhecendo a multiplicidade de identidades, sem questionamentos, julgamentos ou correções.",
-            "E": "deixar o quesito de identificação tradicional sem preenchimento e encaminhar a decisão de enquadramento étnico ao Agente Censitário Regional."
+            "A": "pedir ao produtor que escolha apenas uma identidade, pois o DMC não aceita registrar mais de uma comunidade.",
+            "B": "pedir um papel oficial de associação ou órgão público para provar qual das duas identidades vale de verdade.",
+            "C": "mudar a resposta do produtor no questionário levando em conta apenas a atividade que gera mais dinheiro no ano.",
+            "D": "registrar o que o produtor declarou, aceitando mais de uma identidade, sem questionar, julgar ou corrigir.",
+            "E": "deixar a pergunta sem resposta no DMC e passar a decisão sobre o grupo étnico para o Agente Censitário Regional."
           },
           "gabarito": "D",
-          "comentario": "A alternativa D está correta: a apostila destaca que uma mesma pessoa pode se reconhecer como pertencente a mais de uma comunidade tradicional (multiplicidade de identidades) e que o pertencimento étnico é autodeclaratório, devendo ser registrado com base na declaração do próprio informante, sem questionamentos, julgamentos ou tentativas de correção. A, B, C e E violam diretamente o princípio da autodeclaração. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 40.",
+          "comentario": "A letra D está correta. A apostila explica que uma mesma pessoa pode se reconhecer em mais de uma comunidade tradicional (multiplicidade de identidades). Além disso, essa identificação é autodeclaratória: o Recenseador registra o que o próprio informante disser, sem questionar, julgar ou tentar corrigir. A, B, C e E vão contra essa regra. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 40.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -4085,16 +4085,16 @@
           "assunto": "Povos e Comunidades Tradicionais",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Ao iniciar a coleta em um setor rural que pertence parcialmente a uma Área de Interesse Operacional (AIO) de uma comunidade tradicional, o que ocorre no Dispositivo Móvel de Coleta (DMC) do Recenseador?",
+          "enunciado": "Um Recenseador começa a coleta em um setor rural. Parte desse setor fica dentro de uma Área de Interesse Operacional (AIO) de uma comunidade tradicional. O que acontece no Dispositivo Móvel de Coleta (DMC)?",
           "alternativas": {
-            "A": "O DMC bloqueia a coleta na parcela do setor abrangida pela AIO até que o Recenseador transfira formalmente o setor para o CNQ.",
-            "B": "A AIO é carregada automaticamente no mapa digital do setor e o DMC passa a exibir perguntas específicas durante as entrevistas.",
-            "C": "O questionário eletrônico padrão é substituído por um formulário impresso em papel, desativando o uso do mapa digital em campo.",
-            "D": "O aplicativo oculta os limites oficiais do setor censitário para permitir que o Recenseador percorra toda a extensão do município.",
-            "E": "As coordenadas geográficas dos estabelecimentos situados dentro da AIO deixam de ser capturadas por medidas de segurança operativa."
+            "A": "O DMC trava a coleta na parte da AIO até o Recenseador passar o setor todo para o CNQ.",
+            "B": "A AIO aparece sozinha no mapa digital do setor e o DMC mostra perguntas próprias na entrevista.",
+            "C": "O questionário do DMC é trocado por papel impresso e o mapa digital do aparelho é desligado.",
+            "D": "O aplicativo apaga os limites do setor censitário para o Recenseador andar por todo o município.",
+            "E": "As coordenadas geográficas dos locais dentro da AIO param de ser gravadas por segurança."
           },
           "gabarito": "B",
-          "comentario": "A alternativa B está correta: segundo a apostila, caso o setor censitário pertença total ou parcialmente a uma AIO de algum povo ou comunidade tradicional, essa área será automaticamente carregada no mapa do setor digital e as entrevistas contarão com perguntas específicas que também serão automaticamente apresentadas no DMC. A, C, D e E descrevem comportamentos incorretos. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 41.",
+          "comentario": "A letra B está correta. Segundo a apostila, se o setor censitário estiver todo ou em parte dentro de uma AIO de algum povo ou comunidade tradicional, essa área entra automaticamente no mapa digital. Além disso, o DMC mostra automaticamente perguntas próprias para essas entrevistas. A, C, D e E estão erradas. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 41.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -4125,16 +4125,16 @@
           "assunto": "Povos e Comunidades Tradicionais",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Segundo dados do Censo Demográfico 2022 citados na apostila, apenas 67,1% dos indígenas residentes em terras indígenas falam português no domicílio. Em razão dessa realidade linguística e cultural, o Recenseador muitas vezes precisa estar acompanhado por um guia institucional e/ou guia-intérprete, cuja indicação é feita com apoio",
+          "enunciado": "Segundo dados do Censo Demográfico 2022 na apostila, apenas 67,1% dos indígenas em terras indígenas falam português em casa. Por causa disso, o Recenseador muitas vezes precisa ir com um guia institucional e/ou guia-intérprete. Essa indicação é feita com o apoio",
           "alternativas": {
-            "A": "da Empresa Brasileira de Correios e Telégrafos (ECT) e das prefeituras municipais.",
-            "B": "do Centro Nacional de Qualidade (CNQ) e da Diretoria de Geociências (DGC).",
+            "A": "da Empresa Brasileira de Correios e Telégrafos (ECT) e das prefeituras locais do município.",
+            "B": "do Centro Nacional de Qualidade (CNQ) e da Diretoria de Geociências (DGC) do próprio IBGE.",
             "C": "da Fundação Nacional dos Povos Indígenas (FUNAI) e da Secretaria Especial de Saúde Indígena (SESAI).",
-            "D": "da Organização das Nações Unidas para Alimentação e Agricultura (FAO) e do Pronaf.",
-            "E": "exclusivamente dos Agentes Censitários Administrativos (ACA) do Posto Censitário."
+            "D": "da Organização das Nações Unidas para Alimentação e Agricultura (FAO) e do programa Pronaf.",
+            "E": "somente dos Agentes Censitários Administrativos (ACA) que trabalham no Posto Censitário."
           },
           "gabarito": "C",
-          "comentario": "A alternativa C está correta: a apostila informa que a indicação do guia institucional e/ou guia-intérprete para acompanhar o Recenseador em terras indígenas é feita com apoio da Fundação Nacional dos Povos Indígenas (FUNAI) e da Secretaria Especial de Saúde Indígena (SESAI). A, B, D e E indicam órgãos ou unidades que não exercem esse papel. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 42.",
+          "comentario": "A letra C está correta. A apostila informa que o guia institucional e/ou guia-intérprete para acompanhar o Recenseador em terras indígenas é indicado com apoio da Fundação Nacional dos Povos Indígenas (FUNAI) e da Secretaria Especial de Saúde Indígena (SESAI). A, B, D e E citam órgãos ou funções que não fazem esse papel. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 42.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -4225,7 +4225,7 @@
           "assunto": "Endereço",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Em uma estrada rural, o Recenseador chega a um terreno identificado pelo número 19, no qual há várias unidades independentes cujo acesso se dá por esse mesmo número (como diferentes lotes e galpões). Para diferenciar cada uma dessas unidades que compartilham a mesma posição no logradouro, qual componente do endereço deve ser utilizado?",
+          "enunciado": "Em uma estrada rural, o Recenseador chega ao terreno número 19. Lá dentro há várias unidades separadas (como lotes e galpões) que usam a mesma entrada de número 19. Qual parte do endereço serve para diferenciar cada uma dessas unidades?",
           "alternativas": {
             "A": "CEP.",
             "B": "Localidade.",
@@ -4234,7 +4234,7 @@
             "E": "Escala gráfica."
           },
           "gabarito": "C",
-          "comentario": "A alternativa C está correta: o Complemento é o componente que complementa a informação de número e modificador, permitindo diferenciar unidades com a mesma posição no logradouro cujo acesso se dá pelo mesmo número (exemplos: lote, gleba, casa, frente, fundos, sobrado, sala, andar, galpão). A e B identificam áreas mais amplas, não unidades com o mesmo número. D e E não são componentes de endereço do CNEFE. Apostila, cap. Endereço, p. 46-47.",
+          "comentario": "A letra C está correta. O Complemento junta-se ao número e ao modificador para diferenciar unidades que ficam no mesmo lugar e usam o mesmo número de entrada (exemplos: lote, gleba, casa, frente, fundos, sobrado, sala, andar, galpão). A e B mostram áreas maiores, e não unidades com o mesmo número. D e E não são partes do endereço do CNEFE. Apostila, cap. Endereço, p. 46-47.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -4245,16 +4245,16 @@
           "assunto": "Endereço",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Ao preencher o campo \"Ponto de referência\" de um estabelecimento rural que não possui numeração nem complemento, um Recenseador cogita escrever \"Ao lado da casa do Sr. João da Silva\". De acordo com as normas do IBGE sobre pontos de referência e sigilo estatístico, essa conduta está",
+          "enunciado": "Um estabelecimento rural não tem número nem complemento. No campo \"Ponto de referência\", o Recenseador pensa em escrever \"Ao lado da casa do Sr. João da Silva\". Segundo as regras do IBGE sobre ponto de referência e sigilo estatístico, essa atitude está",
           "alternativas": {
-            "A": "correta, pois identificar o proprietário vizinho pelo nome completo facilita a localização exata do imóvel em áreas rurais sem numeração predial.",
-            "B": "correta, desde que o Sr. João da Silva assine termo ou autorize verbalmente o uso de seu nome próprio no campo de ponto de referência do DMC.",
-            "C": "incorreta apenas porque o preenchimento do ponto de referência é facultativo em endereços rurais que não possuam numeração nem complemento.",
-            "D": "incorreta, pois citar nomes de pessoas no endereço fere o sigilo estatístico legal do IBGE, devendo-se usar pontos fixos e de fácil visualização.",
-            "E": "incorreta apenas porque a norma do CNEFE proíbe iniciar pontos de referência com expressões locativas como \"ao lado de\" ou \"em frente a\"."
+            "A": "correta, pois colocar o nome completo do vizinho ajuda a achar o local em áreas rurais sem número.",
+            "B": "correta, desde que o Sr. João da Silva assine um termo ou deixe usar o nome dele no campo do DMC.",
+            "C": "errada só porque preencher o ponto de referência é opcional em locais rurais sem número ou complemento.",
+            "D": "errada, pois citar nomes de pessoas fere o sigilo do IBGE; deve-se usar pontos fixos e fáceis de ver.",
+            "E": "errada só porque a regra do CNEFE proíbe começar o texto com expressões como \"ao lado de\" ou \"em frente a\"."
           },
           "gabarito": "D",
-          "comentario": "A alternativa D está correta: a apostila determina de forma categórica que não é permitido identificar pessoas nos componentes dos endereços, pois isso fere o sigilo estatístico que o IBGE tem a obrigação legal de preservar. O ponto de referência deve descrever pontos fixos e estáveis de fácil visualização (como caixa d'água, ponte, igreja, açude), sendo obrigatório quando o endereço não possui número ou complemento. A e B violam o sigilo estatístico. C erra porque o ponto de referência é obrigatório nesses casos. E erra porque expressões de posição relativa (\"ao lado do...\", \"em frente a...\") são normalmente usadas. Apostila, cap. Endereço, p. 46-47.",
+          "comentario": "A letra D está correta. A apostila proíbe identificar pessoas nos campos de endereço, pois isso fere o sigilo estatístico que o IBGE é obrigado por lei a cumprir. O ponto de referência deve citar pontos fixos e fáceis de ver (como caixa d'água, ponte, igreja, açude). Além disso, ele é obrigatório quando o endereço não tem número ou complemento. A e B quebram o sigilo estatístico. C erra porque o campo é obrigatório nesses casos. E erra porque expressões como \"ao lado do...\" e \"em frente a...\" são usadas normalmente. Apostila, cap. Endereço, p. 46-47.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -4305,16 +4305,16 @@
           "assunto": "Coordenadas geográficas",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Ao planejar e executar a coleta em um setor rural extenso, um Recenseador decide deixar o mapa em papel no Posto Censitário para trabalhar confiando exclusivamente no receptor GPS integrado ao DMC. Segundo as orientações da apostila sobre coordenadas geográficas e navegação, essa postura está",
+          "enunciado": "Ao trabalhar em um setor rural grande, um Recenseador decide deixar o mapa de papel no Posto Censitário. Ele quer trabalhar confiando apenas no GPS do DMC. Segundo a apostila sobre coordenadas geográficas e navegação, essa escolha está",
           "alternativas": {
-            "A": "correta, pois a precisão do GPS integrado ao DMC dispensa completamente a consulta e a interpretação do mapa impresso durante o percurso.",
-            "B": "correta, desde que o Recenseador tenha visualizado previamente o ponto de interesse no computador do Posto Censitário antes de ir a campo.",
-            "C": "incorreta apenas em dias chuvosos ou de céu encoberto, sendo amplamente recomendada pela supervisão em condições climáticas favoráveis.",
-            "D": "incorreta, pois confiar só no GPS e abrir mão do mapa em papel são erros evitáveis; a tecnologia auxilia, mas a leitura cabe ao Recenseador.",
-            "E": "incorreta apenas porque o receptor GPS integrado ao DMC fica tecnicamente desabilitado em setores classificados como área rural dispersa."
+            "A": "correta, pois a precisão do GPS do DMC dispensa completamente o uso do mapa de papel durante o percurso.",
+            "B": "correta, desde que o Recenseador já tenha olhado o local no computador do Posto Censitário antes de sair.",
+            "C": "errada apenas em dias de chuva ou céu fechado, mas é muito recomendada pela supervisão em dias de tempo bom.",
+            "D": "errada, pois confiar só no GPS e largar o mapa são erros; a tecnologia ajuda, mas o Recenseador interpreta.",
+            "E": "errada apenas porque o receptor GPS do DMC fica desligado nos setores chamados de área rural dispersa."
           },
           "gabarito": "D",
-          "comentario": "A alternativa D está correta: a apostila alerta expressamente que confiar exclusivamente no GPS ou deixar de utilizar o mapa em papel são erros que devem ser evitados, pois a tecnologia auxilia o trabalho, mas a interpretação correta das informações depende do Recenseador. A, B, C e E contrariam diretamente essa recomendação. Apostila, cap. Coordenadas Geográficas, p. 50.",
+          "comentario": "A letra D está correta. A apostila avisa claramente que confiar só no GPS ou deixar de usar o mapa de papel são erros que devem ser evitados. A tecnologia ajuda no trabalho, mas cabe ao Recenseador interpretar bem as informações. A, B, C e E vão contra essa orientação. Apostila, cap. Coordenadas Geográficas, p. 50.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -4325,16 +4325,16 @@
           "assunto": "Estabelecimento agropecuário",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Para explicar a diferença entre data de referência e período de referência no Censo Agropecuário, a apostila utiliza um exemplo em que a data de referência é 31/12/2025 e o período de referência é de 01/01/2025 a 31/12/2025. Nesse exemplo, as informações coletadas devem considerar",
+          "enunciado": "Para explicar a diferença entre data de referência e período de referência no Censo Agropecuário, a apostila dá um exemplo. Nele, a data de referência é 31/12/2025 e o período de referência vai de 01/01/2025 a 31/12/2025. Nesse exemplo, os dados coletados devem olhar",
           "alternativas": {
-            "A": "apenas a produção efetivamente vendida no dia 31/12/2025, desconsiderando as atividades do restante do ano.",
-            "B": "a situação existente na data de referência e os acontecimentos ocorridos ao longo do período de referência.",
-            "C": "exclusivamente as safras e os acontecimentos produtivos previstos para o ano seguinte à data de referência.",
-            "D": "a média histórica anual da produção agropecuária dos dez anos imediatamente anteriores à data de referência.",
-            "E": "somente os estabelecimentos agropecuários formalmente fundados e registrados entre 01/01/2025 e 31/12/2025."
+            "A": "apenas a produção que foi vendida no dia 31/12/2025, deixando de fora o resto do ano todo.",
+            "B": "a situação que existia na data de referência e os fatos ocorridos no período de referência.",
+            "C": "somente as safras e as atividades de produção previstas para o ano depois da data de referência.",
+            "D": "a média anual da produção agropecuária dos dez anos que vieram antes da data de referência.",
+            "E": "apenas os estabelecimentos agropecuários abertos e registrados entre 01/01/2025 e 31/12/2025."
           },
           "gabarito": "B",
-          "comentario": "A alternativa B está correta: a data de referência indica o momento específico ao qual determinadas informações devem se referir (situação existente na data), e o período de referência corresponde ao intervalo de tempo considerado para o levantamento de determinadas informações (acontecimentos ocorridos ao longo de todo o ano). A, C, D e E distorcem esses conceitos fundamentais. Apostila, cap. Estabelecimento Agropecuário, p. 51.",
+          "comentario": "A letra B está correta. A data de referência marca um dia exato para certos dados (como estava a situação naquele dia). Já o período de referência é o intervalo de tempo observado para outros dados (tudo o que aconteceu ao longo daquele ano). A, C, D e E trocam esses dois conceitos. Apostila, cap. Estabelecimento Agropecuário, p. 51.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -4345,16 +4345,16 @@
           "assunto": "Estabelecimento agropecuário",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Ao percorrer um setor censitário rural que contém também um pequeno povoado, o Recenseador encontra uma mercearia, uma escola municipal, uma igreja, um posto de saúde, três casas residenciais sem produção e duas propriedades com criação de gado leiteiro para venda. De acordo com o conceito de unidades recenseáveis no 12º Censo Agropecuário, quais dessas unidades devem ser recenseadas?",
+          "enunciado": "Um Recenseador passa por um setor rural que tem um pequeno povoado. Lá, ele encontra uma mercearia, uma escola municipal, uma igreja, um posto de saúde, três casas sem produção e duas fazendas que criam gado leiteiro para venda. No 12º Censo Agropecuário, quais desses locais devem ser recenseados?",
           "alternativas": {
-            "A": "Apenas as duas propriedades com criação de gado leiteiro, pois somente estabelecimentos agropecuários são recenseados.",
-            "B": "Todas as unidades encontradas, incluindo lojas, escolas, igrejas e residências, para garantir cobertura completa do setor.",
-            "C": "As duas propriedades com gado leiteiro e as três casas residenciais, excluindo apenas os prédios públicos.",
-            "D": "As duas propriedades com gado leiteiro e a mercearia, por esta comercializar alimentos de origem agrícola.",
-            "E": "Todas as edificações do setor, exceto o posto de saúde e a escola municipal."
+            "A": "Só as duas fazendas de gado leiteiro, pois só estabelecimentos agropecuários são recenseados.",
+            "B": "Todos os locais achados, como lojas, escolas, igrejas e casas, para cobrir o setor inteiro.",
+            "C": "As duas fazendas de gado leiteiro e as três casas, deixando de fora só os prédios públicos.",
+            "D": "As duas fazendas de gado leiteiro e a mercearia, porque ela vende alimentos vindos da roça.",
+            "E": "Todas as construções achadas nesse setor rural, menos o posto de saúde e a escola municipal."
           },
           "gabarito": "A",
-          "comentario": "A alternativa A está correta: no Censo Agropecuário, apenas os estabelecimentos agropecuários (unidades com produção e/ou exploração, total ou parcial, dedicada à atividade agropecuária, florestal e aquícola) são unidades recenseáveis; lojas, escolas, hospitais, igrejas e unidades domiciliares não fazem parte da coleta do Censo Agro. B, C, D e E incluem unidades não recenseáveis. Apostila, cap. Estabelecimento Agropecuário, p. 51.",
+          "comentario": "A letra A está correta. No Censo Agropecuário, só entram na coleta os estabelecimentos agropecuários (locais com produção ou exploração voltada à atividade agropecuária, florestal e aquícola). Lojas, escolas, hospitais, igrejas e casas comuns não são coletados no Censo Agro. B, C, D e E incluem locais que não entram na pesquisa. Apostila, cap. Estabelecimento Agropecuário, p. 51.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -4365,16 +4365,16 @@
           "assunto": "Estabelecimento agropecuário",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Um Recenseador visita uma chácara habitada por um casal aposentado. No quintal da residência, há um jardim, quatro árvores frutíferas, uma pequena horta doméstica e cinco galinhas. Os moradores informam que não vendem nem trocam nada e que mantêm essas plantas e animais apenas por passatempo, lazer e pelo prazer de colher uma fruta no pé ou comer um ovo fresco, comprando no mercado os alimentos de sua rotina. Essa chácara deve ser considerada",
+          "enunciado": "Um Recenseador visita uma chácara onde mora um casal aposentado. No quintal há um jardim, quatro árvores frutíferas, uma pequena horta e cinco galinhas. O casal diz que não vende nem troca nada. Eles mantêm tudo só por lazer e passatempo, para colher uma fruta ou comer um ovo fresco, e compram sua comida no mercado. Essa chácara deve ser considerada",
           "alternativas": {
-            "A": "unidade recenseável, pois toda propriedade rural com galinhas e árvores frutíferas constitui estabelecimento agropecuário.",
-            "B": "unidade recenseável apenas para o registro das galinhas, excluindo-se a horta doméstica.",
-            "C": "unidade não recenseável, pois a produção destina-se exclusivamente ao lazer, passatempo ou deleite dos moradores.",
-            "D": "estabelecimento de subsistência, independentemente de a família depender ou não dessa produção para seu sustento.",
-            "E": "unidade recenseável de lavoura permanente, em razão da presença das quatro árvores frutíferas."
+            "A": "unidade recenseável, pois toda área rural com galinhas e pés de fruta é estabelecimento agropecuário.",
+            "B": "unidade recenseável somente para registrar as cinco galinhas, deixando a horta doméstica de fora.",
+            "C": "unidade não recenseável, pois a produção serve apenas para lazer, passatempo ou gosto dos moradores.",
+            "D": "estabelecimento de subsistência, mesmo que a família não dependa dessa produção para seu sustento.",
+            "E": "unidade recenseável de lavoura permanente, por causa das quatro árvores frutíferas no quintal."
           },
           "gabarito": "C",
-          "comentario": "A alternativa C está correta: quando há apenas quintal, jardim, árvores frutíferas, horta doméstica ou alguns animais mantidos exclusivamente para deleite, passatempo e lazer dos moradores, não há atividade agropecuária investigada pelo Censo Agropecuário, tratando-se de unidade não recenseável. A, B, D e E classificam indevidamente a situação de lazer como estabelecimento recenseável. Apostila, cap. Estabelecimento Agropecuário, p. 52-54.",
+          "comentario": "A letra C está correta. Quando há apenas quintal, jardim, árvores frutíferas, horta doméstica ou alguns animais mantidos só por lazer, passatempo ou deleite dos moradores, não há atividade agropecuária para o Censo Agropecuário. Por isso, é uma unidade não recenseável. A, B, D e E erram ao tratar esse caso de lazer como estabelecimento recenseável. Apostila, cap. Estabelecimento Agropecuário, p. 52-54.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -4465,16 +4465,16 @@
           "assunto": "Estabelecimento agropecuário",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Um pequeno produtor cultiva alface e tomate sem utilização de solo, por meio de solução nutritiva balanceada com água e nutrientes (hidroponia), em um terreno de 200 m² localizado na área urbana de um município, vendendo toda a produção em feiras locais. Considerando o conceito de estabelecimento agropecuário e os exemplos de atividades da apostila, essa unidade",
+          "enunciado": "Um pequeno produtor planta alface e tomate sem usar terra, usando água com nutrientes (hidroponia). O terreno tem 200 m², fica na área urbana do município e toda a produção é vendida em feiras locais. Segundo a apostila, essa unidade",
           "alternativas": {
-            "A": "não deve ser recenseada no Censo Agropecuário, por estar situada em área urbana consolidada e possuir extensão territorial inferior a um hectare.",
-            "B": "não deve ser recenseada como estabelecimento, pois o cultivo sem uso de solo em solução nutritiva (hidroponia) não configura atividade agropecuária.",
-            "C": "deve ser recenseada apenas se o produtor constituir pessoa jurídica formalmente inscrita no cadastro industrial e possuir funcionários registrados.",
-            "D": "deve ser recenseada apenas se o valor bruto anual da produção comercializada ultrapassar o piso mínimo de faturamento estabelecido pelo IBGE.",
-            "E": "deve ser recenseada, pois o conceito independe de tamanho, forma jurídica, localização ou valor da produção, e a hidroponia é investigada."
+            "A": "não deve ser recenseada, pois fica dentro da área urbana e tem um tamanho menor que um hectare.",
+            "B": "não deve ser recenseada, pois plantar sem terra usando água com nutrientes (hidroponia) não conta.",
+            "C": "só deve ser recenseada se o produtor tiver empresa aberta como indústria e funcionários registrados.",
+            "D": "só deve ser recenseada se o valor vendido no ano passar do limite mínimo definido pelo IBGE.",
+            "E": "deve ser recenseada, pois não importa tamanho, local, forma jurídica ou valor, e a hidroponia conta."
           },
           "gabarito": "E",
-          "comentario": "A alternativa E está correta: o conceito de estabelecimento agropecuário independe de tamanho, forma jurídica, localização (área rural ou urbana) e valor da produção, desde que tenha objetivo de produção para venda ou subsistência; além disso, o cultivo em outros meios, como a hidroponia, consta expressamente entre os exemplos de atividades investigadas. A, B, C e D impõem restrições que não existem no conceito oficial. Apostila, cap. Estabelecimento Agropecuário, p. 55-56.",
+          "comentario": "A letra E está correta. Para ser estabelecimento agropecuário, não importa o tamanho, a forma jurídica, o local (área rural ou urbana) nem o valor da produção, desde que o objetivo seja vender ou garantir o sustento. Além disso, o cultivo em outros meios, como a hidroponia, está na lista de atividades investigadas pela apostila. A, B, C e D criam limites que não existem na regra oficial. Apostila, cap. Estabelecimento Agropecuário, p. 55-56.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -4565,16 +4565,16 @@
           "assunto": "Produtores sem área",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Um agricultor cultivou milho e feijão durante o período de referência em um terreno cedido em comodato (emprestado sem pagamento), mas encerrou a colheita e devolveu a terra ao dono antes da data de referência, não estando mais nessas terras nessa data. Para fins do Censo Agropecuário, esse agricultor",
+          "enunciado": "Um agricultor plantou milho e feijão no período de referência em uma terra em comodato (emprestada sem pagar). Ele terminou a colheita e devolveu a terra ao dono antes da data de referência. Assim, na data de referência, ele não estava mais lá. Para o Censo Agropecuário, esse agricultor",
           "alternativas": {
-            "A": "deixa de ser investigado pela pesquisa, pois a posse direta da terra na data de referência é requisito indispensável para a coleta.",
-            "B": "é produtor sem área, pois produziu no período de referência em terras em comodato, mas não estava mais nelas na data de referência.",
-            "C": "deve ter toda a sua produção declarada como se pertencesse ao dono da terra, ainda que este não tenha participado do cultivo.",
-            "D": "somente poderia ser enquadrado como produtor sem área caso o uso temporário da terra tivesse ocorrido mediante arrendamento pago.",
-            "E": "deve ser classificado como unidade não recenseável, por não possuir área própria registrada nem contrato formal de parceria rural."
+            "A": "fica de fora da pesquisa, pois só entra quem ainda está na terra exatamente na data de referência.",
+            "B": "é produtor sem área, pois produziu em comodato no período, mas não estava lá na data de referência.",
+            "C": "precisa ter toda a sua colheita registrada no nome do dono da terra, mesmo sem o dono ter plantado.",
+            "D": "só entraria como produtor sem área se tivesse usado a terra temporária pagando um arrendamento.",
+            "E": "deve ser marcado como unidade não recenseável, por não ter terra própria nem contrato de parceria."
           },
           "gabarito": "B",
-          "comentario": "A alternativa B está correta: a apostila inclui expressamente entre os produtores sem área o produtor que produziu em terras próprias, arrendadas, em comodato (terra emprestada, sem pagar), em parceria ou ocupadas, mas que na data de referência não estava mais nessas terras. A, C, D e E contrariam essa definição. Apostila, cap. Produtores sem área, p. 57.",
+          "comentario": "A letra B está correta. A apostila inclui como produtores sem área quem produziu em terras próprias, arrendadas, em comodato (terra emprestada, sem pagar), em parceria ou ocupadas, mas que na data de referência não estava mais nessas terras. A, C, D e E vão contra essa definição. Apostila, cap. Produtores sem área, p. 57.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -4605,16 +4605,16 @@
           "assunto": "Situações especiais",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Durante a coleta em um setor rural, o Recenseador identifica uma grande indústria de laticínios que possui, anexa à fábrica, uma fazenda própria dedicada à criação de vacas leiteiras que fornecem parte da matéria-prima. Sabendo que a atividade principal da empresa é a indústria, como o Censo Agropecuário deve proceder nesse caso?",
+          "enunciado": "Em um setor rural, o Recenseador acha uma grande fábrica de laticínios. Junto à fábrica, há uma fazenda da mesma empresa que cria vacas de leite para fornecer parte da matéria-prima. Como a atividade principal da empresa é a indústria, o que o Censo Agropecuário deve fazer?",
           "alternativas": {
-            "A": "Excluir integralmente a empresa da operação de coleta, pois estabelecimentos vinculados a indústrias não são investigados pelo Censo Agropecuário.",
-            "B": "Investigar tanto a atividade industrial (produção fabril, vendas, trabalhadores e salários da fábrica) quanto a criação de gado no mesmo questionário.",
-            "C": "Investigar apenas a parte ligada à atividade agropecuária, florestal e aquícola, pois os dados industriais competem a outras pesquisas do IBGE.",
-            "D": "Coletar apenas a folha de salários e o efetivo de trabalhadores da fábrica de laticínios, desconsiderando os dados do rebanho bovino anexo.",
-            "E": "Solicitar formalmente à administração da empresa que escolha se prefere responder ao questionário pela atividade industrial ou pela pecuária."
+            "A": "Deixar a empresa toda fora da coleta, pois fazendas ligadas a fábricas não entram no Censo Agro.",
+            "B": "Coletar tanto os dados da fábrica (vendas, equipe e salários) quanto a criação de gado no mesmo local.",
+            "C": "Coletar só a parte agropecuária, florestal e aquícola; os dados da fábrica vão em outras pesquisas.",
+            "D": "Coletar apenas os salários e o número de funcionários da fábrica, deixando o rebanho de gado de fora.",
+            "E": "Pedir para a chefia da empresa escolher se prefere responder pela fábrica ou pela criação de gado."
           },
           "gabarito": "C",
-          "comentario": "A alternativa C está correta: ao encontrar estabelecimentos agropecuários pertencentes a indústrias cuja atividade principal seja a própria indústria, o Censo Agropecuário deverá investigar somente a parte diretamente ligada à atividade agropecuária, florestal e aquícola; os dados referentes à atividade industrial (produção, venda, trabalhadores, salários etc.) serão coletados por outras pesquisas do IBGE. A, B, D e E contrariam essa regra. Apostila, cap. Situações especiais, p. 59.",
+          "comentario": "A letra C está correta. Quando um estabelecimento agropecuário pertence a uma indústria cuja atividade principal é a própria fábrica, o Censo Agropecuário coleta só a parte ligada à atividade agropecuária, florestal e aquícola. Os dados da indústria (produção da fábrica, vendas, trabalhadores, salários etc.) entram em outras pesquisas do IBGE. A, B, D e E vão contra essa regra. Apostila, cap. Situações especiais, p. 59.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -4665,16 +4665,16 @@
           "assunto": "Situações especiais",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Dentro de uma única fazenda pertencente a um só proprietário, três produtores distintos arrendam cada um uma gleba separada, decidindo de forma independente o que plantar, utilizando seus próprios recursos e mantendo produções separadas. De acordo com a apostila, quantos estabelecimentos agropecuários devem ser considerados nessa situação?",
+          "enunciado": "Em uma única fazenda de um só dono, três produtores diferentes arrendam cada um um pedaço separado de terra. Cada um decide sozinho o que plantar, usa seus próprios recursos e tem sua própria produção. Segundo a apostila, quantos estabelecimentos agropecuários existem nesse caso?",
           "alternativas": {
-            "A": "Apenas um estabelecimento agropecuário, registrado integralmente em nome do proprietário legal da fazenda.",
-            "B": "Três estabelecimentos distintos, pois diferentes produtores exploram partes da fazenda com produção própria.",
-            "C": "Quatro estabelecimentos: um para o proprietário e um para cada arrendatário, mesmo que o dono não produza.",
-            "D": "Nenhum estabelecimento recenseável, pois glebas arrendadas dentro de uma mesma fazenda ficam fora da coleta.",
-            "E": "Apenas um estabelecimento de exploração comunitária, consolidando tudo em um único questionário coletivo."
+            "A": "Apenas um estabelecimento agropecuário, registrado todo ele no nome do dono legal da fazenda.",
+            "B": "Três estabelecimentos separados, pois produtores diferentes exploram partes com produção própria.",
+            "C": "Quatro estabelecimentos: um para o dono e um para cada arrendatário, mesmo se o dono não plantar.",
+            "D": "Nenhum estabelecimento recenseável, pois áreas arrendadas dentro de uma fazenda ficam de fora.",
+            "E": "Apenas um estabelecimento coletivo, juntando toda a produção dos três em um único questionário."
           },
           "gabarito": "B",
-          "comentario": "A alternativa B está correta: uma única propriedade rural pode ter mais de um estabelecimento agropecuário quando, dentro da mesma propriedade, diferentes produtores exploram partes distintas da área, cada um com sua própria produção; nesse caso, cada exploração corresponde a um estabelecimento agropecuário diferente. A, C, D e E desrespeitam essa distinção. Apostila, cap. Situações especiais, p. 60.",
+          "comentario": "A letra B está correta. Uma mesma propriedade rural pode ter mais de um estabelecimento agropecuário. Isso acontece quando produtores diferentes usam partes separadas da área, cada um com sua própria produção. Nesse caso, cada área explorada é um estabelecimento diferente. A, C, D e E desrespeitam essa regra. Apostila, cap. Situações especiais, p. 60.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -4725,16 +4725,16 @@
           "assunto": "Situações especiais",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Um produtor explora duas áreas não contínuas (separadas fisicamente por terras de terceiros) dentro do mesmo município. Ambas estão subordinadas à administração única do produtor e compartilham as mesmas máquinas e implementos agrícolas, porém cada área possui sua própria equipe fixa de trabalhadores, sem compartilhamento de pessoal entre elas. De acordo com as quatro condições da apostila para áreas não contínuas, essas duas áreas devem ser consideradas",
+          "enunciado": "Um produtor trabalha em duas terras separadas (não contínuas) dentro do mesmo município, divididas por terras de outras pessoas. As duas têm o mesmo chefe e usam as mesmas máquinas agrícolas. Porém, cada terra tem sua própria equipe fixa de trabalhadores, sem trocar pessoal entre elas. Segundo as quatro regras da apostila para áreas não contínuas, essas duas terras são",
           "alternativas": {
-            "A": "um único estabelecimento agropecuário, pois já atendem simultaneamente a três das quatro condições estabelecidas na apostila.",
-            "B": "dois estabelecimentos distintos, pois as quatro condições devem ocorrer juntas, e não há uso dos mesmos recursos humanos.",
-            "C": "um único estabelecimento agropecuário, bastando para esse enquadramento estarem no mesmo município sob a mesma administração.",
-            "D": "unidades classificadas como produtores sem área, por não formarem um polígono territorial contínuo no mapa digital do setor.",
-            "E": "um único estabelecimento agropecuário, desde que a distância linear medida entre as duas áreas não contínuas seja menor que 1 km."
+            "A": "um único estabelecimento agropecuário, pois já cumprem ao mesmo tempo três das quatro regras da apostila.",
+            "B": "dois estabelecimentos separados, pois as quatro regras precisam valer juntas, e o pessoal não é o mesmo.",
+            "C": "um único estabelecimento agropecuário, pois basta estarem no mesmo município com a mesma administração.",
+            "D": "áreas classificadas como produtores sem área, por não formarem um terreno contínuo no mapa do setor.",
+            "E": "um único estabelecimento agropecuário, desde que a distância em linha reta entre as duas seja menor que 1 km."
           },
           "gabarito": "B",
-          "comentario": "A alternativa B está correta: áreas não contínuas exploradas por um mesmo produtor só formam um único estabelecimento se atenderem SIMULTANEAMENTE às quatro condições: (1) estar no mesmo município; (2) utilizar os mesmos recursos técnicos (máquinas, implementos, animais de trabalho); (3) utilizar os mesmos recursos humanos (mesmo pessoal); e (4) estar subordinadas a uma única administração. Se qualquer uma das quatro condições não for atendida, a área deve ser considerada como outro estabelecimento agropecuário. A, C, D e E contrariam a exigência simultânea. Apostila, cap. Situações especiais, p. 61-62.",
+          "comentario": "A letra B está correta. Áreas não contínuas de um mesmo produtor só formam um único estabelecimento se cumprirem, AO MESMO TEMPO, quatro condições: (1) ficar no mesmo município; (2) usar os mesmos recursos técnicos (máquinas, equipamentos, animais de trabalho); (3) usar os mesmos recursos humanos (mesmo pessoal); e (4) ter uma única administração. Se faltar qualquer uma delas, são estabelecimentos diferentes. A, C, D e E vão contra essa regra. Apostila, cap. Situações especiais, p. 61-62.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
