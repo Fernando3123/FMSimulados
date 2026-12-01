@@ -223,6 +223,38 @@
   .dup-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .dup-box{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:12px; display:flex; flex-direction:column; justify-content:space-between; }
   
+  .btn-menu-mobile{ display:none; padding:6px 11px; font-size:18px; line-height:1; flex-shrink:0; }
+  .btn-fechar-menu{ display:none; background:transparent; border:1px solid var(--line); border-radius:var(--radius); color:var(--ink-soft); padding:4px 9px; font-size:15px; }
+  .sidebar-backdrop{ display:none; }
+
+  @media (max-width: 768px) {
+    #app{ display:block; }
+    #sidebar{
+      position:fixed; top:0; left:0; bottom:0; width:260px; max-width:82vw; z-index:200;
+      transform:translateX(-105%); transition:transform .2s ease; box-shadow:4px 0 20px rgba(0,0,0,0.18);
+    }
+    body.menu-aberto #sidebar{ transform:translateX(0); }
+    body.menu-aberto .sidebar-backdrop{
+      display:block; position:fixed; inset:0; background:rgba(22,35,58,0.45); z-index:190;
+    }
+    .btn-menu-mobile{ display:inline-flex; align-items:center; justify-content:center; }
+    .btn-fechar-menu{ display:inline-block; }
+    #main{ padding:14px 12px; max-width:100%; width:100%; }
+    #main h1{ font-size:20px; margin:0; }
+    .tabs{ flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; gap:2px; margin-bottom:14px; scrollbar-width:none; }
+    .tabs::-webkit-scrollbar{ display:none; }
+    .tab{ padding:10px 12px; white-space:nowrap; flex-shrink:0; font-size:14px; }
+    .card{ padding:14px; }
+    .row{ flex-direction:column; gap:10px; }
+    .questao-cabecalho{ flex-direction:column; gap:8px; }
+    .questao-acoes{ align-self:flex-end; }
+    .materia-ordem-item{ flex-wrap:wrap; }
+    .materia-ordem-qtd{ width:100%; justify-content:space-between; padding-left:38px; }
+    .dup-grid{ grid-template-columns:1fr; }
+    .alt-opcao{ padding:11px 12px; }
+    input[type=text], input[type=number], textarea, select{ font-size:16px; }
+  }
+
   /* IMPRESSÃO / PDF */
   @media print {
     #sidebar, .tabs, .btn-group, .questao-acoes, .btn-zen-toggle, button, .grid-navegacao { display:none !important; }
@@ -417,6 +449,7 @@ let ui = {
   modoZen: false,
   presetMontar: 'padrao',
   estudoAssunto: null,
+  menuAberto: false,
   qtdsPersonalizadas: (() => { try { return JSON.parse(localStorage.getItem('simulados_qtd_custom') || '{}'); } catch(e){ return {}; } })()
 };
 
@@ -474,6 +507,7 @@ function executarDetectarDuplicatas(){
 function render(){
   document.body.classList.toggle('tema-escuro', tema === 'escuro');
   document.body.classList.toggle('modo-zen', ui.modoZen && ui.subtela === 'prova');
+  document.body.classList.toggle('menu-aberto', !!ui.menuAberto);
   
   const app = document.getElementById('app');
   app.innerHTML = renderSidebar() + renderMain();
@@ -504,8 +538,12 @@ function renderSidebar(){
   if(nomes.length === 0) itens = `<div class="muted" style="padding:8px 10px;">Nenhum projeto ainda.</div>`;
 
   return `
+    <div class="sidebar-backdrop" data-acao="fechar-menu-mobile"></div>
     <div id="sidebar">
-      <div class="brand"><strong>Simulados</strong><br>banco de questões local</div>
+      <div class="brand" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div><strong>Simulados</strong><br>banco de questões local</div>
+        <button class="btn-fechar-menu" data-acao="fechar-menu-mobile" aria-label="Fechar menu">✕</button>
+      </div>
       <div class="proj-list">${itens}</div>
       <button class="btn-novo-projeto" data-acao="abrir-novo-projeto">+ Novo projeto</button>
       <button class="toggle-tema" data-acao="alternar-tema">
@@ -558,8 +596,11 @@ function renderMain(){
 
   return `
     <div id="main">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h1>${escapeHtml(db.projetoAtual)}</h1>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <button class="btn secundario btn-menu-mobile" data-acao="abrir-menu-mobile" aria-label="Abrir menu">☰</button>
+          <h1>${escapeHtml(db.projetoAtual)}</h1>
+        </div>
         ${ui.subtela === 'prova' ? `<button class="btn secundario btn-zen-toggle" data-acao="alternar-modo-zen">${ui.modoZen ? 'Sair do Modo Foco' : 'Modo Foco / Zen'}</button>` : ''}
       </div>
       <div class="tabs">${tabsHtml}</div>
@@ -1857,8 +1898,8 @@ function ligarEventosGlobais(){
     switch(acao){
       case 'selecionar-projeto':
         db.projetoAtual = el.getAttribute('data-nome');
-        ui.subtela = 'banco'; saveDB(); render(); break;
-      case 'abrir-novo-projeto': ui.modalNovoProjeto = true; render(); break;
+        ui.subtela = 'banco'; ui.menuAberto = false; saveDB(); render(); break;
+      case 'abrir-novo-projeto': ui.modalNovoProjeto = true; ui.menuAberto = false; render(); break;
       case 'fechar-modal':
         ui.modalNovoProjeto = false; ui.modalExportarAI = false; ui.modalComandoAI = false; ui.modalExpandirAI = false; ui.modalTutoriaAI = false; render(); break;
       case 'criar-projeto': {
@@ -1867,7 +1908,9 @@ function ligarEventosGlobais(){
         db.projetos[nome] = { questoes: [], simulados: [] };
         db.projetoAtual = nome; ui.modalNovoProjeto = false; saveDB(); render(); break;
       }
-      case 'ir-para': ui.subtela = el.getAttribute('data-subtela'); render(); break;
+      case 'ir-para': ui.subtela = el.getAttribute('data-subtela'); ui.menuAberto = false; render(); break;
+      case 'abrir-menu-mobile': ui.menuAberto = true; render(); break;
+      case 'fechar-menu-mobile': ui.menuAberto = false; render(); break;
       case 'voltar-banco': ui.subtela = 'banco'; render(); break;
       case 'executar-detector-duplicatas': executarDetectarDuplicatas(); break;
       case 'abrir-exportar-ai': ui.modalExportarAI = true; render(); break;
