@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulados — Banco de Questões</title>
+<style>
+  :root{
+    --paper:#E9EDF1;
+    --paper-alt:#DEE4E9;
+    --card:#FFFFFF;
+    --ink:#16233A;
+    --ink-soft:#4A5A73;
+    --line:#C7CED6;
+    --gold:#B4863A;
+    --gold-dark:#8F6A2C;
+    --green:#2F6F4E;
+    --green-bg:#E4F0EA;
+    --red:#B23A2E;
+    --red-bg:#F6E5E3;
+    --radius:4px;
+    --btn-bg:var(--ink);
+    --btn-text:#FFFFFF;
+    --btn-hover:#233252;
+  }
+  body.tema-escuro{
+    --paper:#151B26;
+    --paper-alt:#1E2633;
+    --card:#1C2431;
+    --ink:#E7EBF2;
+    --ink-soft:#93A1B8;
+    --line:#303C4E;
+    --gold:#D9A354;
+    --gold-dark:#E7B876;
+    --green:#5BC793;
+    --green-bg:#1E3A2C;
+    --red:#E08072;
+    --red-bg:#3B2422;
+    --btn-bg:var(--gold);
+    --btn-text:#151B26;
+    --btn-hover:var(--gold-dark);
+  }
+  body.modo-zen #sidebar, body.modo-zen .tabs, body.modo-zen .btn-zen-hide {
+    display: none !important;
+  }
+  body{ transition:background .15s ease; }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    min-height:100vh;
+  }
+  h1,h2,h3{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:600;
+    color:var(--ink);
+    margin:0 0 .4em 0;
+  }
+  .mono{ font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+  #app{ display:flex; min-height:100vh; }
+  
+  /* SIDEBAR */
+  #sidebar{
+    width:240px; flex-shrink:0; background:var(--paper-alt);
+    border-right:1px solid var(--line); padding:20px 14px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  #sidebar .brand{
+    font-family:Georgia,serif; font-size:15px; letter-spacing:.02em;
+    color:var(--ink-soft); padding-bottom:10px; border-bottom:1px solid var(--line);
+  }
+  #sidebar .brand strong{ color:var(--ink); }
+  .proj-list{ display:flex; flex-direction:column; gap:2px; flex:1; overflow-y:auto; }
+  .proj-item{
+    padding:9px 10px; border-radius:var(--radius); cursor:pointer;
+    color:var(--ink-soft); font-size:14px; border:1px solid transparent; word-break:break-word;
+  }
+  .proj-item:hover{ background:rgba(0,0,0,0.04); }
+  .proj-item.active{ background:var(--card); color:var(--ink); border-color:var(--line); font-weight:600; }
+  .btn-novo-projeto{
+    padding:9px 10px; border-radius:var(--radius); border:1px dashed var(--line);
+    background:transparent; color:var(--ink-soft); cursor:pointer; font-size:14px; text-align:left;
+  }
+  .btn-novo-projeto:hover{ border-color:var(--gold); color:var(--gold-dark); }
+
+  /* MAIN */
+  #main{ flex:1; padding:28px 36px; max-width:960px; margin:0 auto; }
+  .tabs{ display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:22px; flex-wrap:wrap; }
+  .tab{
+    padding:9px 14px; cursor:pointer; color:var(--ink-soft); font-size:14px;
+    border-bottom:2px solid transparent; margin-bottom:-1px;
+  }
+  .tab:hover{ color:var(--ink); }
+  .tab.active{ color:var(--ink); border-bottom-color:var(--gold); font-weight:600; }
+  .card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:20px; margin-bottom:16px;
+  }
+  label{ display:block; font-size:13px; color:var(--ink-soft); margin-bottom:5px; }
+  input[type=text], input[type=number], textarea, select{
+    width:100%; padding:8px 10px; border:1px solid var(--line);
+    border-radius:var(--radius); background:var(--paper); color:var(--ink);
+    font-size:14px; font-family:inherit;
+  }
+  textarea{ min-height:120px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12.5px; resize:vertical; }
+  input:focus, textarea:focus, select:focus{ outline:2px solid var(--gold); outline-offset:1px; }
+  .field{ margin-bottom:14px; }
+  .row{ display:flex; gap:12px; }
+  .row > *{ flex:1; }
+  button{ font-family:inherit; font-size:14px; cursor:pointer; }
+  .btn{
+    padding:9px 16px; border-radius:var(--radius);
+    border:1px solid var(--btn-bg); background:var(--btn-bg);
+    color:var(--btn-text); font-weight:600;
+  }
+  .btn:hover{ background:var(--btn-hover); border-color:var(--btn-hover); }
+  .btn.secundario{ background:transparent; color:var(--ink); border:1px solid var(--line); font-weight:normal; }
+  .btn.secundario:hover{ border-color:var(--ink); }
+  .btn.perigo{ background:transparent; color:var(--red); border:1px solid var(--red-bg); font-weight:normal; }
+  .btn.perigo:hover{ background:var(--red-bg); }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; }
+  .btn-group{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  
+  .msg{ padding:10px 12px; border-radius:var(--radius); font-size:13.5px; margin-bottom:14px; }
+  .msg.ok{ background:var(--green-bg); color:var(--green); }
+  .msg.erro{ background:var(--red-bg); color:var(--red); }
+  .muted{ color:var(--ink-soft); font-size:13.5px; }
+  .qnum{ font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12px; color:var(--ink-soft); }
+  .materia-tag, .tag-meta{
+    display:inline-block; padding:2px 8px; border-radius:12px;
+    background:var(--paper-alt); color:var(--ink-soft); font-size:11.5px; border:1px solid var(--line); margin-right:4px;
+  }
+  
+  .questao-item{ border-bottom:1px solid var(--line); padding:12px 0; }
+  .questao-item:last-child{ border-bottom:none; }
+  .questao-cabecalho{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .questao-enunciado-preview{ font-size:14px; margin-top:4px; }
+  .questao-acoes{ display:flex; gap:6px; flex-shrink:0; }
+  .questao-acoes button{
+    padding:5px 10px; font-size:12.5px; border-radius:var(--radius);
+    border:1px solid var(--line); background:transparent; color:var(--ink-soft);
+  }
+  .questao-acoes button:hover{ border-color:var(--ink); color:var(--ink); }
+  
+  /* PROVA & ALTERNATIVAS */
+  .prova-questao{ border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-bottom:14px; background:var(--card); }
+  .prova-questao .qmeta{ display:flex; justify-content:space-between; margin-bottom:8px; align-items:center; }
+  .prova-questao .enunciado{ margin-bottom:12px; font-size:15px; white-space:pre-line; }
+  
+  .alt-opcao{
+    display:flex; align-items:flex-start; gap:10px; padding:9px 12px;
+    border-radius:var(--radius); border:1px solid var(--line); margin-bottom:6px;
+    cursor:pointer; user-select:none; transition:all 0.1s ease;
+  }
+  .alt-opcao:hover{ background:var(--paper); }
+  .alt-opcao.selecionada{ border-color:var(--gold); background:#F7EEDD; color:#16233A; font-weight:500; }
+  body.tema-escuro .alt-opcao.selecionada{ background:#3A3022; color:var(--ink); }
+  .alt-opcao.correta{ border-color:var(--green); background:var(--green-bg); color:var(--green); }
+  .alt-opcao.incorreta{ border-color:var(--red); background:var(--red-bg); color:var(--red); }
+  .alt-opcao.descartada{ opacity:0.35; text-decoration:line-through; background:transparent !important; }
+  .alt-letra{ font-family:ui-monospace,monospace; font-weight:600; flex-shrink:0; width:18px; }
+  
+  /* PAINEL DE NAVEGAÇÃO DE QUESTÕES */
+  .grid-navegacao{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; background:var(--paper-alt); padding:10px; border-radius:var(--radius); }
+  .nav-btn{
+    width:32px; height:32px; display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line); border-radius:var(--radius); background:var(--card);
+    font-size:12px; font-family:ui-monospace,monospace; cursor:pointer; position:relative;
+  }
+  .nav-btn.respondida{ background:var(--paper); border-color:var(--gold); font-weight:600; }
+  .nav-btn.marcada::after{
+    content:''; position:absolute; top:2px; right:2px; width:6px; height:6px;
+    border-radius:50%; background:var(--red);
+  }
+  .nav-btn.atual{ outline:2px solid var(--gold); }
+
+  .comentario-box{ margin-top:10px; padding:10px 12px; background:var(--paper); border-radius:var(--radius); font-size:13.5px; color:var(--ink-soft); }
+  .anotacao-box{ margin-top:12px; border-top:1px dashed var(--line); padding-top:8px; }
+  
+  .rascunho-wrap{ margin-top:10px; border:1px solid var(--line); border-radius:var(--radius); padding:8px; background:var(--paper); }
+  .rascunho-canvas{
+    width:100%; height:320px; min-height:240px; max-height:70vh;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    cursor:crosshair; touch-action:none; display:block; resize:vertical; overflow:hidden;
+  }
+
+  /* ORDEM DAS MATÉRIAS POR ARRASTAR E SOLTAR */
+  .lista-materias-ordem{ border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--paper); }
+  .materia-ordem-item{
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    padding:10px 12px; background:var(--card); border-bottom:1px solid var(--line);
+    transition:opacity .12s ease, transform .12s ease, background .12s ease;
+  }
+  .materia-ordem-item:last-child{ border-bottom:none; }
+  .materia-ordem-item.arrastando{ opacity:.42; background:var(--paper-alt); }
+  .materia-ordem-info{ display:flex; align-items:center; gap:10px; min-width:0; }
+  .drag-handle{
+    flex-shrink:0; width:28px; height:32px; display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line); border-radius:var(--radius); color:var(--ink-soft);
+    background:var(--paper); cursor:grab; user-select:none; font-size:18px; line-height:1;
+  }
+  .drag-handle:active{ cursor:grabbing; }
+  .materia-ordem-nome{ min-width:0; }
+  .materia-ordem-qtd{ display:flex; align-items:center; gap:7px; flex-shrink:0; }
+  .materia-ordem-qtd label{ margin:0; white-space:nowrap; }
+  
+  /* ACTIVE RECALL BLUR */
+  .blur-target{ filter:blur(5px); transition:filter 0.2s ease; cursor:pointer; user-select:none; }
+  .blur-target.revelado{ filter:none; cursor:text; user-select:auto; }
+
+  .modal-overlay{ position:fixed; inset:0; background:rgba(22,35,58,0.45); display:flex; align-items:center; justify-content:center; z-index:100; }
+  .modal{ background:var(--card); border-radius:var(--radius); padding:24px; width:440px; max-width:92vw; border:1px solid var(--line); }
+  .modal.modal-lg{ width:680px; }
+  .modal-acoes{ display:flex; gap:8px; justify-content:flex-end; margin-top:18px; }
+  .toggle-tema{ display:flex; align-items:center; justify-content:space-between; padding:9px 10px; border-radius:var(--radius); border:1px solid var(--line); background:transparent; color:var(--ink-soft); cursor:pointer; font-size:13px; }
+
+  /* DUP CARDS */
+  .dup-card{ border:1px solid var(--line); border-radius:var(--radius); padding:14px; background:var(--paper); margin-bottom:14px; }
+  .dup-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .dup-box{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:12px; display:flex; flex-direction:column; justify-content:space-between; }
+  
+  /* IMPRESSÃO / PDF */
+  @media print {
+    #sidebar, .tabs, .btn-group, .questao-acoes, .btn-zen-toggle, button, .grid-navegacao { display:none !important; }
+    #main { max-width:100% !important; padding:0 !important; }
+    .card, .prova-questao { border:none !important; padding:0 !important; margin-bottom:20px !important; }
+    .blur-target { filter:none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ===================== PERSISTÊNCIA E ESTADO ===================== */
+const DB_KEY = 'simulados_app_v2';
+const SIMULADO_TEMP_KEY = 'simulado_ativo_v2';
+
+function recalcularEstatisticas(parsed){
+  if(!parsed || !parsed.projetos) return;
+  Object.keys(parsed.projetos).forEach(pKey => {
+    const proj = parsed.projetos[pKey];
+    const mapaStats = {};
+
+    if(Array.isArray(proj.simulados)){
+      proj.simulados.forEach(sim => {
+        if(Array.isArray(sim.respostas)){
+          sim.respostas.forEach(r => {
+            if(!mapaStats[r.questaoId]) mapaStats[r.questaoId] = { tent: 0, acert: 0 };
+            mapaStats[r.questaoId].tent++;
+            if(r.correta) mapaStats[r.questaoId].acert++;
+          });
+        }
+      });
+    }
+
+    if(!Array.isArray(proj.questoes)) proj.questoes = [];
+    proj.questoes.forEach(q => {
+      const st = mapaStats[q.id] || { tent: 0, acert: 0 };
+      q.tentativas = st.tent;
+      q.acertos = st.acert;
+      if(q.assunto === undefined) q.assunto = '';
+      if(q.banca === undefined) q.banca = '';
+      if(q.ano === undefined) q.ano = '';
+      if(q.minhaAnotacao === undefined) q.minhaAnotacao = '';
+    });
+  });
+}
+
+function loadDB(){
+  try{
+    const raw = localStorage.getItem(DB_KEY);
+    if(!raw) return { projetos:{}, projetoAtual:null };
+    const parsed = JSON.parse(raw);
+    recalcularEstatisticas(parsed);
+    return parsed;
+  }catch(e){
+    return { projetos:{}, projetoAtual:null };
+  }
+}
+
+async function carregarBancoCompartilhado(){
+  try{
+    const resp = await fetch('./dados.json', { cache: 'no-store' });
+    if(!resp.ok) return;
+    const shared = await resp.json();
+    if(!shared || !shared.projetos) return;
+
+    let alterou = false;
+    Object.keys(shared.projetos).forEach(pKey => {
+      const sharedProj = shared.projetos[pKey];
+      if(!db.projetos[pKey]){
+        db.projetos[pKey] = { questoes: [], simulados: [] };
+        alterou = true;
+      }
+      const localProj = db.projetos[pKey];
+      if(!Array.isArray(localProj.questoes)) localProj.questoes = [];
+      if(!Array.isArray(localProj.simulados)) localProj.simulados = [];
+
+      const mapaLocal = new Map(localProj.questoes.map(q => [q.id, q]));
+      const sharedQuestoes = Array.isArray(sharedProj.questoes) ? sharedProj.questoes : [];
+
+      sharedQuestoes.forEach(sq => {
+        const existente = mapaLocal.get(sq.id);
+        if(!existente){
+          localProj.questoes.push({
+            ...sq,
+            tentativas: 0,
+            acertos: 0,
+            minhaAnotacao: sq.minhaAnotacao || ''
+          });
+          alterou = true;
+        } else {
+          const camposSync = ['materia', 'assunto', 'banca', 'ano', 'enunciado', 'alternativas', 'correta', 'comentario'];
+          camposSync.forEach(campo => {
+            if(sq[campo] !== undefined && JSON.stringify(existente[campo]) !== JSON.stringify(sq[campo])){
+              existente[campo] = sq[campo];
+              alterou = true;
+            }
+          });
+        }
+      });
+
+      if(sharedProj.padraoQuestoes && typeof sharedProj.padraoQuestoes === 'object'){
+        if(JSON.stringify(localProj.padraoQuestoes) !== JSON.stringify(sharedProj.padraoQuestoes)){
+          localProj.padraoQuestoes = sharedProj.padraoQuestoes;
+          alterou = true;
+        }
+      }
+    });
+
+    if(!db.projetoAtual || !db.projetos[db.projetoAtual]){
+      db.projetoAtual = (shared.projetoAtual && db.projetos[shared.projetoAtual])
+        ? shared.projetoAtual
+        : (Object.keys(db.projetos)[0] || null);
+      alterou = true;
+    }
+
+    if(alterou){
+      recalcularEstatisticas(db);
+      saveDB();
+      render();
+    }
+  }catch(e){
+    console.warn('Não foi possível carregar dados.json automaticamente:', e);
+  }
+}
+
+function saveDB(){ localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+
+function loadSimuladoTemp(){
+  try {
+    const raw = localStorage.getItem(SIMULADO_TEMP_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch(e) { return null; }
+}
+
+function saveSimuladoTemp(st){
+  if(!st) localStorage.removeItem(SIMULADO_TEMP_KEY);
+  else localStorage.setItem(SIMULADO_TEMP_KEY, JSON.stringify(st));
+}
+
+let db = loadDB();
+let tema = localStorage.getItem('tema_pref') || 'claro';
+
+let ui = {
+  subtela: 'banco',
+  editandoQuestaoId: null,
+  filtroMateria: '',
+  filtroAssunto: '',
+  filtroDesempenho: 'todas',
+  buscaTexto: '',
+  simuladoTemp: loadSimuladoTemp(),
+  resultadoTemp: null,
+  msgImportar: null,
+  msgBanco: null,
+  modalNovoProjeto: false,
+  modalExportarAI: false,
+  modalComandoAI: false,
+  modalExpandirAI: false,
+  modalTutoriaAI: false,
+  modoTutoriaAI: 'foco',
+  materiaExpandirAI: '',
+  idsParaExcluirPreview: [],
+  rascunhoAberto: new Set(),
+  descartadasTemp: {},
+  marcadasTemp: new Set(),
+  duplicatasCalculadas: null,
+  modoZen: false,
+  presetMontar: 'padrao',
+  qtdsPersonalizadas: (() => { try { return JSON.parse(localStorage.getItem('simulados_qtd_custom') || '{}'); } catch(e){ return {}; } })()
+};
+
+let rascunhoDados = {};
+let cronometroInterval = null;
+let eventosLigados = false;
+
+function uid(){ return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8); }
+function projetoAtual(){ return db.projetoAtual ? db.projetos[db.projetoAtual] || null : null; }
+
+/* ===================== ALGORITMO DE SIMILARIDADE ===================== */
+function normalizarTexto(txt){
+  return String(txt || '').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w\s]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function calcularSimilaridade(t1, t2){
+  const norm1 = normalizarTexto(t1);
+  const norm2 = normalizarTexto(t2);
+  if(!norm1 || !norm2) return 0;
+  if(norm1 === norm2) return 1.0;
+  
+  const w1 = norm1.split(' ').filter(w => w.length > 2);
+  const w2 = norm2.split(' ').filter(w => w.length > 2);
+  if(w1.length === 0 || w2.length === 0) return 0;
+  
+  const set1 = new Set(w1);
+  const set2 = new Set(w2);
+  let interseccao = 0;
+  set1.forEach(w => { if(set2.has(w)) interseccao++; });
+  return (2 * interseccao) / (set1.size + set2.size);
+}
+
+function executarDetectarDuplicatas(){
+  const p = projetoAtual();
+  if(!p) return;
+  const lista = ui.filtroMateria ? p.questoes.filter(q => q.materia === ui.filtroMateria) : p.questoes;
+  const pares = [];
+  const limiar = 0.60;
+  
+  for(let i = 0; i < lista.length; i++){
+    for(let j = i + 1; j < lista.length; j++){
+      const sim = calcularSimilaridade(lista[i].enunciado, lista[j].enunciado);
+      if(sim >= limiar){
+        pares.push({ q1: lista[i], q2: lista[j], similaridade: Math.round(sim * 100) });
+      }
+    }
+  }
+  pares.sort((a,b) => b.similaridade - a.similaridade);
+  ui.duplicatasCalculadas = pares;
+  ui.subtela = 'duplicatas';
+  render();
+}
+
+/* ===================== RENDERIZAÇÃO ===================== */
+function render(){
+  document.body.classList.toggle('tema-escuro', tema === 'escuro');
+  document.body.classList.toggle('modo-zen', ui.modoZen && ui.subtela === 'prova');
+  
+  const app = document.getElementById('app');
+  app.innerHTML = renderSidebar() + renderMain();
+  
+  ligarEventosGlobais();
+  inicializarCanvasRascunhos();
+  gerenciarCronometro();
+}
+
+function alternarTema(){
+  tema = (tema === 'claro') ? 'escuro' : 'claro';
+  localStorage.setItem('tema_pref', tema);
+  render();
+}
+
+function alternarModoZen(){
+  ui.modoZen = !ui.modoZen;
+  render();
+}
+
+function renderSidebar(){
+  const nomes = Object.keys(db.projetos);
+  let itens = nomes.map(nome => `
+    <div class="proj-item ${nome === db.projetoAtual ? 'active' : ''}" data-acao="selecionar-projeto" data-nome="${escapeAttr(nome)}">
+      ${escapeHtml(nome)}
+    </div>
+  `).join('');
+  if(nomes.length === 0) itens = `<div class="muted" style="padding:8px 10px;">Nenhum projeto ainda.</div>`;
+
+  return `
+    <div id="sidebar">
+      <div class="brand"><strong>Simulados</strong><br>banco de questões local</div>
+      <div class="proj-list">${itens}</div>
+      <button class="btn-novo-projeto" data-acao="abrir-novo-projeto">+ Novo projeto</button>
+      <button class="toggle-tema" data-acao="alternar-tema">
+        <span>${tema === 'claro' ? 'Modo claro' : 'Modo escuro'}</span>
+        <span>${tema === 'claro' ? '🌤' : '🌙'}</span>
+      </button>
+      <div style="border-top:1px solid var(--line); padding-top:10px; display:flex; flex-direction:column; gap:6px;">
+        <button class="toggle-tema" data-acao="exportar-backup">Backup (JSON)</button>
+        <button class="toggle-tema" data-acao="disparar-importar-backup">Restaurar Backup</button>
+        <input type="file" id="input-importar-backup" accept="application/json" style="display:none;">
+      </div>
+    </div>
+  `;
+}
+
+function renderMain(){
+  const p = projetoAtual();
+  let modal = renderModais(p);
+
+  if(!p){
+    return `
+      <div id="main">
+        <div class="empty-state">
+          <h2>Nenhum projeto selecionado</h2>
+          <p class="muted">Crie ou selecione um projeto na barra lateral para começar.</p>
+        </div>
+      </div>${modal}
+    `;
+  }
+
+  const tabs = [
+    ['banco','Banco de questões'],
+    ['importar','Importar'],
+    ['montar','Montar simulado'],
+    ['historico','Histórico'],
+    ['estatisticas','Estatísticas']
+  ];
+  let tabsHtml = tabs.map(([id,label]) => `
+    <div class="tab ${ui.subtela === id || (ui.subtela === 'duplicatas' && id === 'banco') ? 'active' : ''}" data-acao="ir-para" data-subtela="${id}">${label}</div>
+  `).join('');
+
+  let conteudo = '';
+  if(ui.subtela === 'banco') conteudo = renderBanco(p);
+  else if(ui.subtela === 'duplicatas') conteudo = renderDuplicatas(p);
+  else if(ui.subtela === 'importar') conteudo = renderImportar(p);
+  else if(ui.subtela === 'montar') conteudo = renderMontar(p);
+  else if(ui.subtela === 'prova') conteudo = renderProva(p);
+  else if(ui.subtela === 'resultado') conteudo = renderResultado(p);
+  else if(ui.subtela === 'historico') conteudo = renderHistorico(p);
+  else if(ui.subtela === 'estatisticas') conteudo = renderEstatisticas(p);
+
+  return `
+    <div id="main">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h1>${escapeHtml(db.projetoAtual)}</h1>
+        ${ui.subtela === 'prova' ? `<button class="btn secundario btn-zen-toggle" data-acao="alternar-modo-zen">${ui.modoZen ? 'Sair do Modo Foco' : 'Modo Foco / Zen'}</button>` : ''}
+      </div>
+      <div class="tabs">${tabsHtml}</div>
+      ${conteudo}
+    </div>${modal}
+  `;
+}
+
+function renderModais(p){
+  if(ui.modalNovoProjeto){
+    return `
+      <div class="modal-overlay" data-acao="fechar-modal">
+        <div class="modal" onclick="event.stopPropagation()">
+          <h3>Novo projeto de estudo</h3>
+          <div class="field"><label>Nome do Projeto</label><input type="text" id="input-nome-projeto" placeholder="ex: Banco do Brasil, IBGE"></div>
+          <div class="modal-acoes">
+            <button class="btn secundario" data-acao="fechar-modal">Cancelar</button>
+            <button class="btn" data-acao="criar-projeto">Criar</button>
+          </div>
+        </div>
+      </div>`;
+  }
+  if(ui.modalExportarAI && p){
+    const questoesExport = p.questoes
+      .filter(q => !ui.filtroMateria || q.materia === ui.filtroMateria)
+      .map(q => ({ id: q.id, materia: q.materia, assunto: q.assunto, enunciado: q.enunciado }));
+    return `
+      <div class="modal-overlay" data-acao="fechar-modal">
+        <div class="modal modal-lg" onclick="event.stopPropagation()">
+          <h3>Exportar para revisão com IA (Gemini/Claude)</h3>
+          <p class="muted">1. Copie o JSON abaixo.<br>2. Peça à IA para analisar duplicatas e retornar no formato: <code class="mono">{ "excluir_ids": ["id-1", "id-2"] }</code></p>
+          <div class="field"><textarea id="texto-export-ai" readonly style="min-height:200px;">${escapeHtml(JSON.stringify(questoesExport, null, 2))}</textarea></div>
+          <div class="modal-acoes">
+            <button class="btn secundario" data-acao="fechar-modal">Fechar</button>
+            <button class="btn" data-acao="copiar-export-ai">Copiar JSON</button>
+          </div>
+        </div>
+      </div>`;
+  }
+  if(ui.modalComandoAI && p){
+    let previewHtml = '';
+    if(ui.idsParaExcluirPreview.length > 0){
+      const questoesEnc = ui.idsParaExcluirPreview.map(id => p.questoes.find(q => q.id === id)).filter(Boolean);
+      previewHtml = `
+        <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px;">
+          <strong>Prévia: ${questoesEnc.length} questão(ões) válida(s) serão removidas:</strong>
+          <div style="max-height:160px;overflow-y:auto;margin-top:8px;">
+            ${questoesEnc.map(q => `<div style="font-size:12.5px;padding:4px 0;"><span class="qnum">${q.id}</span> ${escapeHtml(truncar(q.enunciado,80))}</div>`).join('')}
+          </div>
+        </div>`;
+    }
+    return `
+      <div class="modal-overlay" data-acao="fechar-modal">
+        <div class="modal modal-lg" onclick="event.stopPropagation()">
+          <h3>Excluir em Lote por Comando da IA</h3>
+          <div class="field"><textarea id="input-comando-ai" placeholder='Cole o JSON ex: { "excluir_ids": ["id-1"] }'></textarea></div>
+          ${previewHtml}
+          <div class="modal-acoes">
+            <button class="btn secundario" data-acao="fechar-modal">Cancelar</button>
+            <button class="btn secundario" data-acao="analisar-comando-ai">Analisar Comando</button>
+            ${ui.idsParaExcluirPreview.length > 0 ? `<button class="btn perigo" data-acao="confirmar-exclusao-lote">Confirmar Exclusão (${ui.idsParaExcluirPreview.length})</button>` : ''}
+          </div>
+        </div>
+      </div>`;
+  }
+  if(ui.modalExpandirAI && p){
+    const materias = Array.from(new Set(p.questoes.map(q => q.materia))).sort();
+    const materiaSel = ui.materiaExpandirAI || materias[0] || '';
+    
+    const questoesDaMateria = p.questoes
+      .filter(q => q.materia === materiaSel)
+      .map(q => ({
+        enunciado: q.enunciado,
+        alternativas: q.alternativas,
+        gabarito: q.gabarito,
+        comentario: q.comentario || '',
+        assunto: q.assunto || ''
+      }));
+
+    const promptText = `Atue como um especialista em elaboração de questões de concursos públicos.
+
+Análise as questões da matéria "${materiaSel}" fornecidas abaixo no formato JSON.
+
+Sua tarefa:
+1. Examine as alternativas INCORRETAS (distratores) de cada questão.
+2. Identifique os conceitos ou afirmações presentes nessas alternativas incorretas que possuem potencial para se tornarem novas perguntas válidas.
+3. Elabore novas questões inéditas e completas baseadas nesses conceitos extraídos das alternativas.
+4. Retorne APENAS um JSON válido no formato exato abaixo, sem formatações externas ou textos explicativos fora do JSON:
+
+{
+  "materia": "${materiaSel}",
+  "questoes": [
+    {
+      "enunciado": "Texto da nova questão...",
+      "alternativas": { "A": "...", "B": "...", "C": "...", "D": "...", "E": "..." },
+      "gabarito": "A",
+      "comentario": "Explicação teórica completa...",
+      "assunto": "Nome do sub-assunto"
+    }
+  ]
+}
+
+---
+QUESTÕES DE ORIGEM (${questoesDaMateria.length} questões):
+${JSON.stringify(questoesDaMateria, null, 2)}`;
+
+    return `
+      <div class="modal-overlay" data-acao="fechar-modal">
+        <div class="modal modal-lg" onclick="event.stopPropagation()">
+          <h3>💡 Expandir Banco via Alternativas (IA)</h3>
+          <p class="muted">Escolha a matéria para exportar as questões junto com um prompt otimizado para o Gemini/Claude transformar distratores em novas questões inéditas.</p>
+          <div class="field">
+            <label>Selecione a Matéria</label>
+            <select id="select-materia-expandir">
+              ${materias.map(m => `<option value="${escapeAttr(m)}" ${m === materiaSel ? 'selected' : ''}>${escapeHtml(m)} (${p.questoes.filter(q => q.materia === m).length} questões)</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label>Prompt + JSON Gerado (Pronto para copiar)</label>
+            <textarea id="texto-expandir-ai" readonly style="min-height:220px;font-size:11.5px;">${escapeHtml(promptText)}</textarea>
+          </div>
+          <div class="modal-acoes">
+            <button class="btn secundario" data-acao="fechar-modal">Fechar</button>
+            <button class="btn" data-acao="copiar-expandir-ai">Copiar Prompt + JSON</button>
+          </div>
+        </div>
+      </div>`;
+  }
+  if(ui.modalTutoriaAI && ui.resultadoTemp && p){
+    const reg = ui.resultadoTemp;
+    const marcadas = reg.marcadas || [];
+    const exportarTodas = ui.modoTutoriaAI === 'todas';
+    
+    // Modo foco: erros + dúvidas acertadas, sem duplicar questões.
+    // Modo todas: inclui todas as questões respondidas no simulado.
+    const erros = reg.respostas.filter(r => !r.correta);
+    const duvidasAcertadas = reg.respostas.filter(r => r.correta && marcadas.includes(r.questaoId));
+    const listaFoco = [...erros, ...duvidasAcertadas];
+    const listaExportacao = exportarTodas ? reg.respostas : listaFoco;
+
+    const payloadQuestoes = listaExportacao.map(r => {
+      const q = p.questoes.find(x => x.id === r.questaoId);
+      if(!q) return null;
+      const foiDuvida = marcadas.includes(r.questaoId);
+      let motivo = r.correta ? 'ACERTO' : 'ERRO';
+      if(r.correta && foiDuvida) motivo = 'ACERTO + DÚVIDA';
+      if(!r.correta && foiDuvida) motivo = 'ERRO + DÚVIDA';
+
+      return {
+        id: q.id,
+        materia: q.materia,
+        assunto: q.assunto || '',
+        resultado: motivo,
+        enunciado: q.enunciado,
+        alternativas: q.alternativas,
+        gabaritoCorreto: q.gabarito,
+        respostaDadaPeloAluno: r.respostaDada || 'Em Branco',
+        minhaAnotacaoNaProva: q.minhaAnotacao || 'Nenhuma anotação inserida.'
+      };
+    }).filter(Boolean);
+
+    const descricaoEscopo = exportarTodas
+      ? 'TODAS as questões do simulado, incluindo acertos, erros e questões marcadas com dúvida'
+      : 'apenas as questões que eu ERREI ou fiquei com DÚVIDA no simulado';
+
+    const tituloEscopo = exportarTodas
+      ? `SIMULADO COMPLETO (${payloadQuestoes.length} questões)`
+      : `CADERNO DE ERROS E DÚVIDAS DO SIMULADO (${payloadQuestoes.length} questões)`;
+
+    const promptTutoria = `Atue como um tutor pedagógico pessoal especialista em concursos públicos.
+
+Abaixo está o JSON contendo ${descricaoEscopo}.
+
+Sua missão:
+1. Para cada questão listada, analise meu desempenho e explique o conteúdo relevante.
+2. Nas questões erradas ou marcadas com dúvida, identifique com mais profundidade a falha de raciocínio ou lacuna conceitual.
+3. Analise a minha anotação ("minhaAnotacaoNaProva") quando houver e corrija eventuais vícios de raciocínio.
+4. Explique por que a resposta correta é a certa e, quando eu tiver errado, por que a resposta marcada está errada.
+5. Seja direto, didático e focado na fixação do conteúdo.
+
+---
+${tituloEscopo}:
+${JSON.stringify(payloadQuestoes, null, 2)}`;
+
+    return `
+      <div class="modal-overlay" data-acao="fechar-modal">
+        <div class="modal modal-lg" onclick="event.stopPropagation()">
+          <h3>🤖 Tutoria Didática com IA</h3>
+          <p class="muted">Exportando <strong>${exportarTodas ? 'todas as questões do simulado' : 'somente erros e dúvidas'}</strong>. Copie o prompt e cole no Gemini/Claude.</p>
+          <div class="field">
+            <textarea id="texto-tutoria-ai" readonly style="min-height:260px;font-size:11.5px;">${escapeHtml(promptTutoria)}</textarea>
+          </div>
+          <div class="modal-acoes">
+            <button class="btn secundario" data-acao="fechar-modal">Fechar</button>
+            <button class="btn" data-acao="copiar-tutoria-ai">Copiar Prompt de Tutoria</button>
+          </div>
+        </div>
+      </div>`;
+  }
+  return '';
+}
+
+/* ===================== ABA: BANCO DE QUESTÕES ===================== */
+function renderBanco(p){
+  if(p.questoes.length === 0){
+    return `<div class="empty-state"><h3>Banco vazio</h3><p class="muted">Importe questões na aba "Importar" para começar.</p></div>`;
+  }
+  const materias = Array.from(new Set(p.questoes.map(q => q.materia))).sort();
+  const assuntos = Array.from(new Set(p.questoes.map(q => q.assunto).filter(Boolean))).sort();
+
+  let msg = ui.msgBanco ? `<div class="msg ${ui.msgBanco.tipo}">${escapeHtml(ui.msgBanco.texto)}</div>` : '';
+
+  return `
+    <div class="card">
+      <div class="btn-group">
+        <button class="btn secundario" data-acao="abrir-expandir-ai">💡 Transformar Alternativas em Questões (IA)</button>
+        <button class="btn secundario" data-acao="executar-detector-duplicatas">🔍 Detectar Duplicatas (Local)</button>
+        <button class="btn secundario" data-acao="abrir-exportar-ai">🤖 Exportar p/ Revisão com IA</button>
+        <button class="btn secundario" data-acao="abrir-comando-ai">⚡ Excluir por Comando de IA</button>
+      </div>
+      ${msg}
+      <div class="row">
+        <div class="field">
+          <label>Filtrar Matéria</label>
+          <select id="filtro-materia">
+            <option value="">Todas (${p.questoes.length})</option>
+            ${materias.map(m => `<option value="${escapeAttr(m)}" ${ui.filtroMateria === m ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>Filtrar Assunto</label>
+          <select id="filtro-assunto">
+            <option value="">Todos</option>
+            ${assuntos.map(a => `<option value="${escapeAttr(a)}" ${ui.filtroAssunto === a ? 'selected' : ''}>${escapeHtml(a)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>Buscar Enunciado</label>
+          <input type="text" id="busca-texto-input" placeholder="Digite para filtrar em tempo real..." value="${escapeAttr(ui.buscaTexto)}">
+        </div>
+      </div>
+      <div id="container-lista-questoes">${renderListaQuestoesDOM(p)}</div>
+    </div>
+  `;
+}
+
+function renderListaQuestoesDOM(p){
+  const lista = p.questoes.filter(q => {
+    const batMat = !ui.filtroMateria || q.materia === ui.filtroMateria;
+    const batAss = !ui.filtroAssunto || q.assunto === ui.filtroAssunto;
+    const batBusca = !ui.buscaTexto || q.enunciado.toLowerCase().includes(ui.buscaTexto.toLowerCase());
+    return batMat && batAss && batBusca;
+  });
+
+  if(lista.length === 0) return `<p class="muted" style="padding:10px 0;">Nenhuma questão encontrada.</p>`;
+
+  return `<p class="muted">${lista.length} questão(ões) exibida(s)</p>` + lista.map((q) => {
+    if(ui.editandoQuestaoId === q.id) return renderEdicaoQuestao(q);
+    
+    const pct = q.tentativas > 0 ? Math.round((q.acertos / q.tentativas) * 100) : null;
+    return `
+      <div class="questao-item" data-qid="${q.id}">
+        <div class="questao-cabecalho">
+          <div>
+            <span class="qnum">${indiceGlobal(p, q.id)}</span>
+            <span class="materia-tag">${escapeHtml(q.materia)}</span>
+            ${q.assunto ? `<span class="tag-meta">${escapeHtml(q.assunto)}</span>` : ''}
+            ${q.banca ? `<span class="tag-meta">${escapeHtml(q.banca)}</span>` : ''}
+            ${pct !== null ? `<span class="tag-meta">Acerto: ${pct}%</span>` : ''}
+            <div class="questao-enunciado-preview" style="margin-top:6px;">${escapeHtml(truncar(q.enunciado, 160))}</div>
+            
+            <div class="blur-target" onclick="this.classList.toggle('revelado')" title="Clique para revelar gabarito e comentário" style="margin-top:8px;">
+              <small class="muted">Gabarito: <strong>${q.gabarito}</strong></small>
+              ${q.comentario ? `<div style="font-size:12.5px;margin-top:2px;">${escapeHtml(q.comentario)}</div>` : ''}
+            </div>
+            ${q.minhaAnotacao ? `<div style="font-size:12px;color:var(--gold-dark);margin-top:4px;">📝 <i>${escapeHtml(q.minhaAnotacao)}</i></div>` : ''}
+          </div>
+          <div class="questao-acoes">
+            <button data-acao="editar-questao" data-id="${q.id}">Editar</button>
+            <button data-acao="excluir-questao" data-id="${q.id}">Excluir</button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderEdicaoQuestao(q){
+  const letras = Object.keys(q.alternativas).sort();
+  return `
+    <div class="questao-item" style="background:var(--paper);padding:12px;border-radius:4px;">
+      <div class="row">
+        <div class="field"><label>Matéria</label><input type="text" id="edit-materia" value="${escapeAttr(q.materia)}"></div>
+        <div class="field"><label>Assunto</label><input type="text" id="edit-assunto" value="${escapeAttr(q.assunto || '')}"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Banca</label><input type="text" id="edit-banca" value="${escapeAttr(q.banca || '')}"></div>
+        <div class="field"><label>Ano</label><input type="text" id="edit-ano" value="${escapeAttr(q.ano || '')}"></div>
+      </div>
+      <div class="field"><label>Enunciado</label><textarea id="edit-enunciado">${escapeHtml(q.enunciado)}</textarea></div>
+      <div class="field">
+        <label>Alternativas</label>
+        ${letras.map(l => `
+          <div style="display:flex;gap:6px;margin-bottom:4px;align-items:center;">
+            <span style="width:16px;" class="mono">${l}</span>
+            <input type="text" data-letra="${l}" class="edit-alt" value="${escapeAttr(q.alternativas[l])}">
+          </div>
+        `).join('')}
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Gabarito</label>
+          <select id="edit-gabarito">
+            ${letras.map(l => `<option value="${l}" ${l === q.gabarito ? 'selected' : ''}>${l}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Comentário Teórico</label><textarea id="edit-comentario" style="min-height:60px;">${escapeHtml(q.comentario || '')}</textarea></div>
+      <div class="field"><label>Minha Anotação Pessoal</label><input type="text" id="edit-anotacao" value="${escapeAttr(q.minhaAnotacao || '')}"></div>
+      <div class="questao-acoes" style="justify-content:flex-end;">
+        <button class="btn secundario" data-acao="cancelar-edicao">Cancelar</button>
+        <button class="btn" data-acao="salvar-edicao" data-id="${q.id}">Salvar</button>
+      </div>
+    </div>`;
+}
+
+function salvarEdicaoQuestao(id){
+  const p = projetoAtual();
+  const q = p.questoes.find(x => x.id === id);
+  if(!q) return;
+  q.materia = document.getElementById('edit-materia').value.trim() || q.materia;
+  q.assunto = document.getElementById('edit-assunto').value.trim();
+  q.banca = document.getElementById('edit-banca').value.trim();
+  q.ano = document.getElementById('edit-ano').value.trim();
+  q.enunciado = document.getElementById('edit-enunciado').value.trim();
+  q.comentario = document.getElementById('edit-comentario').value.trim();
+  q.minhaAnotacao = document.getElementById('edit-anotacao').value.trim();
+  
+  document.querySelectorAll('.edit-alt').forEach(inp => {
+    q.alternativas[inp.getAttribute('data-letra')] = inp.value;
+  });
+  q.gabarito = document.getElementById('edit-gabarito').value;
+  saveDB();
+  ui.editandoQuestaoId = null;
+  render();
+}
+
+/* ===================== DUPLICATAS ===================== */
+function renderDuplicatas(p){
+  const pares = ui.duplicatasCalculadas || [];
+  let conteudo = pares.length === 0 
+    ? `<div class="empty-state"><h3>Nenhuma duplicata evidente encontrada</h3></div>`
+    : pares.map((par, idx) => `
+      <div class="dup-card">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <strong>Suspeito #${idx + 1}</strong>
+          <span class="materia-tag">${par.similaridade}% similar</span>
+        </div>
+        <div class="dup-grid">
+          <div class="dup-box">
+            <div><span class="qnum">${par.q1.id}</span><p style="font-size:13px;">${escapeHtml(par.q1.enunciado)}</p></div>
+            <button class="btn perigo" style="font-size:12px;padding:4px;" data-acao="excluir-duplicata-unica" data-id="${par.q1.id}">Excluir esta</button>
+          </div>
+          <div class="dup-box">
+            <div><span class="qnum">${par.q2.id}</span><p style="font-size:13px;">${escapeHtml(par.q2.enunciado)}</p></div>
+            <button class="btn perigo" style="font-size:12px;padding:4px;" data-acao="excluir-duplicata-unica" data-id="${par.q2.id}">Excluir esta</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3>Detector de Duplicatas Locais</h3>
+        <button class="btn secundario" data-acao="voltar-banco">← Voltar ao Banco</button>
+      </div>
+      ${conteudo}
+    </div>`;
+}
+
+/* ===================== ABA: MONTAR SIMULADO ===================== */
+const PADRAO_QUESTOES_FALLBACK = {
+  'Língua Portuguesa': 15,
+  'Matemática': 15,
+  'Conhecimentos Técnicos - IBGE': 30
+};
+
+function obterQtdInicialMateria(p, materia, disponivel){
+  const padraoProjeto = (p && p.padraoQuestoes) ? p.padraoQuestoes : PADRAO_QUESTOES_FALLBACK;
+  if(ui.presetMontar === 'padrao'){
+    const alvo = padraoProjeto[materia] !== undefined ? padraoProjeto[materia] : 10;
+    return Math.min(disponivel, alvo);
+  }
+  if(ui.presetMontar === 'rapido'){
+    return Math.min(disponivel, 5);
+  }
+  const salvo = parseInt(ui.qtdsPersonalizadas[materia], 10);
+  if(!isNaN(salvo)) return Math.max(0, Math.min(disponivel, salvo));
+  const fallback = padraoProjeto[materia] !== undefined ? padraoProjeto[materia] : 10;
+  return Math.min(disponivel, fallback);
+}
+
+function renderMontar(p){
+  const materias = Array.from(new Set(p.questoes.map(q => q.materia))).sort();
+  if(materias.length === 0) return `<div class="empty-state"><h3>Nenhuma questão cadastrada</h3></div>`;
+
+  const bloqueado = ui.presetMontar !== 'personalizado';
+  let totalSelecionado = 0;
+
+  let linhas = materias.map((m) => {
+    const disponivel = p.questoes.filter(q => q.materia === m).length;
+    const qtdInicial = obterQtdInicialMateria(p, m, disponivel);
+    totalSelecionado += qtdInicial;
+    return `
+      <div class="materia-ordem-item" data-materia="${escapeAttr(m)}">
+        <div class="materia-ordem-info">
+          <span class="drag-handle" draggable="true" title="Segure e arraste para mudar a ordem" aria-label="Arrastar ${escapeAttr(m)}">☷</span>
+          <div class="materia-ordem-nome">
+            <strong>${escapeHtml(m)}</strong>
+            <div class="muted">${disponivel} questão(ões) disponível(is)</div>
+          </div>
+        </div>
+        <div class="materia-ordem-qtd">
+          <label>Quantidade</label>
+          <input type="number" min="0" max="${disponivel}" value="${qtdInicial}" ${bloqueado ? 'readonly style="width:78px; opacity:0.8; cursor:not-allowed;"' : 'style="width:78px;"'} class="qtd-materia" data-materia="${escapeAttr(m)}" data-max="${disponivel}">
+        </div>
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="card">
+      <h3>Montar Simulado</h3>
+      <div class="field" style="margin-top:12px;">
+        <label>Quantidade de questões</label>
+        <select id="preset-montar">
+          <option value="padrao" ${ui.presetMontar === 'padrao' ? 'selected' : ''}>Padrão da Prova (Recomendado — mantém a distribuição oficial)</option>
+          <option value="rapido" ${ui.presetMontar === 'rapido' ? 'selected' : ''}>Treino Rápido (5 questões por matéria)</option>
+          <option value="personalizado" ${ui.presetMontar === 'personalizado' ? 'selected' : ''}>Personalizado (escolher quantidades manualmente)</option>
+        </select>
+      </div>
+      <div class="field" style="margin-top:12px;">
+        <label>Filtro de Desempenho (Caderno de Erros)</label>
+        <select id="modo-desempenho">
+          <option value="todas">Todas as questões do banco</option>
+          <option value="nao_100">Excluir 100% de acerto (só já erradas + nunca feitas)</option>
+          <option value="nunca_resolvidas">Apenas NUNCA resolvidas</option>
+          <option value="com_erros">Caderno de Erros (Já errou ao menos 1x)</option>
+          <option value="taxa_baixa">Taxa de Acerto &lt; 60%</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Quantidade e ordem por matéria</label>
+        <p class="muted" style="margin-top:0;">${bloqueado ? 'Quantidades travadas no modo selecionado para evitar erros. Para alterar, escolha "Personalizado" acima.' : 'Segure o ícone ☷ e arraste as matérias. O simulado seguirá a ordem de cima para baixo.'}</p>
+        <div id="lista-materias-ordem" class="lista-materias-ordem">${linhas}</div>
+      </div>
+      <div style="margin:14px 0;" class="field">
+        <label><input type="checkbox" id="modo-prova-real"> Modo prova real (feedback apenas ao finalizar)</label><br>
+        <label><input type="checkbox" id="embaralhar-alternativas" checked> Embaralhar ordem das alternativas (evita vício de memória)</label>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <button class="btn" data-acao="iniciar-simulado">Sortear e Iniciar Simulado</button>
+        <span class="muted">Total selecionado: <strong id="total-questoes-montar">${totalSelecionado}</strong> questão(ões)</span>
+      </div>
+    </div>`;
+}
+
+function iniciarSimulado(){
+  const p = projetoAtual();
+  const modoFiltro = document.getElementById('modo-desempenho').value;
+  const embaralharAlts = document.getElementById('embaralhar-alternativas').checked;
+  const linhasMaterias = document.querySelectorAll('#lista-materias-ordem .materia-ordem-item');
+  
+  let questoesSelecionadas = [];
+
+  // Percorre as linhas na ordem visual definida pelo arrastar-e-soltar.
+  linhasMaterias.forEach(linha => {
+    const inp = linha.querySelector('.qtd-materia');
+    if(!inp) return;
+
+    const materia = linha.getAttribute('data-materia');
+    let qtd = parseInt(inp.value, 10) || 0;
+    if(qtd <= 0) return;
+
+    let pool = p.questoes.filter(q => q.materia === materia);
+    
+    if(modoFiltro === 'nao_100') pool = pool.filter(q => q.tentativas === 0 || q.acertos < q.tentativas);
+    else if(modoFiltro === 'nunca_resolvidas') pool = pool.filter(q => q.tentativas === 0);
+    else if(modoFiltro === 'com_erros') pool = pool.filter(q => (q.tentativas - q.acertos) > 0);
+    else if(modoFiltro === 'taxa_baixa') pool = pool.filter(q => q.tentativas > 0 && (q.acertos / q.tentativas) < 0.6);
+
+    const amostra = embaralharArray(pool).slice(0, qtd);
+    questoesSelecionadas = questoesSelecionadas.concat(amostra);
+  });
+
+  if(questoesSelecionadas.length === 0){
+    alert('Nenhuma questão atende aos critérios selecionados.');
+    return;
+  }
+
+  ui.simuladoTemp = {
+    questoes: questoesSelecionadas.map(q => {
+      let ordemAlts = Object.keys(q.alternativas).sort();
+      if(embaralharAlts) ordemAlts = embaralharArray(ordemAlts);
+      return { id: q.id, ordemAlts };
+    }),
+    respostas: {},
+    modoProva: document.getElementById('modo-prova-real').checked,
+    questaoAtualIdx: 0,
+    tempoInicio: Date.now(),
+    tempoDecorrido: 0
+  };
+
+  ui.descartadasTemp = {};
+  ui.marcadasTemp = new Set();
+  saveSimuladoTemp(ui.simuladoTemp);
+  ui.subtela = 'prova';
+  render();
+}
+
+
+/* ===================== ABA: PROVA ===================== */
+function renderProva(p){
+  const st = ui.simuladoTemp;
+  if(!st) return `<div class="empty-state"><h3>Nenhum simulado em andamento</h3></div>`;
+
+  const total = st.questoes.length;
+  const currIdx = st.questaoAtualIdx || 0;
+  const qData = st.questoes[currIdx];
+  const q = p.questoes.find(x => x.id === qData.id);
+
+  if(!q) return `<div class="empty-state">Erro ao carregar questão.</div>`;
+
+  const respostaDada = st.respostas[q.id];
+  const jaRespondida = !!respostaDada;
+  const descartadas = ui.descartadasTemp[q.id] || new Set();
+  const marcada = ui.marcadasTemp.has(q.id);
+
+  let gridNav = `<div class="grid-navegacao">`;
+  for(let i = 0; i < total; i++){
+    const qIdLoop = st.questoes[i].id;
+    const resp = st.respostas[qIdLoop];
+    const marc = ui.marcadasTemp.has(qIdLoop);
+    gridNav += `
+      <div class="nav-btn ${resp ? 'respondida' : ''} ${marc ? 'marcada' : ''} ${i === currIdx ? 'atual' : ''}" data-acao="nav-ir-questao" data-idx="${i}">
+        ${i + 1}
+      </div>`;
+  }
+  gridNav += `</div>`;
+
+  // Renderiza sequencialmente A, B, C, D, E independente da ordem embaralhada
+  const opcoesHtml = qData.ordemAlts.map((letraOriginal, idx) => {
+    const letraExibida = String.fromCharCode(65 + idx); // 0 -> A, 1 -> B, 2 -> C...
+    let cls = '';
+    if(st.modoProva){
+      if(letraOriginal === respostaDada) cls = 'selecionada';
+    } else if(jaRespondida){
+      if(letraOriginal === q.gabarito) cls = 'correta';
+      else if(letraOriginal === respostaDada) cls = 'incorreta';
+    }
+    if(descartadas.has(letraOriginal)) cls += ' descartada';
+
+    return `
+      <div class="alt-opcao ${cls}" data-acao="responder" data-qid="${q.id}" data-letra="${letraOriginal}" oncontextmenu="event.preventDefault(); descarteAlternativa('${q.id}', '${letraOriginal}');">
+        <span class="alt-letra">${letraExibida}</span>
+        <span>${escapeHtml(q.alternativas[letraOriginal])}</span>
+      </div>`;
+  }).join('');
+
+  const rascunhoAberto = ui.rascunhoAberto.has(q.id);
+  const rascunhoHtml = `
+    <div class="rascunho-wrap" style="display:${rascunhoAberto ? 'block' : 'none'};">
+      <canvas id="canvas-rascunho-${q.id}" class="rascunho-canvas" width="900" height="640" title="Arraste a borda inferior para aumentar ou diminuir a área de cálculo"></canvas>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <button data-acao="limpar-rascunho" data-qid="${q.id}">Limpar Rascunho</button>
+        <button data-acao="toggle-rascunho" data-qid="${q.id}">Fechar</button>
+      </div>
+    </div>`;
+
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span class="muted" id="cronometro-display" style="font-family:ui-monospace,monospace;font-weight:600;">Tempo: 00:00:00</span>
+      <button class="btn secundario" style="font-size:12px;" data-acao="toggle-marcar-duvida" data-qid="${q.id}">${marcada ? '★ Marked for Review' : '☆ Marcar p/ Revisar'}</button>
+    </div>
+    ${gridNav}
+    <div class="prova-questao">
+      <div class="qmeta">
+        <span class="qnum">Questão ${currIdx + 1} de ${total}</span>
+        <div><span class="materia-tag">${escapeHtml(q.materia)}</span>${q.assunto ? `<span class="tag-meta">${escapeHtml(q.assunto)}</span>` : ''}</div>
+      </div>
+      <div class="enunciado">${escapeHtml(q.enunciado)}</div>
+      ${opcoesHtml}
+      ${!st.modoProva && jaRespondida && q.comentario ? `<div class="comentario-box"><strong>Comentário:</strong> ${escapeHtml(q.comentario)}</div>` : ''}
+      
+      <!-- Campo de Anotação/Rascunho de Dúvida durante a Prova -->
+      <div class="anotacao-box">
+        <label style="font-size:12px;color:var(--ink-soft);font-weight:600;">📝 Anotação / Motivo da Dúvida ou Erro (salvo automaticamente):</label>
+        <input type="text" value="${escapeAttr(q.minhaAnotacao || '')}" placeholder="Digite suas observações enquanto responde..." oninput="salvarAnotacaoRapida('${q.id}', this.value)">
+      </div>
+
+      ${!rascunhoAberto ? `<button style="margin-top:10px;font-size:12px;" class="btn secundario" data-acao="toggle-rascunho" data-qid="${q.id}">✎ Rascunho / Cálculo (Tecla R)</button>` : ''}
+      ${rascunhoHtml}
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:16px;">
+      <button class="btn secundario" data-acao="mudar-questao" data-dir="-1" ${currIdx === 0 ? 'disabled' : ''}>← Anterior</button>
+      <div>
+        <button class="btn secundario" data-acao="cancelar-simulado">Cancelar</button>
+        <button class="btn" data-acao="finalizar-simulado">Finalizar Prova</button>
+      </div>
+      <button class="btn secundario" data-acao="mudar-questao" data-dir="1" ${currIdx === total - 1 ? 'disabled' : ''}>Próxima →</button>
+    </div>
+  `;
+}
+
+function descarteAlternativa(qid, letra){
+  if(!ui.descartadasTemp[qid]) ui.descartadasTemp[qid] = new Set();
+  if(ui.descartadasTemp[qid].has(letra)) ui.descartadasTemp[qid].delete(letra);
+  else ui.descartadasTemp[qid].add(letra);
+  render();
+}
+
+function responderQuestao(qid, letra){
+  const st = ui.simuladoTemp;
+  if(!st) return;
+  st.respostas[qid] = letra;
+  saveSimuladoTemp(st);
+  render();
+}
+
+function gerenciarCronometro(){
+  if(cronometroInterval) clearInterval(cronometroInterval);
+  if(ui.subtela !== 'prova' || !ui.simuladoTemp) return;
+
+  cronometroInterval = setInterval(() => {
+    if(!ui.simuladoTemp) return;
+    ui.simuladoTemp.tempoDecorrido = Math.floor((Date.now() - ui.simuladoTemp.tempoInicio) / 1000);
+    const display = document.getElementById('cronometro-display');
+    if(display){
+      const segs = ui.simuladoTemp.tempoDecorrido;
+      const h = String(Math.floor(segs / 3600)).padStart(2,'0');
+      const m = String(Math.floor((segs % 3600) / 60)).padStart(2,'0');
+      const s = String(segs % 60).padStart(2,'0');
+      display.textContent = `Tempo: ${h}:${m}:${s}`;
+    }
+  }, 1000);
+}
+
+function finalizarSimulado(){
+  const p = projetoAtual();
+  const st = ui.simuladoTemp;
+  if(!st || !p) return;
+
+  const respostasDetalhadas = st.questoes.map(qObj => {
+    const q = p.questoes.find(x => x.id === qObj.id);
+    const dada = st.respostas[qObj.id] || null;
+    const acertou = dada === q.gabarito;
+    
+    if(q){
+      q.tentativas = (q.tentativas || 0) + 1;
+      if(acertou) q.acertos = (q.acertos || 0) + 1;
+    }
+
+    return { questaoId: qObj.id, materia: q.materia, respostaDada: dada, correta: acertou };
+  });
+
+  const totalCorretas = respostasDetalhadas.filter(r => r.correta).length;
+  const registro = {
+    id: uid(),
+    data: new Date().toISOString(),
+    respostas: respostasDetalhadas,
+    totalCorretas,
+    totalQuestoes: st.questoes.length,
+    tempoTotalSegundos: st.tempoDecorrido || 0,
+    modoProva: !!st.modoProva,
+    marcadas: Array.from(ui.marcadasTemp)
+  };
+
+  p.simulados.push(registro);
+  saveDB();
+  saveSimuladoTemp(null);
+
+  ui.resultadoTemp = registro;
+  ui.simuladoTemp = null;
+  ui.subtela = 'resultado';
+  render();
+}
+
+function cancelarSimulado(){
+  if(!confirm('Cancelar e descartar o simulado ativo?')) return;
+  saveSimuladoTemp(null);
+  ui.simuladoTemp = null;
+  ui.subtela = 'montar';
+  render();
+}
+
+/* ===================== RESULTADO & REVISÃO ===================== */
+function renderResultado(p){
+  const reg = ui.resultadoTemp;
+  if(!reg) return `<div class="empty-state"><h3>Nenhum resultado selecionado</h3></div>`;
+
+  const pct = Math.round((reg.totalCorretas / reg.totalQuestoes) * 100);
+  const segs = reg.tempoTotalSegundos || 0;
+  const tempoFmt = `${Math.floor(segs/60)}m ${segs%60}s`;
+
+  const marcadas = reg.marcadas || [];
+  
+  // Filtro sem duplicação: Erros + Dúvidas que NÃO foram erros
+  const erros = reg.respostas.filter(r => !r.correta);
+  const duvidasAcertadas = reg.respostas.filter(r => r.correta && marcadas.includes(r.questaoId));
+  const listaFocoRevisao = [...erros, ...duvidasAcertadas];
+
+  let detalhes = listaFocoRevisao.map((r, i) => {
+    const q = p.questoes.find(x => x.id === r.questaoId);
+    if(!q) return '';
+    const letras = Object.keys(q.alternativas).sort();
+    const foiDuvida = marcadas.includes(r.questaoId);
+
+    let tagStatus = r.correta ? '✓ Correta (Com Dúvida)' : '✗ Incorreta';
+    if(!r.correta && foiDuvida) tagStatus = '✗ Incorreta + Dúvida';
+
+    return `
+      <div class="prova-questao">
+        <div class="qmeta">
+          <span class="qnum">Q${i+1} — ${tagStatus}</span>
+          <span class="materia-tag">${escapeHtml(q.materia)}</span>
+        </div>
+        <div class="enunciado">${escapeHtml(q.enunciado)}</div>
+        ${letras.map(l => `
+          <div class="alt-opcao ${l === q.gabarito ? 'correta' : (l === r.respostaDada ? 'incorreta' : '')}">
+            <span class="alt-letra">${l}</span> <span>${escapeHtml(q.alternativas[l])}</span>
+          </div>
+        `).join('')}
+        ${q.comentario ? `<div class="comentario-box"><strong>Comentário:</strong> ${escapeHtml(q.comentario)}</div>` : ''}
+        ${q.minhaAnotacao ? `<div style="font-size:12.5px;color:var(--gold-dark);margin-top:8px;">📝 <strong>Sua Anotação feita na prova:</strong> <i>${escapeHtml(q.minhaAnotacao)}</i></div>` : ''}
+      </div>`;
+  }).join('');
+
+  if(listaFocoRevisao.length === 0){
+    detalhes = `<div class="empty-state"><h3>Parabéns! Você acertou todas as questões e não marcou nenhuma dúvida.</h3></div>`;
+  }
+
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2>Desempenho: ${reg.totalCorretas} / ${reg.totalQuestoes} (${pct}%)</h2>
+          <p class="muted" style="margin:0;">Tempo Total: ${tempoFmt} · ${erros.length} erro(s) · ${marcadas.length} dúvida(s)</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${listaFocoRevisao.length > 0 ? `<button class="btn" data-acao="abrir-tutoria-foco">🤖 Exportar Erros/Dúvidas</button>` : ''}
+          <button class="btn secundario" data-acao="abrir-tutoria-todas">🤖 Exportar Todas</button>
+          <button class="btn secundario" onclick="window.print()">🖨 PDF / Imprimir Caderno</button>
+        </div>
+      </div>
+    </div>
+    <h3>Foco de Revisão (${listaFocoRevisao.length} questões)</h3>
+    ${detalhes}`;
+}
+
+function salvarAnotacaoRapida(qid, txt){
+  const p = projetoAtual();
+  if(!p) return;
+  const q = p.questoes.find(x => x.id === qid);
+  if(q){
+    q.minhaAnotacao = txt.trim();
+    saveDB();
+  }
+}
+
+/* ===================== HISTÓRICO & ESTATÍSTICAS ===================== */
+function renderHistorico(p){
+  if(p.simulados.length === 0) return `<div class="empty-state"><h3>Sem histórico</h3></div>`;
+  
+  const lista = p.simulados.slice().reverse().map(reg => {
+    const pct = Math.round((reg.totalCorretas / reg.totalQuestoes) * 100);
+    const data = new Date(reg.data).toLocaleString('pt-BR');
+    return `
+      <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;" data-acao="ver-historico-item" data-id="${reg.id}">
+        <div><strong>${data}</strong></div>
+        <div class="mono">${reg.totalCorretas}/${reg.totalQuestoes} (${pct}%)</div>
+      </div>`;
+  }).join('');
+
+  return `<div class="card">${lista}</div>`;
+}
+
+function renderEstatisticas(p){
+  if(!p.simulados || p.simulados.length === 0){
+    return `<div class="empty-state"><h3>Faça ao menos um simulado para ver estatísticas</h3></div>`;
+  }
+
+  const porMateria = {};
+
+  p.questoes.forEach(q => {
+    if(!porMateria[q.materia]) porMateria[q.materia] = { tent: 0, acert: 0 };
+  });
+
+  p.simulados.forEach(sim => {
+    if(Array.isArray(sim.respostas)){
+      sim.respostas.forEach(r => {
+        if(!porMateria[r.materia]) porMateria[r.materia] = { tent: 0, acert: 0 };
+        porMateria[r.materia].tent++;
+        if(r.correta) porMateria[r.materia].acert++;
+      });
+    }
+  });
+
+  const ordenado = Object.keys(porMateria)
+    .map(m => {
+      const d = porMateria[m];
+      const pct = d.tent > 0 ? Math.round((d.acert / d.tent) * 100) : 0;
+      return { materia: m, ...d, pct };
+    })
+    .sort((a,b) => a.pct - b.pct);
+
+  const linhas = ordenado.map(d => `
+    <div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+        <span>${escapeHtml(d.materia)}</span><span>${d.pct}% (${d.acert}/${d.tent})</span>
+      </div>
+      <div style="background:var(--paper-alt);height:8px;border-radius:4px;overflow:hidden;">
+        <div style="background:var(--gold);height:100%;width:${d.pct}%;"></div>
+      </div>
+    </div>`).join('');
+
+  return `<div class="card"><h3>Precisão Geral por Matéria</h3>${linhas}</div>`;
+}
+
+/* ===================== IMPORTAR JSON ===================== */
+function renderImportar(p){
+  let msg = ui.msgImportar ? `<div class="msg ${ui.msgImportar.tipo}">${escapeHtml(ui.msgImportar.texto)}</div>` : '';
+  return `
+    <div class="card">
+      <h3>Importar Questões via JSON</h3>
+      ${msg}
+      <div class="field"><textarea id="input-json-import" placeholder="Cole a estrutura JSON aqui..."></textarea></div>
+      <button class="btn" data-acao="importar-json">Importar para o Banco</button>
+    </div>`;
+}
+
+function importarJSON(){
+  const txt = document.getElementById('input-json-import').value.trim();
+  if(!txt) return;
+  try {
+    const dados = JSON.parse(txt);
+    const blocos = Array.isArray(dados) ? dados : [dados];
+    const p = projetoAtual();
+    let count = 0;
+
+    blocos.forEach(b => {
+      const materia = (b.materia || 'Geral').trim();
+      const lista = Array.isArray(b.questoes) ? b.questoes : [];
+      lista.forEach(q => {
+        p.questoes.push({
+          id: uid(), materia, assunto: q.assunto || '', banca: q.banca || '', ano: q.ano || '',
+          enunciado: q.enunciado, alternativas: q.alternativas, gabarito: q.gabarito,
+          comentario: q.comentario || '', tentativas: 0, acertos: 0, minhaAnotacao: '', criadoEm: new Date().toISOString()
+        });
+        count++;
+      });
+    });
+    saveDB();
+    ui.msgImportar = { tipo: 'ok', texto: `${count} questões importadas com sucesso!` };
+    render();
+  } catch(e) {
+    ui.msgImportar = { tipo: 'erro', texto: 'Erro no JSON: ' + e.message };
+    render();
+  }
+}
+
+/* ===================== AUXILIARES & EVENTOS ===================== */
+function escapeHtml(s){ return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escapeAttr(s){ return escapeHtml(s).replace(/"/g,'&quot;'); }
+function truncar(s, n){ return s.length > n ? s.slice(0, n) + '…' : s; }
+function indiceGlobal(p, id){ return 'Q' + String(p.questoes.findIndex(q => q.id === id) + 1).padStart(3, '0'); }
+
+function embaralharArray(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function inicializarCanvasRascunhos(){
+  ui.rascunhoAberto.forEach(qid => {
+    const canvas = document.getElementById('canvas-rascunho-' + qid);
+    if(!canvas || canvas.dataset.iniciado) return;
+    canvas.dataset.iniciado = 'true';
+
+    const ctx = canvas.getContext('2d');
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue('--ink').trim() || '#16233A';
+
+    let desenhando = false;
+    function pos(e){
+      const r = canvas.getBoundingClientRect();
+      const cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      const cy = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+      return { x: cx * (canvas.width / r.width), y: cy * (canvas.height / r.height) };
+    }
+    function inich(e){ e.preventDefault(); desenhando = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }
+    function mov(e){ if(!desenhando) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+    function par(){ desenhando = false; }
+
+    canvas.addEventListener('mousedown', inich); canvas.addEventListener('mousemove', mov);
+    canvas.addEventListener('mouseup', par); canvas.addEventListener('mouseleave', par);
+    canvas.addEventListener('touchstart', inich, {passive:false}); canvas.addEventListener('touchmove', mov, {passive:false}); canvas.addEventListener('touchend', par);
+  });
+}
+
+/* ATALHOS DE TECLADO */
+window.addEventListener('keydown', (e) => {
+  if(ui.subtela !== 'prova' || !ui.simuladoTemp) return;
+  if(['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+  const tecla = e.key.toUpperCase();
+  const st = ui.simuladoTemp;
+  const p = projetoAtual();
+  const currIdx = st.questaoAtualIdx || 0;
+  const qData = st.questoes[currIdx];
+
+  // Mapeia as teclas da primeira à quinta posição visível na tela (A, B, C, D, E ou 1, 2, 3, 4, 5)
+  const mapTeclas = { 'A': 0, 'B': 1, 'C': 2, 'D': 3, 'E': 4, '1': 0, '2': 1, '3': 2, '4': 3, '5': 4 };
+  if(mapTeclas.hasOwnProperty(tecla)){
+    const idx = mapTeclas[tecla];
+    if(qData.ordemAlts[idx]){
+      responderQuestao(qData.id, qData.ordemAlts[idx]);
+    }
+  } else if(e.key === 'ArrowRight'){
+    if(currIdx < st.questoes.length - 1){ st.questaoAtualIdx++; render(); }
+  } else if(e.key === 'ArrowLeft'){
+    if(currIdx > 0){ st.questaoAtualIdx--; render(); }
+  } else if(tecla === 'R'){
+    if(ui.rascunhoAberto.has(qData.id)) ui.rascunhoAberto.delete(qData.id);
+    else ui.rascunhoAberto.add(qData.id);
+    render();
+  }
+});
+
+function obterElementoAposArraste(container, y){
+  const itens = [...container.querySelectorAll('.materia-ordem-item:not(.arrastando)')];
+  return itens.reduce((maisProximo, item) => {
+    const box = item.getBoundingClientRect();
+    const offset = y - box.top - box.height / 2;
+    if(offset < 0 && offset > maisProximo.offset){
+      return { offset, element: item };
+    }
+    return maisProximo;
+  }, { offset: Number.NEGATIVE_INFINITY, element: null }).element;
+}
+
+function ligarEventosGlobais(){
+  if(eventosLigados) return;
+  eventosLigados = true;
+
+  document.addEventListener('dragstart', (e) => {
+    const handle = e.target.closest('.drag-handle');
+    if(!handle) return;
+    const item = handle.closest('.materia-ordem-item');
+    if(!item) return;
+    item.classList.add('arrastando');
+    if(e.dataTransfer){
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', item.getAttribute('data-materia') || 'materia');
+    }
+  });
+
+  document.addEventListener('dragover', (e) => {
+    const container = e.target.closest('#lista-materias-ordem');
+    const item = document.querySelector('.materia-ordem-item.arrastando');
+    if(!container || !item) return;
+    e.preventDefault();
+    if(e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+    const depois = obterElementoAposArraste(container, e.clientY);
+    if(depois) container.insertBefore(item, depois);
+    else container.appendChild(item);
+  });
+
+  document.addEventListener('drop', (e) => {
+    if(e.target.closest('#lista-materias-ordem')) e.preventDefault();
+  });
+
+  document.addEventListener('dragend', () => {
+    const item = document.querySelector('.materia-ordem-item.arrastando');
+    if(item) item.classList.remove('arrastando');
+  });
+
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-acao]');
+    if(!el) return;
+
+    const acao = el.getAttribute('data-acao');
+    switch(acao){
+      case 'selecionar-projeto':
+        db.projetoAtual = el.getAttribute('data-nome');
+        ui.subtela = 'banco'; saveDB(); render(); break;
+      case 'abrir-novo-projeto': ui.modalNovoProjeto = true; render(); break;
+      case 'fechar-modal':
+        ui.modalNovoProjeto = false; ui.modalExportarAI = false; ui.modalComandoAI = false; ui.modalExpandirAI = false; ui.modalTutoriaAI = false; render(); break;
+      case 'criar-projeto': {
+        const nome = document.getElementById('input-nome-projeto').value.trim();
+        if(!nome) return;
+        db.projetos[nome] = { questoes: [], simulados: [] };
+        db.projetoAtual = nome; ui.modalNovoProjeto = false; saveDB(); render(); break;
+      }
+      case 'ir-para': ui.subtela = el.getAttribute('data-subtela'); render(); break;
+      case 'voltar-banco': ui.subtela = 'banco'; render(); break;
+      case 'executar-detector-duplicatas': executarDetectarDuplicatas(); break;
+      case 'abrir-exportar-ai': ui.modalExportarAI = true; render(); break;
+      case 'copiar-export-ai':
+        navigator.clipboard.writeText(document.getElementById('texto-export-ai').value); alert('Copiado!'); break;
+      case 'abrir-expandir-ai': ui.modalExpandirAI = true; render(); break;
+      case 'copiar-expandir-ai':
+        navigator.clipboard.writeText(document.getElementById('texto-expandir-ai').value); alert('Prompt + JSON copiado!'); break;
+      case 'abrir-tutoria-foco': ui.modoTutoriaAI = 'foco'; ui.modalTutoriaAI = true; render(); break;
+      case 'abrir-tutoria-todas': ui.modoTutoriaAI = 'todas'; ui.modalTutoriaAI = true; render(); break;
+      case 'copiar-tutoria-ai':
+        navigator.clipboard.writeText(document.getElementById('texto-tutoria-ai').value); alert('Prompt de Tutoria copiado!'); break;
+      case 'abrir-comando-ai': ui.modalComandoAI = true; ui.idsParaExcluirPreview = []; render(); break;
+      case 'analisar-comando-ai': {
+        try {
+          const dados = JSON.parse(document.getElementById('input-comando-ai').value);
+          const idsInput = Array.isArray(dados.excluir_ids) ? dados.excluir_ids : [];
+          const p = projetoAtual();
+          const setValidos = new Set(p.questoes.map(q => q.id));
+          ui.idsParaExcluirPreview = idsInput.filter(id => setValidos.has(id));
+          render();
+        } catch(err) { alert('JSON inválido'); }
+        break;
+      }
+      case 'confirmar-exclusao-lote': {
+        const p = projetoAtual();
+        const setDel = new Set(ui.idsParaExcluirPreview);
+        p.questoes = p.questoes.filter(q => !setDel.has(q.id));
+        saveDB(); ui.modalComandoAI = false; render(); break;
+      }
+      case 'excluir-duplicata-unica': {
+        const id = el.getAttribute('data-id');
+        const p = projetoAtual();
+        p.questoes = p.questoes.filter(q => q.id !== id);
+        saveDB(); executarDetectarDuplicatas(); break;
+      }
+      case 'importar-json': importarJSON(); break;
+      case 'editar-questao': ui.editandoQuestaoId = el.getAttribute('data-id'); render(); break;
+      case 'cancelar-edicao': ui.editandoQuestaoId = null; render(); break;
+      case 'salvar-edicao': salvarEdicaoQuestao(el.getAttribute('data-id')); break;
+      case 'excluir-questao': {
+        if(!confirm('Excluir esta questão?')) return;
+        const p = projetoAtual();
+        p.questoes = p.questoes.filter(q => q.id !== el.getAttribute('data-id'));
+        saveDB(); render(); break;
+      }
+      case 'iniciar-simulado': iniciarSimulado(); break;
+      case 'responder': responderQuestao(el.getAttribute('data-qid'), el.getAttribute('data-letra')); break;
+      case 'nav-ir-questao': ui.simuladoTemp.questaoAtualIdx = parseInt(el.getAttribute('data-idx'), 10); render(); break;
+      case 'mudar-questao': ui.simuladoTemp.questaoAtualIdx += parseInt(el.getAttribute('data-dir'), 10); render(); break;
+      case 'toggle-marcar-duvida': {
+        const qid = el.getAttribute('data-qid');
+        if(ui.marcadasTemp.has(qid)) ui.marcadasTemp.delete(qid);
+        else ui.marcadasTemp.add(qid);
+        render(); break;
+      }
+      case 'finalizar-simulado': finalizarSimulado(); break;
+      case 'cancelar-simulado': cancelarSimulado(); break;
+      case 'ver-historico-item': {
+        const p = projetoAtual();
+        ui.resultadoTemp = p.simulados.find(s => s.id === el.getAttribute('data-id'));
+        ui.subtela = 'resultado'; render(); break;
+      }
+      case 'alternar-tema': alternarTema(); break;
+      case 'alternar-modo-zen': alternarModoZen(); break;
+      case 'exportar-backup': {
+        const blob = new Blob([JSON.stringify(db, null, 2)], {type:'application/json'});
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+        a.download = `backup-simulados-${new Date().toISOString().slice(0,10)}.json`;
+        a.click(); break;
+      }
+      case 'disparar-importar-backup': document.getElementById('input-importar-backup').click(); break;
+      case 'toggle-rascunho': {
+        const qid = el.getAttribute('data-qid');
+        if(ui.rascunhoAberto.has(qid)) ui.rascunhoAberto.delete(qid);
+        else ui.rascunhoAberto.add(qid);
+        render(); break;
+      }
+      case 'limpar-rascunho': {
+        const canvas = document.getElementById('canvas-rascunho-' + el.getAttribute('data-qid'));
+        if(canvas) canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+        break;
+      }
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    if(e.target.id === 'busca-texto-input'){
+      ui.buscaTexto = e.target.value;
+      const p = projetoAtual();
+      const container = document.getElementById('container-lista-questoes');
+      if(container && p) container.innerHTML = renderListaQuestoesDOM(p);
+    } else if(e.target.classList && e.target.classList.contains('qtd-materia')){
+      const materia = e.target.getAttribute('data-materia');
+      const max = parseInt(e.target.getAttribute('data-max'), 10) || 0;
+      let val = parseInt(e.target.value, 10);
+      if(isNaN(val) || val < 0) val = 0;
+      if(val > max) val = max;
+      if(ui.presetMontar === 'personalizado' && materia){
+        ui.qtdsPersonalizadas[materia] = val;
+        localStorage.setItem('simulados_qtd_custom', JSON.stringify(ui.qtdsPersonalizadas));
+      }
+      const totalEl = document.getElementById('total-questoes-montar');
+      if(totalEl){
+        let soma = 0;
+        document.querySelectorAll('.qtd-materia').forEach(inp => { soma += (parseInt(inp.value, 10) || 0); });
+        totalEl.textContent = soma;
+      }
+    }
+  });
+
+  document.addEventListener('change', (e) => {
+    if(e.target.id === 'preset-montar'){
+      ui.presetMontar = e.target.value; render();
+    } else if(e.target.id === 'select-materia-expandir'){
+      ui.materiaExpandirAI = e.target.value; render();
+    } else if(e.target.id === 'filtro-materia'){
+      ui.filtroMateria = e.target.value; render();
+    } else if(e.target.id === 'filtro-assunto'){
+      ui.filtroAssunto = e.target.value; render();
+    } else if(e.target.id === 'input-importar-backup'){
+      const file = e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try { db = JSON.parse(reader.result); saveDB(); render(); }
+        catch(err){ alert('Arquivo inválido'); }
+      };
+      reader.readAsText(file);
+    }
+  });
+}
+
+render();
+carregarBancoCompartilhado();
+</script>
+</body>
+</html>
