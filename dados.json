@@ -1536,11 +1536,11 @@
           "ano": "",
           "enunciado": "4. Em áreas rurais onde não há arruamento formal nem nomes oficiais de logradouros, qual elemento territorial assume papel central na estruturação do endereço censitário?",
           "alternativas": {
-            "A": "O número da inscrição estadual de produtor rural.",
-            "B": "A identificação da Localidade (como povoado, núcleo, vila rural, fazenda, sítio ou estrada) somada ao ponto de referência.",
-            "C": "O nome do cartório de registro de imóveis da comarca.",
-            "D": "O número da placa do veículo estacionado na propriedade.",
-            "E": "A altitude em relação ao nível do mar registrada no barômetro."
+            "A": "O número da inscrição estadual de produtor rural cadastrado na secretaria de fazenda do estado.",
+            "B": "A identificação da Localidade (povoado, fazenda, sítio ou estrada) somada ao ponto de referência.",
+            "C": "O nome oficial do cartório de registro de imóveis da comarca onde a propriedade está matriculada.",
+            "D": "O código cadastral da propriedade rural emitido anualmente pelo Instituto Nacional de Colonização.",
+            "E": "A numeração sequencial das placas de identificação quilométrica das rodovias estaduais vizinhas."
           },
           "gabarito": "B",
           "comentario": "No meio rural, a estruturação do endereço apoia-se fortemente no nome da localidade (povoados, fazendas, sítios, estradas vicinais) associado a pontos de referência claros e às coordenadas geográficas.",
@@ -1557,11 +1557,11 @@
           "ano": "",
           "enunciado": "6. Na delimitação cartográfica dos setores censitários realizada pelo IBGE, dá-se preferência para que os limites do setor coincidam com:",
           "alternativas": {
-            "A": "Linhas imaginárias traçadas aleatoriamente sem relação com o relevo ou urbanização.",
-            "B": "Feições físicas facilmente identificáveis no terreno (como rios, ruas, avenidas, estradas e ferrovias) e limites político-administrativos.",
-            "C": "As cercas internas de pastagens que mudam conforme a rotação de culturas.",
-            "D": "A área de cobertura das antenas de telefonia celular de uma única operadora.",
-            "E": "Os limites das zonas eleitorais definidos anualmente pelos cartórios eleitorais."
+            "A": "Linhas imaginárias traçadas de modo geométrico regular sem relação com a ocupação ou o relevo local.",
+            "B": "Feições físicas identificáveis no terreno (rios, ruas, estradas e ferrovias) e limites políticos.",
+            "C": "Cercas internas de pastagens e divisões de talhões que se alteram conforme a rotação das lavouras.",
+            "D": "Áreas de cobertura geográfica das torres de telefonia móvel operadas pelas concessionárias da região.",
+            "E": "Perímetros das zonas e seções eleitorais revisados periodicamente pelos cartórios eleitorais locais."
           },
           "gabarito": "B",
           "comentario": "Os limites dos setores censitários são traçados preferencialmente sobre elementos físicos visíveis e estáveis no campo (vias públicas, cursos d'água, trilhos, cumeadas) para facilitar a orientação exata do recenseador.",
@@ -1578,11 +1578,11 @@
           "ano": "",
           "enunciado": "20. Ao coletar as coordenadas geográficas de um domicílio no DMC, o recenseador percebe que a margem de erro do GPS está muito elevada porque está dentro de uma garagem coberta. Qual procedimento técnico garante maior precisão no georreferenciamento?",
           "alternativas": {
-            "A": "Confirmar imediatamente a coordenada mesmo com erro superior a 200 metros.",
-            "B": "Deslocar-se até a entrada externa em área a céu aberto (portão principal), aguardar a estabilização da precisão do satélite e então capturar o ponto.",
-            "C": "Desligar o receptor GPS do DMC e digitar coordenadas aleatórias.",
-            "D": "Sacudir o aparelho vigorosamente para acelerar a conexão com os satélites.",
-            "E": "Capturar o ponto a partir da esquina do bairro vizinho."
+            "A": "Confirmar imediatamente a coordenada capturada no sistema mesmo com erro superior a 200 metros, anotando a ocorrência.",
+            "B": "Deslocar-se até a entrada externa a céu aberto, aguardar a estabilização do satélite e capturar o ponto.",
+            "C": "Desligar o receptor GPS integrado do DMC e digitar manualmente coordenadas aproximadas consultadas no mapa impresso.",
+            "D": "Reiniciar o aplicativo de coleta dentro da própria garagem para forçar a recalibração automática dos sensores internos.",
+            "E": "Capturar o ponto de georreferenciamento a partir da esquina do bairro vizinho onde o sinal da operadora estiver forte."
           },
           "gabarito": "B",
           "comentario": "Coberturas metálicas ou de concreto bloqueiam sinais de satélite. Para obter precisão adequada no GPS do DMC, deve-se posicionar o aparelho em local aberto próximo à entrada do domicílio e aguardar a estabilização do sinal.",
@@ -1620,11 +1620,11 @@
           "ano": "",
           "enunciado": "14. Em relação à captura do ponto de georreferenciamento do domicílio no DMC por meio do GPS integrado, onde deve ser realizada a leitura preferencialmente?",
           "alternativas": {
-            "A": "No centro da sala de estar do imóvel residencial.",
-            "B": "No portão de entrada principal ou linha de acesso ao domicílio/edificação.",
-            "C": "Na esquina mais próxima da quadra onde está o logradouro.",
-            "D": "No topo do telhado ou cobertura da residência.",
-            "E": "Na sede da agência censitária municipal ao final do dia."
+            "A": "No centro geométrico da sala de estar no interior do imóvel residencial.",
+            "B": "No portão de entrada principal ou na linha de acesso ao imóvel visitado.",
+            "C": "Na esquina mais próxima da face de quadra onde se localiza o logradouro.",
+            "D": "No ponto mais elevado do terreno ou próximo à cobertura da residência.",
+            "E": "Na sede da agência censitária municipal ao término da jornada de campo."
           },
           "gabarito": "B",
           "comentario": "A coordenada geográfica deve ser confirmada e capturada na entrada principal (portão, acesso) da edificação ou domicílio visitado.",
@@ -1641,11 +1641,11 @@
           "ano": "",
           "enunciado": "15. Durante o percurso, o recenseador identifica que uma casa antiga registrada na lista prévia do DMC foi totalmente demolida e deu lugar a um terreno baldio. Qual marcação deve ser feita no DMC?",
           "alternativas": {
-            "A": "Excluir o setor censitário por alteração de relevo.",
-            "B": "Atualizar a situação da edificação informando que o imóvel foi demolido/inexistente.",
-            "C": "Cadastrar o terreno baldio como domicílio particular vago.",
-            "D": "Ignorar a alteração e inventar uma entrevista no local.",
-            "E": "Registrar a edificação como domicílio coletivo desativado."
+            "A": "Solicitar a exclusão imediata do setor censitário por alteração de uso do solo.",
+            "B": "Atualizar a situação da edificação informando que o imóvel é demolido/inexistente.",
+            "C": "Manter o endereço na lista e classificar o terreno como domicílio particular vago.",
+            "D": "Desconsiderar a mudança no terreno e registrar a entrevista como morador ausente.",
+            "E": "Alterar a classificação da edificação para domicílio coletivo em desativação."
           },
           "gabarito": "B",
           "comentario": "Imóveis demolidos ou que deixaram de existir física ou funcionalmente devem ter suas situações atualizadas e confirmadas como demolidos/inexistentes no cadastro do DMC.",
@@ -1662,11 +1662,11 @@
           "ano": "",
           "enunciado": "26. Qual é o papel fundamental exercido pelo Agente Censitário Supervisor (ACS) em relação aos Recenseadores sob sua liderança?",
           "alternativas": {
-            "A": "Coletar pessoalmente 100% das entrevistas do setor censitário urbano.",
-            "B": "Treinar, acompanhar em campo, supervisionar a qualidade dos dados, solucionar dúvidas operacionais e gerenciar a distribuição dos setores censitários.",
-            "C": "Administrar o pagamento de tributos municipais nas agências bancárias da cidade.",
-            "D": "Auditar os rendimentos bancários declarados pelos moradores nos questionários.",
-            "E": "Fiscalizar o trânsito nas imediações dos postos de coleta."
+            "A": "Executar pessoalmente a coleta integral das entrevistas presenciais nos setores censitários urbanos mais extensos.",
+            "B": "Treinar, acompanhar em campo, zelar pela qualidade dos dados, sanar dúvidas e distribuir os setores.",
+            "C": "Administrar o recolhimento de tributos municipais e a prestação de contas financeira nas agências bancárias locais.",
+            "D": "Auditar os rendimentos bancários e patrimoniais declarados pelos moradores no preenchimento do questionário.",
+            "E": "Coordenar o ordenamento do trânsito e a segurança viária nas imediações dos postos censitários de coleta."
           },
           "gabarito": "B",
           "comentario": "O ACS é o responsável direto por orientar, acompanhar, avaliar a qualidade da coleta, sanar dúvidas técnicas e apoiar os recenseadores no seu trabalho de campo diário.",
@@ -1683,11 +1683,11 @@
           "ano": "",
           "enunciado": "27. Por que o estabelecimento de uma 'Data de Referência' é crucial para a realização do Censo Demográfico?",
           "alternativas": {
-            "A": "Para definir o dia exato em que os salários dos recenseadores serão depositados na conta bancária.",
-            "B": "Para fixar um instante único no tempo e obter um 'retrato' instantâneo e comparável de toda a população e das condições de moradia do país.",
-            "C": "Para indicar o prazo limite de validade da garantia do DMC.",
-            "D": "Para marcar a data de fundação histórica do município pesquisado.",
-            "E": "Para coincidir obrigatoriamente com um feriado nacional."
+            "A": "Para estabelecer o cronograma exato em que os salários e indenizações dos recenseadores serão creditados em conta.",
+            "B": "Para fixar um instante único e obter um retrato simultâneo e comparável da população e das moradias do país.",
+            "C": "Para determinar o prazo limite de cobertura da garantia técnica dos dispositivos móveis de coleta utilizados.",
+            "D": "Para alinhar a coleta censitária à data oficial de emancipação político-administrativa do município pesquisado.",
+            "E": "Para fazer coincidir obrigatoriamente o início do trabalho de campo com um feriado nacional de grande circulação."
           },
           "gabarito": "B",
           "comentario": "A Data de Referência (ex: meia-noite de determinado dia) serve como instante fotográfico congelado no tempo, garantindo que todas as contagens de nascimentos, óbitos, presenças e ausências reflitam aquele exato momento.",
@@ -1704,11 +1704,11 @@
           "ano": "",
           "enunciado": "29. Se durante o trabalho de campo um recenseador constatar que a lista de moradias do DMC aponta para um endereço inexistente que foi cadastrado por engano no passado, a conduta correta é:",
           "alternativas": {
-            "A": "Criar um morador fictício para preencher o formulário.",
-            "B": "Marcar a situação do endereço como 'Inexistente' e justificar a alteração no DMC para validação do supervisor.",
-            "C": "Excluir o aplicativo do DMC para restaurar o sistema original de fábrica.",
-            "D": "Cadastrar a casa do vizinho duas vezes para compensar o registro.",
-            "E": "Deixar de encerrar o setor censitário por tempo indeterminado."
+            "A": "Preencher o formulário com dados estimados de um morador fictício para não deixar pendências abertas.",
+            "B": "Marcar a situação do endereço como 'Inexistente' e justificar a alteração no DMC para o supervisor.",
+            "C": "Desinstalar o aplicativo de coleta no DMC e restaurar o sistema para a configuração original de fábrica.",
+            "D": "Duplicar o cadastro da residência vizinha no aplicativo para compensar a falta do imóvel listado.",
+            "E": "Manter o setor censitário em aberto por tempo indeterminado até que a prefeitura atualize a base."
           },
           "gabarito": "B",
           "comentario": "Registros de endereços no DMC que comprovadamente não existem no terreno devem ser atualizados e confirmados com a situação de 'Inexistente', registrando a justificativa no sistema.",
@@ -1725,11 +1725,11 @@
           "ano": "",
           "enunciado": "1. O setor censitário é a unidade territorial de coleta de dados do IBGE. Em relação às características e delimitação do setor censitário, assinale a alternativa correta.",
           "alternativas": {
-            "A": "É uma unidade de divisão política com autonomia administrativa própria e poder legislativo local.",
-            "B": "Trata-se de uma área contínua, situada em um único município, com dimensão e quantidade de domicílios que permitem a coleta por um único recenseador.",
-            "C": "Pode abranger territórios de mais de um município desde que estes pertençam à mesma região metropolitana.",
-            "D": "É uma divisão geográfica criada exclusivamente para fins de arrecadação do Imposto Predial e Territorial Urbano (IPTU).",
-            "E": "Pode ter seus limites alterados arbitrariamente pelo recenseador durante a execução do trabalho de campo."
+            "A": "É uma unidade de divisão político-administrativa dotada de autonomia financeira própria e poder legislativo municipal.",
+            "B": "É uma área contínua, em um único município, com dimensão e domicílios adequados à coleta por um só recenseador.",
+            "C": "Pode abranger territórios contínuos de dois ou mais municípios, desde que integrados à mesma região metropolitana.",
+            "D": "É uma divisão geográfica instituída exclusivamente para subsidiar o cálculo do Imposto Predial e Territorial Urbano.",
+            "E": "Pode ter seu perímetro alterado livremente pelo recenseador em campo sempre que houver aumento de edificações."
           },
           "gabarito": "B",
           "comentario": "O setor censitário é a unidade territorial de trabalho do IBGE, delimitada continuamente dentro de um único município (e distrito), com dimensões operacionais adequadas para a cobertura por um recenseador no prazo estabelecido.",
@@ -1746,11 +1746,11 @@
           "ano": "",
           "enunciado": "3. Para a correta estruturação do endereço no cadastro do IBGE, o conceito de 'logradouro' corresponde a:",
           "alternativas": {
-            "A": "Qualquer elemento de identificação visual afixado na fachada principal da residência.",
-            "B": "O número oficial atribuído pela prefeitura para identificar o lote de terreno.",
-            "C": "O espaço público de circulação de veículos e pedestres (como ruas, avenidas, alamedas, travessas ou praças) que dá acesso aos domicílios.",
-            "D": "O código de endereçamento postal (CEP) atribuído pelos Correios.",
-            "E": "A indicação genérica do bairro ou distrito onde a edificação está situada."
+            "A": "Qualquer elemento de identificação visual ou placa de numeração afixado na fachada principal da residência.",
+            "B": "O número oficial de registro atribuído pela prefeitura para identificar cada lote ou terreno urbano.",
+            "C": "O espaço público de circulação, como ruas, avenidas, travessas ou praças, que dá acesso aos domicílios.",
+            "D": "O código de endereçamento postal (CEP) de oito dígitos atribuído pelos Correios à área de entrega.",
+            "E": "A indicação genérica do bairro, distrito ou subdistrito em que a edificação residencial se situa."
           },
           "gabarito": "C",
           "comentario": "Logradouro é a denominação do espaço público de circulação (rua, avenida, praça, travessa, servidão, etc.) onde se localizam as edificações e domicílios.",
@@ -1767,11 +1767,11 @@
           "ano": "",
           "enunciado": "4. No cadastramento do endereço feito pelo IBGE, qual é a função essencial do 'ponto de referência'?",
           "alternativas": {
-            "A": "Substituir oficialmente o nome do logradouro e o número predial quando estes forem desconhecidos.",
-            "B": "Fornecer uma informação complementar (como um estabelecimento comercial próximo ou marco geográfico) para facilitar a localização do endereço no campo.",
-            "C": "Determinar a altitude exata e o centro geométrico do setor censitário.",
-            "D": "Registrar a quantidade de pessoas residentes no local visitado pelo recenseador.",
-            "E": "Definir os limites jurídicos de propriedade entre imóveis vizinhos."
+            "A": "Substituir oficialmente o nome do logradouro e a numeração predial sempre que estes forem desconhecidos.",
+            "B": "Fornecer informação complementar, como comércio próximo ou marco fixo, para facilitar a localização.",
+            "C": "Determinar com exatidão a altitude média do terreno e o centro geométrico de cada setor censitário.",
+            "D": "Registrar no sistema a quantidade aproximada de moradores residentes no imóvel visitado em campo.",
+            "E": "Definir formalmente os limites jurídicos de propriedade e confrontações entre imóveis confrontantes."
           },
           "gabarito": "B",
           "comentario": "O ponto de referência serve como um dado descritivo auxiliar que ajuda a localizar com precisão um endereço de difícil identificação, especialmente em locais sem numeração formal ou em áreas rurais.",
@@ -1788,11 +1788,11 @@
           "ano": "",
           "enunciado": "5. Ao percorrer um setor censitário rural, um recenseador encontra uma propriedade sem numeração predial e sem nome oficial de rua. Qual procedimento deve ser adotado quanto ao registro do endereço?",
           "alternativas": {
-            "A": "Ignorar a propriedade e não realizar a entrevista por falta de numeração oficial.",
-            "B": "Atribuir um nome de rua fictício e um número aleatório ao domicílio.",
-            "C": "Registrar o nome da localidade ou estrada, descrever um ponto de referência claro e capturar as coordenadas geográficas.",
-            "D": "Aguardar a regularização da área pela prefeitura local antes de cadastrar a propriedade.",
-            "E": "Registrar o endereço como pertencente à sede do município mais próximo."
+            "A": "Ignorar a propriedade encontrada e abster-se de realizar a entrevista por ausência de numeração oficial.",
+            "B": "Atribuir um nome de logradouro fictício e uma numeração sequencial provisória ao domicílio encontrado.",
+            "C": "Registrar a localidade ou estrada, descrever um ponto de referência claro e capturar as coordenadas.",
+            "D": "Suspender a entrevista e aguardar a regularização fundiária da área pela prefeitura antes de cadastrar.",
+            "E": "Vincular o registro do endereço à sede urbana do município mais próximo para evitar campos incompletos."
           },
           "gabarito": "C",
           "comentario": "Em locais sem numeração oficial ou nome formal de logradouro (frequentes em áreas rurais), deve-se registrar o nome da localidade/estrada, incluir ponto de referência detalhado e obter as coordenadas geográficas no DMC.",
@@ -1809,11 +1809,11 @@
           "ano": "",
           "enunciado": "6. Se durante o trabalho de campo surgirem dúvidas sobre se determinado domicílio pertence ao setor censitário sob responsabilidade do recenseador ou ao setor vizinho, a conduta correta é:",
           "alternativas": {
-            "A": "Entrevistar os moradores do domicílio e mandar o recenseador do setor vizinho excluir o registro.",
-            "B": "Ignorar o domicílio para evitar o risco de dupla contagem.",
-            "C": "Consultar o mapa digital no DMC e, persistindo a dúvida, comunicar imediatamente o Agente Censitário Supervisor (ACS).",
-            "D": "Dividir os moradores do domicílio entre os dois setores censitários.",
-            "E": "Realizar um sorteio para definir qual recenseador ficará com a responsabilidade pelo domicílio."
+            "A": "Entrevistar os moradores imediatamente e orientar o recenseador do setor vizinho a excluir o registro.",
+            "B": "Deixar de visitar o domicílio duvidoso para eliminar qualquer possibilidade de dupla contagem no setor.",
+            "C": "Consultar o mapa digital no DMC e, persistindo a dúvida, comunicar imediatamente ao supervisor (ACS).",
+            "D": "Dividir os moradores entrevistados proporcionalmente entre os dois setores censitários limítrofes.",
+            "E": "Definir por acordo informal ou sorteio com o colega do setor vizinho quem realizará a coleta local."
           },
           "gabarito": "C",
           "comentario": "Casos de incerteza em limites territoriais de setores devem ser conferidos pelo mapa digital no DMC e encaminhados ao Agente Censitário Supervisor (ACS), responsável por resolver conflitos de divisas operacionais.",
@@ -1830,11 +1830,11 @@
           "ano": "",
           "enunciado": "18. Na realização do trabalho censitário em terras indígenas, comunidades quilombolas ou aglomerados subnormais, o comportamento ético do recenseador exige:",
           "alternativas": {
-            "A": "Exigir a adaptação da comunidade às conveniências de horário do recenseador.",
-            "B": "Respeitar a diversidade cultural, os costumes e tradições locais, mantendo o diálogo respeitoso com os moradores e lideranças.",
-            "C": "Apressar a entrevista e ignorar os rituais de convivência locais.",
-            "D": "Omitir perguntas do questionário oficial que considere irrelevantes para o grupo.",
-            "E": "Cobrar valores em dinheiro pelo deslocamento até locais de difícil acesso."
+            "A": "Exigir que a rotina da comunidade se adapte integralmente à disponibilidade de horário do recenseador.",
+            "B": "Respeitar a diversidade cultural e os costumes locais, mantendo diálogo com moradores e lideranças.",
+            "C": "Acelerar a condução das entrevistas e desconsiderar protocolos ou rituais de convivência da localidade.",
+            "D": "Suprimir perguntas do questionário oficial que julgar sensíveis ou pouco relevantes para aquele grupo.",
+            "E": "Solicitar contribuição financeira dos moradores para cobrir custos de deslocamento em áreas remotas."
           },
           "gabarito": "B",
           "comentario": "O código de conduta e as normas do IBGE impõem o respeito à diversidade étnica e cultural da população, devendo o agente respeitar os costumes, hábitos e lideranças locais.",
@@ -1872,11 +1872,11 @@
           "ano": "",
           "enunciado": "20. O aplicativo de navegação por mapas digitais instalado no DMC permite ao recenseador:",
           "alternativas": {
-            "A": "Visualizar a delimitação exata do setor censitário, identificando as faces de quadra e os pontos de georreferenciamento dos domicílios.",
-            "B": "Modificar a divisão política oficial dos municípios brasileiros.",
-            "C": "Alterar o nome das vias públicas diretamente na base de dados dos Correios.",
-            "D": "Acessar sinais de redes sem fio privadas sem autorização do proprietário.",
-            "E": "Monitorar em tempo real o posicionamento dos recenseadores de outros estados."
+            "A": "Visualizar os limites do setor censitário, as faces de quadra e os pontos georreferenciados.",
+            "B": "Modificar oficialmente a divisão político-administrativa entre distritos e municípios brasileiros.",
+            "C": "Alterar a denominação oficial das vias públicas diretamente na base cadastral dos Correios.",
+            "D": "Conectar-se automaticamente a redes sem fio privadas da vizinhança sem autorização prévia.",
+            "E": "Acompanhar em tempo real o deslocamento diário dos recenseadores lotados em outros estados."
           },
           "gabarito": "A",
           "comentario": "Os mapas digitais no DMC fornecem a representação gráfica do setor censitário, auxiliando na orientação espacial do recenseador para cobrir perfeitamente seu setor sem omissões ou invasões.",
@@ -1893,11 +1893,11 @@
           "ano": "",
           "enunciado": "21. A funcionalidade de 'georreferenciamento' no DMC consiste no procedimento de:",
           "alternativas": {
-            "A": "Calcular a área construída em metros quadrados do imóvel residencial.",
-            "B": "Capturar as coordenadas geográficas de latitude e longitude da localização do domicílio ou estabelecimento por meio de GPS.",
-            "C": "Avaliar o valor venal da propriedade para fins de atualização de impostos.",
-            "D": "Calcular a distância rodoviária até a sede da capital federal.",
-            "E": "Identificar a profundidade do lençol freático no terreno do imóvel."
+            "A": "Calcular automaticamente a área construída em metros quadrados de cada imóvel residencial visitado.",
+            "B": "Capturar as coordenadas de latitude e longitude do domicílio ou estabelecimento por meio de GPS.",
+            "C": "Estimar o valor venal atualizado da propriedade para fins de revisão de tributos municipais.",
+            "D": "Medir a distância rodoviária exata entre a entrada do imóvel e a sede da capital do estado.",
+            "E": "Identificar a profundidade média do lençol freático e a inclinação do terreno da edificação."
           },
           "gabarito": "B",
           "comentario": "Georreferenciar no DMC significa capturar o ponto exato da estrutura/domicílio no espaço geográfico, registrando suas coordenadas de latitude e longitude via GPS.",
@@ -1914,11 +1914,11 @@
           "ano": "",
           "enunciado": "22. Caso o recenseador encontre um domicílio novo construído recentemente que não consta na lista prévia de endereços carregada no DMC, a conduta correta é:",
           "alternativas": {
-            "A": "Não coletar os dados do domicílio novo por ele não constar na lista original.",
-            "B": "Deletar um domicílio antigo existente para substituir pelo endereço novo.",
-            "C": "Realizar a inclusão (inclusão de endereço) no DMC na posição correta do percurso da face e aplicar a entrevista.",
-            "D": "Pedir que o morador faça o autocadastramento em uma agência bancária.",
-            "E": "Encerrar a coleta do setor censitário imediatamente."
+            "A": "Deixar de coletar os dados do imóvel novo por ele não figurar na lista prévia original.",
+            "B": "Excluir um endereço antigo já cadastrado na lista para substituí-lo pelo domicílio recém-construído.",
+            "C": "Realizar a inclusão do endereço no DMC na posição correta do percurso e aplicar a entrevista.",
+            "D": "Orientar o morador a realizar o autocadastramento do endereço em uma agência bancária local.",
+            "E": "Encerrar imediatamente a coleta do setor e devolver o equipamento ao posto para atualização."
           },
           "gabarito": "C",
           "comentario": "A atualização da lista de endereços é contínua durante a coleta. Endereços novos identificados no campo devem ser adicionados (incluídos) na lista do DMC na respectiva face de quadra.",
@@ -1935,11 +1935,11 @@
           "ano": "",
           "enunciado": "25. O Instituto Brasileiro de Geografia e Estatística (IBGE) é o órgão oficial de estatística e geografia do Brasil. A missão institucional consagrada do IBGE é:",
           "alternativas": {
-            "A": "Fiscalizar o pagamento de impostos federais e combater a sonegação fiscal.",
+            "A": "Fiscalizar o recolhimento de tributos federais e combater a sonegação fiscal em todo o território nacional.",
             "B": "Retratar o Brasil com informações necessárias ao conhecimento da sua realidade e ao exercício da cidadania.",
-            "C": "Demarcar e proteger militarmente as fronteiras territoriais brasileiras.",
-            "D": "Regular a taxa básica de juros e emitir a moeda nacional.",
-            "E": "Emitir licenças de funcionamento para indústrias poluidoras."
+            "C": "Demarcar, vigiar e proteger militarmente as faixas de fronteira terrestre e marítima do território brasileiro.",
+            "D": "Regular a taxa básica de juros da economia, controlar a inflação e autorizar a emissão da moeda nacional.",
+            "E": "Analisar estudos de impacto ambiental e emitir licenças de funcionamento para empreendimentos industriais."
           },
           "gabarito": "B",
           "comentario": "A missão oficial do IBGE é: 'Retratar o Brasil com informações necessárias ao conhecimento da sua realidade e ao exercício da cidadania'.",
@@ -1956,11 +1956,11 @@
           "ano": "",
           "enunciado": "26. O Censo Agropecuário realizado pelo IBGE destina-se precipuamente a:",
           "alternativas": {
-            "A": "Determinar o valor de mercado de compra e venda das propriedades rurais.",
-            "B": "Mapear e investigar as características dos estabelecimentos agropecuários, a produção, o uso da terra e a mão de obra no meio rural.",
-            "C": "Arrecadar o Imposto sobre a Propriedade Territorial Rural (ITR).",
-            "D": "Fiscalizar o cumprimento da legislação trabalhista nas fazendas.",
-            "E": "Executar o assentamento direto de trabalhadores rurais sem terra."
+            "A": "Determinar o valor venal de mercado para operações de compra, venda e financiamento de imóveis rurais.",
+            "B": "Investigar características dos estabelecimentos agropecuários, produção, uso da terra e mão de obra rural.",
+            "C": "Lançar e arrecadar o Imposto sobre a Propriedade Territorial Rural (ITR) junto aos produtores cadastrados.",
+            "D": "Fiscalizar o cumprimento da legislação trabalhista e previdenciária nas fazendas e empresas do agronegócio.",
+            "E": "Executar diretamente programas de reforma agrária e o assentamento de famílias trabalhadoras sem terra."
           },
           "gabarito": "B",
           "comentario": "O Censo Agropecuário é a principal pesquisa estatística sobre a estrutura agrária brasileira, investigando a produção, o pessoal ocupado, a tecnologia utilizada e as características dos estabelecimentos agropecuários.",
@@ -1977,11 +1977,11 @@
           "ano": "",
           "enunciado": "2. Para garantir a capilaridade nacional e executar as operações de coleta de dados em todos os municípios brasileiros, o IBGE descentraliza sua atuação por meio de:",
           "alternativas": {
-            "A": "Secretarias Municipais de Estatística subordinadas diretamente aos prefeitos.",
-            "B": "Cartórios de Registro Civil credenciados pelo Tribunal Superior Eleitoral.",
-            "C": "Superintendências Estaduais (SES) nas capitais e Agências de Coleta distribuídas estrategicamente no interior dos estados.",
-            "D": "Delegacias Regionais do Trabalho vinculadas ao Ministério do Trabalho e Emprego.",
-            "E": "Consórcios intermunicipais privados contratados por licitação anual."
+            "A": "Secretarias Municipais de Estatística subordinadas administrativamente às prefeituras de cada município.",
+            "B": "Cartórios de Registro Civil credenciados mediante convênio direto com o Tribunal Superior Eleitoral.",
+            "C": "Superintendências Estaduais nas capitais e Agências de Coleta distribuídas no interior dos estados.",
+            "D": "Delegacias Regionais do Trabalho vinculadas à estrutura administrativa do Ministério do Trabalho.",
+            "E": "Consórcios intermunicipais privados contratados periodicamente por meio de licitação pública anual."
           },
           "gabarito": "C",
           "comentario": "O IBGE possui uma rede nacional capilarizada composta por 27 Superintendências Estaduais (uma em cada unidade da federação) e centenas de Agências do IBGE no interior, além dos Postos de Coleta instalados durante os censos.",
@@ -1998,11 +1998,11 @@
           "ano": "",
           "enunciado": "7. No Censo Agropecuário, a 'condição legal do produtor em relação às terras' distingue o Arrendatário do Parceiro. Qual é a diferença técnica entre essas duas categorias?",
           "alternativas": {
-            "A": "O arrendatário explora terras públicas sem autorização; o parceiro possui escritura definitiva registrada.",
-            "B": "O arrendatário trabalha exclusivamente na pecuária; o parceiro atua apenas na agricultura.",
-            "C": "O arrendatário paga uma quantia fixa (em dinheiro ou equivalente em produtos) pelo uso da terra; o parceiro divide os frutos da produção conforme proporção acordada com o proprietário.",
-            "D": "O arrendatário utiliza a terra gratuitamente por empréstimo; o parceiro paga imposto territorial rural.",
-            "E": "Não há diferença operacional, ambos são registrados sob o código de proprietário."
+            "A": "O arrendatário explora terras públicas sem autorização formal; o parceiro possui escritura definitiva registrada em cartório.",
+            "B": "O arrendatário dedica-se exclusivamente às atividades de pecuária extensiva; o parceiro atua apenas em lavouras temporárias.",
+            "C": "O arrendatário paga quantia fixa (dinheiro ou produtos) pela terra; o parceiro divide a produção com o proprietário.",
+            "D": "O arrendatário ocupa a terra gratuitamente por empréstimo familiar; o parceiro assume o pagamento do imposto territorial rural.",
+            "E": "Não existe diferença operacional no questionário, pois ambos os produtores são classificados sob o código de proprietário."
           },
           "gabarito": "C",
           "comentario": "No arrendamento, o produtor paga um valor fixo pré-estabelecido pelo aluguel da terra, assumindo integralmente o risco do negócio. Na parceria, o produtor e o proprietário partilham a produção obtida e os riscos conforme percentual combinado.",
@@ -2019,11 +2019,11 @@
           "ano": "",
           "enunciado": "8. Quando um produtor rural explora um estabelecimento agropecuário que lhe foi cedido gratuitamente por um familiar ou terceiro, sem pagamento de aluguel nem divisão de colheita, sua condição legal em relação às terras é classificada pelo IBGE como:",
           "alternativas": {
-            "A": "Comodatário (ou cessionário gratuito).",
-            "B": "Arrendatário.",
-            "C": "Ocupante irregular.",
-            "D": "Parceiro meeiro.",
-            "E": "Assentado sem titulação."
+            "A": "Comodatário (cessionário gratuito).",
+            "B": "Arrendatário de terras de terceiros.",
+            "C": "Ocupante sem título de propriedade.",
+            "D": "Parceiro meeiro ou produtor parceiro.",
+            "E": "Assentado sem titulação definitiva."
           },
           "gabarito": "A",
           "comentario": "Comodatário é o produtor que recebe a terra por empréstimo gratuito (comodato), mediante consentimento do proprietário ou detentor, sem ônus de pagamento de arrendamento ou partilha de produção.",
@@ -2061,11 +2061,11 @@
           "ano": "",
           "enunciado": "11. No Censo Agropecuário, há uma distinção fundamental entre 'Data de Referência' e 'Ano Agrícola (Período de Referência)'. Assinale a alternativa que apresenta corretamente o que é investigado em cada marco temporal.",
           "alternativas": {
-            "A": "Na Data de Referência investiga-se o total de grãos colhidos no ano; no Ano Agrícola investiga-se o saldo em caixa no dia da visita.",
-            "B": "Ambos os conceitos referem-se exclusivamente ao mês de janeiro do ano de aplicação do questionário.",
-            "C": "Na Data de Referência levantam-se apenas as despesas com energia elétrica; no Ano Agrícola registra-se o CPF do produtor.",
-            "D": "O Ano Agrícola aplica-se apenas a fazendas com mais de 500 hectares; a Data de Referência aplica-se aos pequenos sítios.",
-            "E": "Na Data de Referência captam-se os estoques naquele dia exato (efetivo de rebanhos, máquinas e área do estabelecimento); no Ano Agrícola captam-se os fluxos ao longo de 12 meses (produção obtida, receitas e despesas)."
+            "A": "Na Data de Referência investiga-se o total de grãos colhidos no período anual; no Ano Agrícola registra-se o saldo financeiro existente no dia da entrevista.",
+            "B": "Ambos os marcos temporais abrangem exclusivamente o mês de janeiro do ano de coleta, diferindo apenas quanto ao porte econômico do estabelecimento.",
+            "C": "Na Data de Referência levantam-se as despesas mensais com energia e insumos; no Ano Agrícola confirmam-se os documentos pessoais e o CPF do produtor.",
+            "D": "O Ano Agrícola restringe-se às propriedades rurais com área superior a 500 hectares; a Data de Referência aplica-se unicamente aos pequenos sítios familiares.",
+            "E": "Na Data de Referência captam-se estoques do dia (rebanhos, máquinas e área); no Ano Agrícola, fluxos de 12 meses (produção, receitas e despesas)."
           },
           "gabarito": "E",
           "comentario": "Variáveis de estoque (número de cabeças de gado, tratores existentes, área total) são fotografadas na Data de Referência. Variáveis de fluxo (toneladas colhidas, leite produzido, vendas e custos) referem-se ao período de 12 meses do Ano Agrícola.",
@@ -2082,11 +2082,11 @@
           "ano": "",
           "enunciado": "12. Um produtor rural administra duas parcelas de terra separadas fisicamente por uma estrada municipal dentro do mesmo município, utilizando os mesmos tratores, a mesma mão de obra e contabilidade única. Para o Censo Agropecuário, essas duas parcelas constituem:",
           "alternativas": {
-            "A": "Dois estabelecimentos agropecuários obrigatoriamente distintos por não terem divisas contínuas.",
-            "B": "Um domicílio particular rural e uma unidade comercial.",
-            "C": "Um único estabelecimento agropecuário, pois situam-se no mesmo município e estão sob administração técnica e econômica única.",
-            "D": "Dois estabelecimentos que devem ser recenseados por recenseadores de municípios vizinhos.",
-            "E": "Apenas uma área de preservação ambiental não recenseável."
+            "A": "Dois estabelecimentos agropecuários obrigatoriamente distintos, por não apresentarem divisas físicas contínuas.",
+            "B": "Um domicílio particular rural na área de residência e uma unidade comercial autônoma na outra parcela.",
+            "C": "Um único estabelecimento agropecuário, por ficarem no mesmo município sob gestão técnica e econômica única.",
+            "D": "Dois estabelecimentos independentes que devem ser atribuídos a recenseadores de municípios limítrofes.",
+            "E": "Uma área contínua de preservação ambiental não recenseável, por ser atravessada por estrada municipal."
           },
           "gabarito": "C",
           "comentario": "Mesmo que não sejam contíguas fisicamente, duas ou mais parcelas situadas no mesmo município formam um único estabelecimento agropecuário quando exploradas conjuntamente sob uma mesma administração e com os mesmos recursos.",
@@ -2103,11 +2103,11 @@
           "ano": "",
           "enunciado": "14. Ao utilizar o mapa digital no DMC em áreas periféricas ou rurais com baixa densidade de arruamento, qual recurso cartográfico permite ao recenseador identificar telhados e construções ocultas antes mesmo de chegar perto delas?",
           "alternativas": {
-            "A": "A tabela de logradouros em ordem alfabética simples.",
-            "B": "O gráfico de barras de rendimento médio do setor.",
-            "C": "A lista de contatos telefônicos da prefeitura local.",
-            "D": "A camada de imagem de satélite (ortofoto) sobreposta aos limites vetoriais do setor censitário.",
-            "E": "O histórico de mensagens SMS recebidas pelo chip do aparelho."
+            "A": "A tabela de logradouros rurais organizada em ordem alfabética simples no aplicativo.",
+            "B": "O gráfico estatístico de barras com o rendimento médio dos moradores daquele setor.",
+            "C": "A lista de contatos telefônicos das secretarias e órgãos da prefeitura municipal.",
+            "D": "A camada de imagem de satélite (ortofoto) sobreposta aos limites vetoriais do setor.",
+            "E": "O histórico consolidado de mensagens de texto recebidas pelo chip do equipamento."
           },
           "gabarito": "D",
           "comentario": "A sobreposição da base vetorial (polígono do setor e ruas) sobre imagens de satélite/ortofotos de alta resolução permite visualizar edificações isoladas, trilhas e acessos em campo.",
@@ -2124,11 +2124,11 @@
           "ano": "",
           "enunciado": "16. Durante o deslocamento próximo à borda do setor censitário, o recenseador acompanha o marcador de sua posição GPS em tempo real na tela do mapa digital do DMC. Qual é o objetivo técnico desse monitoramento?",
           "alternativas": {
-            "A": "Compartilhar sua localização em tempo real em redes sociais.",
-            "B": "Calcular a distância até o restaurante mais próximo para o horário de almoço.",
-            "C": "Evitar ultrapassar os limites do seu polígono de trabalho, prevenindo a invasão de setor vizinho e a duplicidade de coleta.",
-            "D": "Desativar o receptor GPS sempre que se aproximar de uma avenida movimentada.",
-            "E": "Alterar manualmente as coordenadas dos marcos geodésicos do município."
+            "A": "Compartilhar sua localização geográfica em tempo real nos aplicativos de mensagens e redes sociais.",
+            "B": "Calcular automaticamente a rota rodoviária mais curta até estabelecimentos de alimentação próximos.",
+            "C": "Evitar ultrapassar os limites do polígono de trabalho, prevenindo invasão de setor e dupla coleta.",
+            "D": "Desativar o receptor de satélite sempre que o deslocamento se aproximar de uma rodovia movimentada.",
+            "E": "Atualizar manualmente no aplicativo as coordenadas oficiais dos marcos geodésicos de todo o município."
           },
           "gabarito": "C",
           "comentario": "Visualizar o cursor de posição em tempo real dentro do polígono do setor garante que o recenseador permaneça estritamente dentro de sua área delimitada, evitando invasões de setores adjacentes.",
@@ -2145,11 +2145,11 @@
           "ano": "",
           "enunciado": "17. Em setores censitários rurais extensos, onde as divisas do polígono não seguem ruas pavimentadas, quais elementos representados no mapa digital do DMC servem como referência segura de orientação territorial?",
           "alternativas": {
-            "A": "Feições naturais e estruturais, como cursos d'água (rios e córregos), estradas vicinais, linhas férreas e divisores de relevo.",
-            "B": "Apenas o número das caixas postais dos Correios na sede do município.",
-            "C": "As cercas móveis de arame utilizadas para rotação semanal de pasto.",
-            "D": "A direção do vento predominante indicada no boletim meteorológico.",
-            "E": "Os limites aproximados estimados pelos moradores locais sem consulta ao mapa."
+            "A": "Feições naturais e estruturais, como cursos d'água, estradas vicinais, ferrovias e divisores de relevo.",
+            "B": "A numeração oficial das caixas postais mantidas pela agência dos Correios na sede do município.",
+            "C": "As cercas móveis de arame farpado utilizadas pelos produtores na rotação semanal das pastagens.",
+            "D": "A direção predominante dos ventos regionais informada diariamente no boletim meteorológico local.",
+            "E": "Os limites aproximados informados verbalmente pelos moradores vizinhos sem consulta à base cartográfica."
           },
           "gabarito": "A",
           "comentario": "Os mapas rurais do DMC destacam feições geográficas permanentes (hidrografia, estradas vicinais, ferrovias, pontes e relevo) que materializam no terreno os limites traçados para o setor.",
@@ -2166,11 +2166,11 @@
           "ano": "",
           "enunciado": "18. Ao percorrer o setor censitário, o recenseador constata a existência de uma rua recém-aberta em um loteamento novo que ainda não aparece desenhada na camada vetorial do mapa digital do DMC. Qual procedimento deve ser executado?",
           "alternativas": {
-            "A": "Ignorar todos os domicílios da rua nova por não constarem no desenho original do mapa.",
-            "B": "Aguardar o próximo Censo Decenal para que a rua seja incluída na cartografia.",
-            "C": "Cadastrar os domicílios da rua nova dentro da quadra do bairro vizinho.",
-            "D": "Desinstalar o mapa digital e trabalhar apenas com anotações em papel.",
-            "E": "Incluir o novo logradouro e seus respectivos endereços no DMC, capturando as coordenadas geográficas de cada unidade e comunicando a alteração ao ACS."
+            "A": "Desconsiderar todos os domicílios da rua recém-aberta por não constarem no traçado vetorial original do mapa.",
+            "B": "Aguardar a realização do próximo Censo Decenal para que a nova via seja incorporada à base cartográfica oficial.",
+            "C": "Cadastrar os domicílios da rua nova dentro da face de quadra mais próxima pertencente ao bairro ou setor vizinho.",
+            "D": "Desativar o módulo de mapas digitais no DMC e conduzir o registro dos novos endereços apenas em formulário de papel.",
+            "E": "Incluir o logradouro e os endereços no DMC, capturar as coordenadas de cada unidade e comunicar o fato ao ACS."
           },
           "gabarito": "E",
           "comentario": "A base territorial é atualizada em campo. Logradouros novos dentro dos limites do setor devem ser cadastrados no DMC com georreferenciamento preciso de suas unidades e reportados à supervisão.",
@@ -2267,11 +2267,11 @@
           "ano": "2026",
           "enunciado": "No que diz respeito à concepção, abrangência e impactos do 12º Censo Agropecuário, Florestal e Aquícola, assinale a alternativa correta.",
           "alternativas": {
-            "A": "A concepção da pesquisa desconsidera parâmetros internacionais, seguindo apenas normas internas criadas para o território brasileiro.",
-            "B": "A abrangência dos resultados limita-se aos limites políticos dos estados, não permitindo agregações por biomas ou terras indígenas.",
-            "C": "As informações coletadas servem exclusivamente para o cálculo do preço de alimentos nos supermercados urbanos.",
-            "D": "A pesquisa segue apenas diretrizes do Programa Nacional de Fortalecimento da Agricultura Familiar (Pronaf), dispensando recomendações da ONU.",
-            "E": "A pesquisa considera recomendações da FAO e gera dados que possibilitam avaliar políticas públicas como o Pronaf, além de agregações por recortes como biomas e unidades de conservação."
+            "A": "A concepção da pesquisa desconsidera parâmetros estatísticos internacionais, adotando unicamente normas internas exclusivas do Brasil.",
+            "B": "A abrangência territorial dos resultados limita-se às divisas dos estados, inviabilizando agregações por biomas ou terras indígenas.",
+            "C": "As informações coletadas em campo destinam-se exclusivamente ao cálculo do índice de preços de alimentos nos supermercados urbanos.",
+            "D": "A operação segue apenas diretrizes do Programa Nacional de Fortalecimento da Agricultura Familiar, dispensando recomendações da ONU.",
+            "E": "A pesquisa adota recomendações da FAO, subsidia políticas como o Pronaf e permite recortes por biomas e unidades de conservação."
           },
           "gabarito": "E",
           "comentario": "A alternativa E está correta: a pesquisa leva em conta as recomendações da Estratégia Global para o Aprimoramento das Estatísticas Agropecuárias e do Programa Mundial de Censos Agropecuários da FAO, permite agregações por recortes territoriais (Unidades de Conservação, Terras Indígenas, Territórios Quilombolas oficialmente delimitados, Biomas, Projetos de Assentamentos) e possibilita avaliar políticas públicas como o Pronaf. A e D contradizem a adoção de recomendações da FAO. B restringe indevidamente a abrangência. C reduz de forma incorreta o impacto das informações censitárias. Apostila, cap. O 12º Censo Agropecuário, Florestal e Aquícola, p. 10.",
@@ -2387,11 +2387,11 @@
           "ano": "2026",
           "enunciado": "Subordinado ao Assistente Operacional Regional (AOR), o Agente Censitário Regional (ACR) desempenha funções essenciais de coordenação no âmbito do Posto Censitário. Assinale a alternativa que apresenta atribuições próprias do ACR.",
           "alternativas": {
-            "A": "Realizar a coleta presencial diária em todos os setores rurais do município e prestar suporte de informática ao AOR.",
-            "B": "Coordenar os Analistas Censitários Estaduais no CEQ e definir o orçamento das Superintendências Estaduais.",
-            "C": "Gerenciar o trabalho dos ACSs, acompanhar a produtividade da equipe de coleta, solucionar pendências da Supervisão de Qualidade e, junto com o AOR, organizar e ministrar o treinamento dos ACSs.",
-            "D": "Substituir o Recenseador em todas as entrevistas agendadas pelos produtores e gerenciar exclusivamente a folha de pagamento do posto.",
-            "E": "Supervisionar a qualidade dos dados em âmbito nacional e orientar diretamente o trabalho do Centro Nacional de Qualidade (CNQ)."
+            "A": "Realizar a coleta presencial diária em todos os setores rurais sob jurisdição do município e prestar suporte técnico de informática diretamente ao AOR.",
+            "B": "Coordenar os Analistas Censitários Estaduais lotados no CEQ e definir a dotação orçamentária anual destinada às Superintendências Estaduais do IBGE.",
+            "C": "Gerir os ACSs, acompanhar a produtividade da coleta, sanar pendências da Qualidade e, com o AOR, organizar e ministrar o treinamento dos ACSs.",
+            "D": "Substituir o Recenseador nas entrevistas agendadas pelos produtores rurais e administrar exclusivamente o fechamento da folha de pagamento do posto.",
+            "E": "Supervisionar a consistência estatística dos dados em âmbito nacional e orientar diretamente as atividades técnicas do Centro Nacional de Qualidade."
           },
           "gabarito": "C",
           "comentario": "A alternativa C está correta: o ACR é subordinado ao AOR, gerencia o trabalho dos ACSs, acompanha a produtividade de toda a equipe de coleta, a cobertura territorial e os prazos, soluciona pendências da Supervisão de Qualidade e, juntamente com o AOR, organiza e ministra o treinamento dos ACSs. A mistura funções do Recenseador e do ACI. B e E atribuem competências do CEQ/CNQ. D distorce o papel gerencial do ACR. Apostila, cap. Estrutura Organizacional Censitária, p. 15-16.",
@@ -2407,11 +2407,11 @@
           "ano": "2026",
           "enunciado": "A função do Agente Censitário Supervisor (ACS) serve de elo entre aqueles que coletam as informações e aqueles que gerenciam o Posto Censitário. Entre as atribuições do ACS previstas na apostila, inclui-se",
           "alternativas": {
-            "A": "gerir e responder alertas no Sistema de Indicadores de Desempenho (SIGC) e gerenciar as solicitações do Centro Estadual de Qualidade (CEQ).",
-            "B": "coordenar as atividades dos Agentes Censitários de Qualidade (ACQ) lotados na Sede do IBGE.",
-            "C": "prestar exclusivamente apoio de tecnologia da informação ao Assistente Operacional Regional (AOR).",
-            "D": "alterar os limites dos setores censitários sempre que o Recenseador relatar dificuldade de acesso.",
-            "E": "elaborar as leis municipais de criação de distritos e atualizar a malha político-administrativa do estado."
+            "A": "gerir alertas no Sistema de Indicadores de Desempenho (SIGC) e atender demandas do Centro Estadual de Qualidade (CEQ).",
+            "B": "coordenar tecnicamente as atividades operacionais dos Agentes Censitários de Qualidade (ACQ) lotados na Sede do IBGE.",
+            "C": "prestar exclusivamente suporte técnico de tecnologia da informação ao Assistente Operacional Regional (AOR) no posto.",
+            "D": "alterar diretamente os limites dos setores censitários sempre que o Recenseador relatar dificuldade de acesso em campo.",
+            "E": "elaborar projetos de leis municipais de criação de distritos e atualizar a malha político-administrativa do estado."
           },
           "gabarito": "A",
           "comentario": "A alternativa A está correta: entre as atribuições listadas para o ACS estão realizar treinamentos, apoiar técnica e operacionalmente os Recenseadores, analisar relatórios de produção, gerir e responder alertas no Sistema de Indicadores de Desempenho (SIGC), monitorar a cobertura e o cronograma, gerenciar as solicitações do CEQ e executar diferentes tipos de coleta conforme solicitado pelo IBGE. B refere-se ao Analista Censitário Nacional. C refere-se ao ACI. D e E não são atribuições do ACS. Apostila, cap. Estrutura Organizacional Censitária, p. 17.",
@@ -2427,11 +2427,11 @@
           "ano": "2026",
           "enunciado": "Durante a rotina de trabalho em campo, um produtor rural informa ao Recenseador que não poderá responder ao questionário naquele momento, pois está em meio à ordenha, mas se dispõe a recebê-lo no dia seguinte às 14h. Considerando as atribuições do Recenseador, a conduta adequada é",
           "alternativas": {
-            "A": "encerrar a visita e excluir o estabelecimento da lista prévia por recusa do informante.",
-            "B": "preencher o questionário por estimativa visual a partir da porteira, evitando o retorno ao local.",
-            "C": "encaminhar imediatamente o caso ao ACA para que o setor administrativo realize a entrevista por telefone.",
-            "D": "deixar o DMC com o produtor para que ele mesmo preencha as respostas e devolva o aparelho no Posto Censitário.",
-            "E": "agendar a entrevista conforme solicitado pelo informante e gerenciar sua realização, zelando pelo DMC e pela confidencialidade dos dados."
+            "A": "encerrar definitivamente a visita de campo e excluir o estabelecimento da lista prévia por recusa formal do informante.",
+            "B": "preencher o questionário por estimativa visual a partir da porteira do imóvel, evitando novo deslocamento até o local.",
+            "C": "encaminhar imediatamente a ocorrência ao ACA para que a equipe administrativa do posto efetue a entrevista por telefone.",
+            "D": "entregar o DMC em confiança ao produtor para que ele preencha as respostas e devolva o aparelho no Posto Censitário.",
+            "E": "agendar a entrevista conforme solicitado e gerir sua realização, zelando pelo DMC e pela confidencialidade."
           },
           "gabarito": "E",
           "comentario": "A alternativa E está correta: entre as atribuições expressas do Recenseador está agendar entrevistas, se solicitado pelo informante, e gerenciar sua realização, além de zelar pela integridade do DMC e pela confidencialidade das informações coletadas. A está errada porque pedir reagendamento não é recusa nem autoriza exclusão. B contraria a coleta presencial com entrevista. C atribui coleta ao ACA. D viola o dever de zelar pela integridade do DMC e o procedimento de coleta. Apostila, cap. Estrutura Organizacional Censitária, p. 18.",
@@ -2447,11 +2447,11 @@
           "ano": "2026",
           "enunciado": "Após transmitir questionários coletados durante a semana, um Recenseador é convocado a comparecer ao Posto Censitário, onde seu supervisor aponta inconsistências em dados de dois estabelecimentos. De acordo com as orientações sobre o funcionamento do Posto Censitário e as responsabilidades da equipe, é correto afirmar que",
           "alternativas": {
-            "A": "o Recenseador deve comparecer ao Posto Censitário sempre que requisitado e, caso a supervisão indique necessidade de corrigir algum dado coletado, deverá retornar a campo.",
-            "B": "o Recenseador pode recusar o retorno a campo, cabendo ao supervisor corrigir os dados diretamente no sistema sem nova visita.",
-            "C": "apenas o Recenseador pode apoiar tarefas administrativas do posto, sendo proibido aos agentes censitários ministrar treinamentos.",
-            "D": "o comparecimento ao Posto Censitário ocorre somente no primeiro e no último dia de contrato do Recenseador.",
-            "E": "qualquer erro identificado pela supervisão implica a transferência imediata do setor para o Centro Estadual de Qualidade (CEQ)."
+            "A": "o Recenseador deve comparecer ao Posto sempre que requisitado e retornar a campo caso a supervisão indique correção de dados.",
+            "B": "o Recenseador pode recusar o retorno a campo, cabendo ao supervisor retificar os dados diretamente no sistema sem nova visita.",
+            "C": "somente o Recenseador pode apoiar rotinas administrativas do posto, ficando vedado aos agentes censitários ministrar treinamentos.",
+            "D": "o comparecimento presencial ao Posto Censitário ocorre apenas no primeiro e no último dia do contrato temporário do Recenseador.",
+            "E": "qualquer inconsistência identificada pela supervisão determina a transferência imediata do setor ao Centro Estadual de Qualidade."
           },
           "gabarito": "A",
           "comentario": "A alternativa A está correta: a apostila estabelece que, sempre que requisitado, o Recenseador deverá comparecer ao Posto Censitário para que o supervisor avalie seu trabalho e corrija possíveis falhas; caso a supervisão indique necessidade de corrigir algum dado coletado, o Recenseador deverá retornar a campo. B e D contrariam diretamente essa regra. C inverte a orientação da p. 15, segundo a qual todo agente censitário deverá ministrar treinamentos sempre que necessário e apoiar nas demais tarefas administrativas. E não tem respaldo na apostila. Apostila, cap. Estrutura Organizacional Censitária, p. 15 e 19.",
@@ -2487,11 +2487,11 @@
           "ano": "2026",
           "enunciado": "No conjunto de instrumentos disponibilizados ao Recenseador, o Mapa do Setor Censitário e o Descritivo do Setor atuam de forma complementar. Em relação a esses dois instrumentos, assinale a alternativa correta.",
           "alternativas": {
-            "A": "O Mapa do Setor Censitário apresenta apenas o polígono em branco, sem retratar elementos que facilitem o reconhecimento em campo.",
-            "B": "O Mapa do Setor Censitário é a representação gráfica da área a ser recenseada e, em seu verso, consta a descrição dos seus limites, que corresponde ao Descritivo do Setor.",
-            "C": "O Descritivo do Setor substitui integralmente o mapa, dispensando a representação gráfica em setores rurais.",
-            "D": "O Descritivo do Setor é fixado na parede do posto de coleta e traz a visão geral de todos os municípios da Superintendência Estadual.",
-            "E": "O Mapa do Setor Censitário serve apenas para uso do AOR no planejamento administrativo, não sendo entregue ao Recenseador."
+            "A": "O Mapa do Setor Censitário exibe apenas o polígono em branco, sem representar elementos gráficos que auxiliem o reconhecimento em campo.",
+            "B": "O Mapa do Setor Censitário é a representação gráfica da área de coleta e traz, no verso, a descrição dos limites (Descritivo do Setor).",
+            "C": "O Descritivo do Setor substitui integralmente o mapa impresso, dispensando qualquer representação gráfica da área nos setores rurais.",
+            "D": "O Descritivo do Setor permanece fixado na parede do posto de coleta e apresenta a visão geral de todos os municípios da Superintendência.",
+            "E": "O Mapa do Setor Censitário destina-se exclusivamente ao planejamento administrativo do AOR, não sendo disponibilizado ao Recenseador."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: o Mapa do Setor Censitário é uma representação gráfica da área geográfica a ser recenseada (retratando elementos que facilitam o reconhecimento em campo) e em seu verso consta a descrição dos seus limites; o Descritivo do Setor é o texto com informações que definem todo o contorno do setor. A erra ao dizer que não retrata elementos de reconhecimento. C erra ao dizer que um dispensa o outro. D confunde com o MME. E está errada porque o mapa é entregue ao Recenseador. Apostila, cap. Instrumentos de trabalho, p. 20.",
@@ -2507,11 +2507,11 @@
           "ano": "2026",
           "enunciado": "No Dispositivo Móvel de Coleta (DMC), o Recenseador tem acesso à Lista de Endereços, também chamada de lista prévia. Sobre a composição dessa lista e os procedimentos de atualização em campo, assinale a alternativa correta.",
           "alternativas": {
-            "A": "É formada apenas por cadastros fornecidos pelas prefeituras locais, cabendo ao Recenseador visitar somente os endereços já listados.",
-            "B": "É composta por endereços trabalhados em pesquisas anteriores e enriquecida por registros administrativos, devendo o Recenseador confirmar os existentes, incluir novos encontrados e excluir os não encontrados.",
-            "C": "Contém todos os estabelecimentos comerciais, escolas e residências do município, não podendo sofrer inclusões durante o percurso.",
-            "D": "Reúne exclusivamente propriedades com mais de 50 hectares, devendo as áreas menores ser ignoradas na atualização.",
-            "E": "É preenchida apenas após o término da coleta pelo ACS, com base nas anotações em papel feitas pelo Recenseador."
+            "A": "É formada exclusivamente por cadastros imobiliários fornecidos pelas prefeituras, cabendo ao Recenseador visitar somente os imóveis listados.",
+            "B": "Traz endereços de pesquisas anteriores e registros administrativos, cabendo confirmar os existentes, incluir novos e excluir não encontrados.",
+            "C": "Contém todos os estabelecimentos comerciais, escolas e residências do município, sendo bloqueada para novas inclusões durante o percurso.",
+            "D": "Agrupa exclusivamente propriedades rurais com área superior a 50 hectares, devendo as propriedades menores ser ignoradas na atualização.",
+            "E": "É montada apenas após o encerramento da coleta pelo ACS, a partir das anotações manuais em papel entregues pelo Recenseador no posto."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: a Lista de Endereços (lista prévia) é composta por endereços de estabelecimentos agropecuários trabalhados no setor em pesquisas anteriores, enriquecida por informações de registros administrativos. Em campo, o Recenseador deve visitar todos os estabelecimentos (mesmo os ausentes na lista) e atualizar a relação: confirmar os que continuam presentes, incluir novos encontrados e excluir os não encontrados. A erra sobre a origem e sobre visitar apenas os listados. C, D e E contrariam o escopo agropecuário e o papel do Recenseador. Apostila, cap. Instrumentos de trabalho, p. 21.",
@@ -2527,11 +2527,11 @@
           "ano": "2026",
           "enunciado": "O Questionário eletrônico carregado no DMC é o instrumento destinado ao registro das informações sobre os estabelecimentos agropecuários. De acordo com a apostila, estão entre os quesitos abordados nesse questionário:",
           "alternativas": {
-            "A": "identificação e características do estabelecimento, do produtor ou administradora e da produção, área do estabelecimento e distribuição do uso das terras.",
-            "B": "escolaridade de todos os vizinhos do setor, valor venal de imóveis urbanos e histórico eleitoral do produtor.",
-            "C": "somente o nome completo do produtor, o número do CPF e a distância até a capital do estado.",
-            "D": "exclusivamente a área total do estabelecimento e o número de residências existentes nos setores vizinhos.",
-            "E": "relatórios contábeis de indústrias urbanas, faturamento de lojas locais e censo escolar do distrito."
+            "A": "identificação do estabelecimento, do produtor ou administradora e da produção, área total e uso das terras.",
+            "B": "escolaridade de todos os moradores vizinhos do setor, valor venal de imóveis urbanos e histórico eleitoral.",
+            "C": "unicamente o nome completo do produtor rural, o número do cadastro de CPF e a distância à capital estadual.",
+            "D": "exclusivamente a área total declarada do estabelecimento e o quantitativo de residências nos setores vizinhos.",
+            "E": "relatórios contábeis de indústrias urbanas, faturamento anual do comércio local e censo escolar do distrito."
           },
           "gabarito": "A",
           "comentario": "A alternativa A está correta e lista exatamente os grupos de quesitos citados na apostila: identificação, localização e características do estabelecimento; identificação e características do produtor ou administradora; identificação e características da produção; área do estabelecimento; e distribuição do uso das terras, entre outros. B, C, D e E trazem informações alheias ao Censo Agropecuário ou incompletas de forma restritiva. Apostila, cap. Instrumentos de trabalho, p. 21-22.",
@@ -2547,11 +2547,11 @@
           "ano": "2026",
           "enunciado": "Além dos mapas e do DMC, o Recenseador conta com o Manual do Recenseador. Sobre a finalidade e os momentos de utilização desse instrumento, assinale a alternativa correta.",
           "alternativas": {
-            "A": "Destina-se exclusivamente à fase de treinamento presencial, devendo ser devolvido ao posto antes do início da coleta em campo.",
-            "B": "Serve apenas para orientar o trabalho dos Analistas Censitários Nacionais na elaboração dos questionários.",
-            "C": "Substitui o acompanhamento do ACS, dispensando o Recenseador de reportar dúvidas operacionais à supervisão.",
-            "D": "Reúne orientações para compreender conceitos, aplicar procedimentos e utilizar sistemas, sendo usado no treinamento e como fonte de consulta no planejamento e na execução em campo.",
-            "E": "Contém unicamente o texto descritivo do perímetro de cada setor censitário do município."
+            "A": "Destina-se exclusivamente à etapa de treinamento presencial inicial, devendo ser devolvido ao posto antes do início da coleta.",
+            "B": "Serve unicamente para orientar o trabalho técnico dos Analistas Censitários Nacionais na formulação eletrônica dos questionários.",
+            "C": "Substitui o acompanhamento diário exercido pelo ACS, dispensando o Recenseador de reportar dúvidas operacionais à supervisão.",
+            "D": "Reúne orientações sobre conceitos, procedimentos e sistemas, servindo ao treinamento e à consulta no planejamento e em campo.",
+            "E": "Contém unicamente o texto descritivo completo do perímetro geográfico de cada setor censitário pertencente ao município."
           },
           "gabarito": "D",
           "comentario": "A alternativa D está correta: o Manual do Recenseador reúne as orientações necessárias para compreender conceitos, aplicar procedimentos e utilizar os sistemas relevantes para a coleta, sendo utilizado durante o treinamento e também como fonte de consulta para o planejamento e a execução das atividades em campo. A restringe indevidamente o uso ao treinamento. B indica público errado. C ignora que o Recenseador deve sempre se reportar ao ACS em caso de dúvidas. E confunde o Manual com o Descritivo do Setor. Apostila, cap. Instrumentos de trabalho, p. 22.",
@@ -2567,11 +2567,11 @@
           "ano": "2026",
           "enunciado": "Sobre o setor censitário e o Mapa do Setor Censitário digital disponível no DMC, assinale a alternativa correta.",
           "alternativas": {
-            "A": "O setor censitário é a maior unidade territorial definida pelo IBGE, coincidindo sempre com a área total de um distrito.",
-            "B": "No Censo Agropecuário, o setor censitário é a menor área geográfica definida pelo IBGE, prioritariamente em áreas rurais, e seu mapa digital no DMC exibe imagem de satélite com os limites destacados em cor adequada.",
-            "C": "O Mapa do Setor Censitário digital apresenta apenas a área interna do setor, ocultando completamente as áreas ao seu redor.",
-            "D": "O DMC é um aparelho de rádio transmissor sem tela, utilizado apenas para comunicação por voz com o Posto Censitário.",
-            "E": "A garantia de que o setor censitário seja totalmente percorrido é responsabilidade exclusiva do AOR, sem participação do Recenseador."
+            "A": "O setor censitário corresponde à maior unidade territorial definida pelo IBGE, coincidindo obrigatoriamente com a área integral de um distrito.",
+            "B": "É a menor área geográfica do IBGE, prioritariamente rural no Censo Agro, cujo mapa digital no DMC exibe imagem de satélite e limites destacados.",
+            "C": "O Mapa do Setor Censitário digital exibe somente o polígono interno da área de trabalho, ocultando completamente as áreas de entorno no aparelho.",
+            "D": "O DMC funciona como aparelho de rádio transmissor sem visor gráfico, empregado apenas para comunicação por voz com a equipe do Posto Censitário.",
+            "E": "A garantia de que o setor censitário seja integralmente percorrido em campo é atribuição exclusiva do AOR, sem responsabilidade do Recenseador."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: o setor censitário é a menor área geográfica definida pelo IBGE e constitui a unidade territorial de coleta do Censo Agropecuário, prioritariamente em áreas rurais; no DMC (um tablet), o Mapa do Setor Censitário digital é exibido por meio de imagem obtida por satélites, apresentando a área do setor e as áreas ao seu redor, com os limites do setor destacados em cor adequada. A erra ao dizer que é a maior unidade. C erra porque o mapa digital mostra também as áreas ao redor. D erra a definição de DMC. E erra porque observar os limites e garantir o percurso total é responsabilidade do Recenseador, com ajuda do ACS. Apostila, cap. Instrumentos de trabalho, p. 20-21.",
@@ -2607,11 +2607,11 @@
           "ano": "2026",
           "enunciado": "Durante o reconhecimento de um setor rural, um Recenseador observa um símbolo desconhecido no mapa do setor e precisa também estimar rapidamente a distância entre duas fazendas usando a escala gráfica impressa. Segundo as orientações de navegação em campo, ele deve",
           "alternativas": {
-            "A": "deduzir o significado do símbolo pela cor predominante na imagem e calcular a distância apenas após caminhar o trajeto.",
-            "B": "consultar sempre a legenda antes de interpretar qualquer símbolo e, para estimativa rápida na escala gráfica, medir a distância com os dedos (polegar e indicador) na escala e transferi-la ao trecho desejado.",
-            "C": "ignorar símbolos que não estejam no centro do setor e utilizar a escala gráfica apenas em áreas urbanas.",
-            "D": "consultar o Descritivo do Setor para decifrar as cores da legenda e multiplicar a distância em dedos por 50.000.",
-            "E": "substituir o mapa em papel exclusivamente pelo GPS do DMC, pois a legenda não se aplica a mapas rurais."
+            "A": "deduzir o significado do símbolo pela cor predominante na imagem de satélite e medir a distância somente após percorrer o trajeto.",
+            "B": "consultar a legenda antes de interpretar símbolos e estimar distâncias medindo a escala com polegar e indicador e transferindo ao mapa.",
+            "C": "desconsiderar símbolos situados fora do centro geométrico do setor e utilizar a escala gráfica impressa apenas nos setores urbanos.",
+            "D": "consultar o Descritivo do Setor para identificar as cores dos símbolos e multiplicar a medida tomada com os dedos pelo fator 50.000.",
+            "E": "substituir integralmente o mapa impresso pelo receptor GPS do DMC, pois a legenda cartográfica não se aplica aos mapas de setores rurais."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: a apostila orienta expressamente que nunca se deve interpretar um símbolo no mapa sem antes consultar a legenda, e apresenta como forma rápida de usar a escala gráfica medir a distância com os dedos (polegar e indicador) diretamente na escala e transferir essa mesma medida para o trecho que se deseja medir. A, C, D e E contrariam essas orientações práticas. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 23-25.",
@@ -2667,11 +2667,11 @@
           "ano": "2026",
           "enunciado": "Na descrição do perímetro de setores censitários rurais, além de corpos hídricos, rodovias, estradas, ferrovias e caminhos secundários, o Recenseador pode encontrar limites definidos por \"linhas secas\". Sobre esse tipo de delimitador e a conduta diante de dificuldades na identificação do limite em campo, assinale a alternativa correta.",
           "alternativas": {
-            "A": "Linhas secas são leitos de rios temporários que secaram durante a estiagem, podendo o Recenseador ajustar o perímetro do setor para o rio mais próximo.",
-            "B": "Linhas secas são estradas vicinais sem pavimentação que podem ser redefinidas pelo Recenseador caso não constem na imagem de satélite.",
-            "C": "Linhas secas são cercas elétricas construídas entre fazendas, sendo facultativo ao Recenseador respeitá-las durante a coleta.",
-            "D": "Linhas secas são linhas imaginárias utilizadas apenas em setores urbanos de alta densidade, nunca ocorrendo em setores rurais.",
-            "E": "Linhas secas são retas que definem um limite sem estarem materializadas no terreno; havendo inconsistência ou dificuldade para identificar o limite, o Recenseador deve comunicar imediatamente à supervisão, não podendo alterar o perímetro em hipótese alguma."
+            "A": "Linhas secas são leitos de rios intermitentes que secaram na estiagem, podendo o Recenseador ajustar o perímetro do setor até o curso d'água mais próximo.",
+            "B": "Linhas secas são estradas vicinais sem pavimentação que podem ser redefinidas pelo Recenseador em campo sempre que não aparecerem na imagem de satélite.",
+            "C": "Linhas secas são cercas elétricas erguidas entre propriedades vizinhas, ficando a critério do Recenseador respeitá-las ou não durante a coleta de dados.",
+            "D": "Linhas secas são linhas imaginárias empregadas apenas na delimitação de setores urbanos de alta densidade, nunca sendo utilizadas nos setores rurais.",
+            "E": "Linhas secas são retas que definem limites sem materialização no terreno; havendo dúvida, deve-se acionar a supervisão, sendo vedado alterar o perímetro."
           },
           "gabarito": "E",
           "comentario": "A alternativa E está correta: linhas secas são retas que definem um limite sem estarem materializadas no terreno (conectando pontos visíveis ou representando distância fixa a partir de um elemento visível, como uma faixa de 10 km ao norte de um rio). Diante de inconsistências ou dificuldades na identificação de limites, o Recenseador deve comunicar imediatamente à supervisão e não pode alterar o perímetro do setor em hipótese alguma. A, B, C e D definem incorretamente linha seca ou admitem alteração indevida do perímetro. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 29-30.",
