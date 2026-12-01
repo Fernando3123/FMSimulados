@@ -6,38 +6,46 @@
 <title>Simulados — Banco de Questões</title>
 <style>
   :root{
-    --paper:#E9EDF1;
-    --paper-alt:#DEE4E9;
+    --paper:#F4F6FA;
+    --paper-alt:#E9EEF5;
     --card:#FFFFFF;
-    --ink:#16233A;
-    --ink-soft:#4A5A73;
-    --line:#C7CED6;
-    --gold:#B4863A;
-    --gold-dark:#8F6A2C;
-    --green:#2F6F4E;
-    --green-bg:#E4F0EA;
-    --red:#B23A2E;
-    --red-bg:#F6E5E3;
-    --radius:4px;
-    --btn-bg:var(--ink);
+    --ink:#0F172A;
+    --ink-soft:#475569;
+    --line:#DCE3EC;
+    --gold:#2563EB;
+    --gold-dark:#1D4ED8;
+    --accent-soft:#EFF6FF;
+    --green:#15803D;
+    --green-bg:#DCFCE7;
+    --red:#B91C1C;
+    --red-bg:#FEE2E2;
+    --amber-bg:#FEF3C7;
+    --amber:#92400E;
+    --radius:10px;
+    --shadow:0 1px 3px rgba(15,23,42,0.06), 0 4px 12px rgba(15,23,42,0.03);
+    --btn-bg:var(--gold);
     --btn-text:#FFFFFF;
-    --btn-hover:#233252;
+    --btn-hover:var(--gold-dark);
   }
   body.tema-escuro{
-    --paper:#151B26;
-    --paper-alt:#1E2633;
-    --card:#1C2431;
-    --ink:#E7EBF2;
-    --ink-soft:#93A1B8;
-    --line:#303C4E;
-    --gold:#D9A354;
-    --gold-dark:#E7B876;
-    --green:#5BC793;
-    --green-bg:#1E3A2C;
-    --red:#E08072;
-    --red-bg:#3B2422;
+    --paper:#0F172A;
+    --paper-alt:#1E293B;
+    --card:#162032;
+    --ink:#F1F5F9;
+    --ink-soft:#94A3B8;
+    --line:#2B394E;
+    --gold:#60A5FA;
+    --gold-dark:#3B82F6;
+    --accent-soft:#1E3A5F;
+    --green:#4ADE80;
+    --green-bg:#143322;
+    --red:#F87171;
+    --red-bg:#3B1D1D;
+    --amber-bg:#3B2E12;
+    --amber:#FCD34D;
+    --shadow:0 2px 8px rgba(0,0,0,0.28);
     --btn-bg:var(--gold);
-    --btn-text:#151B26;
+    --btn-text:#0F172A;
     --btn-hover:var(--gold-dark);
   }
   body.modo-zen #sidebar, body.modo-zen .tabs, body.modo-zen .btn-zen-hide {
@@ -54,9 +62,10 @@
     line-height:1.5;
     min-height:100vh;
   }
-  h1,h2,h3{
-    font-family:Georgia,"Times New Roman",serif;
-    font-weight:600;
+  h1,h2,h3,h4{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-weight:700;
+    letter-spacing:-0.015em;
     color:var(--ink);
     margin:0 0 .4em 0;
   }
@@ -89,16 +98,20 @@
 
   /* MAIN */
   #main{ flex:1; padding:28px 36px; max-width:960px; margin:0 auto; }
-  .tabs{ display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:22px; flex-wrap:wrap; }
+  .tabs{
+    display:inline-flex; gap:4px; background:var(--paper-alt); padding:4px;
+    border-radius:12px; margin-bottom:22px; flex-wrap:wrap; border:1px solid var(--line);
+  }
   .tab{
-    padding:9px 14px; cursor:pointer; color:var(--ink-soft); font-size:14px;
-    border-bottom:2px solid transparent; margin-bottom:-1px;
+    padding:8px 14px; cursor:pointer; color:var(--ink-soft); font-size:13.5px;
+    border-radius:8px; transition:all .15s ease; font-weight:500;
   }
   .tab:hover{ color:var(--ink); }
-  .tab.active{ color:var(--ink); border-bottom-color:var(--gold); font-weight:600; }
+  .tab.active{ color:var(--ink); background:var(--card); font-weight:600; box-shadow:0 1px 3px rgba(15,23,42,0.08); }
   .card{
     background:var(--card); border:1px solid var(--line);
-    border-radius:var(--radius); padding:20px; margin-bottom:16px;
+    border-radius:var(--radius); padding:22px; margin-bottom:16px;
+    box-shadow:var(--shadow);
   }
   label{ display:block; font-size:13px; color:var(--ink-soft); margin-bottom:5px; }
   input[type=text], input[type=number], textarea, select{
@@ -152,17 +165,35 @@
   .prova-questao .enunciado{ margin-bottom:12px; font-size:15px; white-space:pre-line; }
   
   .alt-opcao{
-    display:flex; align-items:flex-start; gap:10px; padding:9px 12px;
-    border-radius:var(--radius); border:1px solid var(--line); margin-bottom:6px;
-    cursor:pointer; user-select:none; transition:all 0.1s ease;
+    display:flex; align-items:flex-start; gap:12px; padding:11px 14px;
+    border-radius:var(--radius); border:1px solid var(--line); margin-bottom:8px;
+    cursor:pointer; user-select:none; transition:all 0.12s ease; background:var(--card);
   }
-  .alt-opcao:hover{ background:var(--paper); }
-  .alt-opcao.selecionada{ border-color:var(--gold); background:#F7EEDD; color:#16233A; font-weight:500; }
-  body.tema-escuro .alt-opcao.selecionada{ background:#3A3022; color:var(--ink); }
+  .alt-opcao:hover{ background:var(--paper); border-color:var(--gold); }
+  .alt-opcao.selecionada{ border-color:var(--gold); background:var(--accent-soft); color:var(--ink); font-weight:500; }
+  body.tema-escuro .alt-opcao.selecionada{ background:var(--accent-soft); color:var(--ink); }
   .alt-opcao.correta{ border-color:var(--green); background:var(--green-bg); color:var(--green); }
   .alt-opcao.incorreta{ border-color:var(--red); background:var(--red-bg); color:var(--red); }
   .alt-opcao.descartada{ opacity:0.35; text-decoration:line-through; background:transparent !important; }
-  .alt-letra{ font-family:ui-monospace,monospace; font-weight:600; flex-shrink:0; width:18px; }
+  .alt-letra{
+    font-family:ui-monospace,monospace; font-weight:700; flex-shrink:0;
+    width:26px; height:26px; border-radius:50%; background:var(--paper-alt);
+    color:var(--ink); display:flex; align-items:center; justify-content:center; font-size:12.5px;
+  }
+  .alt-opcao.selecionada .alt-letra{ background:var(--gold); color:#fff; }
+  .alt-opcao.correta .alt-letra{ background:var(--green); color:#fff; }
+  .alt-opcao.incorreta .alt-letra{ background:var(--red); color:#fff; }
+
+  .prova-progresso-wrap{ margin-bottom:14px; }
+  .prova-progresso-bar{ height:6px; background:var(--paper-alt); border-radius:99px; overflow:hidden; margin-top:6px; }
+  .prova-progresso-fill{ height:100%; background:var(--gold); transition:width .2s ease; border-radius:99px; }
+
+  .aula-bloco{ padding:14px 16px; border-radius:var(--radius); margin:14px 0; border-left:4px solid var(--gold); background:var(--accent-soft); }
+  .aula-bloco h4{ margin:0 0 6px 0; font-size:14px; text-transform:uppercase; letter-spacing:.03em; }
+  .aula-bloco.erros{ border-left-color:var(--red); background:var(--red-bg); }
+  .aula-bloco.erros ul{ margin:6px 0 0 18px; padding:0; }
+  .aula-bloco.dica{ border-left-color:#D97706; background:var(--amber-bg); color:var(--amber); }
+  .aula-bloco.dica h4{ color:var(--amber); }
   
   /* PAINEL DE NAVEGAÇÃO DE QUESTÕES */
   .grid-navegacao{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; background:var(--paper-alt); padding:10px; border-radius:var(--radius); }
@@ -239,11 +270,12 @@
     }
     .btn-menu-mobile{ display:inline-flex; align-items:center; justify-content:center; }
     .btn-fechar-menu{ display:inline-block; }
-    #main{ padding:14px 12px; max-width:100%; width:100%; }
-    #main h1{ font-size:20px; margin:0; }
-    .tabs{ flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; gap:2px; margin-bottom:14px; scrollbar-width:none; }
+    #main{ padding:12px; max-width:100%; width:100%; }
+    .mobile-topbar{ position:sticky; top:0; z-index:50; background:var(--paper); padding:8px 0; margin-bottom:6px; }
+    #main h1{ font-size:19px; margin:0; }
+    .tabs{ display:flex; width:100%; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; gap:4px; margin-bottom:14px; scrollbar-width:none; }
     .tabs::-webkit-scrollbar{ display:none; }
-    .tab{ padding:10px 12px; white-space:nowrap; flex-shrink:0; font-size:14px; }
+    .tab{ padding:8px 12px; white-space:nowrap; flex-shrink:0; font-size:13.5px; }
     .card{ padding:14px; }
     .row{ flex-direction:column; gap:10px; }
     .questao-cabecalho{ flex-direction:column; gap:8px; }
@@ -575,11 +607,11 @@ function renderMain(){
   }
 
   const tabs = [
-    ['banco','Banco de questões'],
-    ['montar','Montar simulado'],
-    ['historico','Histórico'],
-    ['estudar','Estudar'],
-    ['estatisticas','Estatísticas']
+    ['banco','📚 Banco de questões'],
+    ['montar','🎯 Montar simulado'],
+    ['historico','🕒 Histórico'],
+    ['estudar','📖 Estudar'],
+    ['estatisticas','📊 Estatísticas']
   ];
   let tabsHtml = tabs.map(([id,label]) => `
     <div class="tab ${ui.subtela === id ? 'active' : ''}" data-acao="ir-para" data-subtela="${id}">${label}</div>
@@ -596,7 +628,7 @@ function renderMain(){
 
   return `
     <div id="main">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
+      <div class="mobile-topbar" style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
         <div style="display:flex; align-items:center; gap:10px; min-width:0;">
           <button class="btn secundario btn-menu-mobile" data-acao="abrir-menu-mobile" aria-label="Abrir menu">☰</button>
           <h1>${escapeHtml(db.projetoAtual)}</h1>
@@ -1181,10 +1213,17 @@ function renderProva(p){
       </div>
     </div>`;
 
+  const respondidasCount = Object.keys(st.respostas || {}).length;
+  const pctProgresso = total > 0 ? Math.round((respondidasCount / total) * 100) : 0;
+
   return `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <span class="muted" id="cronometro-display" style="font-family:ui-monospace,monospace;font-weight:600;">Tempo: 00:00:00</span>
-      <button class="btn secundario" style="font-size:12px;" data-acao="toggle-marcar-duvida" data-qid="${q.id}">${marcada ? '★ Marked for Review' : '☆ Marcar p/ Revisar'}</button>
+    <div class="prova-progresso-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="muted" id="cronometro-display" style="font-family:ui-monospace,monospace;font-weight:600;">⏱ Tempo: 00:00:00</span>
+        <span class="muted">${respondidasCount} de ${total} respondida(s) (${pctProgresso}%)</span>
+        <button class="btn secundario" style="font-size:12px;" data-acao="toggle-marcar-duvida" data-qid="${q.id}">${marcada ? '★ Marcada p/ Revisar' : '☆ Marcar p/ Revisar'}</button>
+      </div>
+      <div class="prova-progresso-bar"><div class="prova-progresso-fill" style="width:${pctProgresso}%;"></div></div>
     </div>
     ${gridNav}
     <div class="prova-questao">
@@ -1468,12 +1507,12 @@ function renderAulaAssunto(p, item){
   let corpo;
   if(aula){
     const erros = Array.isArray(aula.errosComuns) && aula.errosComuns.length
-      ? `<h4>Erros comuns</h4><ul>${aula.errosComuns.map(e => `<li>${formatarTextoAula(e)}</li>`).join('')}</ul>` : '';
+      ? `<div class="aula-bloco erros"><h4>⚠️ Erros comuns</h4><ul>${aula.errosComuns.map(e => `<li>${formatarTextoAula(e)}</li>`).join('')}</ul></div>` : '';
     corpo = `
-      <h4>Conceito</h4><p>${formatarTextoAula(aula.conceito || '')}</p>
-      ${aula.exemplo ? `<h4>Exemplo resolvido</h4><p>${formatarTextoAula(aula.exemplo)}</p>` : ''}
+      <div style="margin:12px 0;"><h4 style="margin-bottom:6px;">📘 Conceito</h4><p style="margin:0;">${formatarTextoAula(aula.conceito || '')}</p></div>
+      ${aula.exemplo ? `<div class="aula-bloco"><h4>✏️ Exemplo resolvido</h4><p style="margin:0;">${formatarTextoAula(aula.exemplo)}</p></div>` : ''}
       ${erros}
-      ${aula.dica ? `<h4>Dica de prova</h4><p>${formatarTextoAula(aula.dica)}</p>` : ''}`;
+      ${aula.dica ? `<div class="aula-bloco dica"><h4>💡 Dica de prova</h4><p style="margin:0;">${formatarTextoAula(aula.dica)}</p></div>` : ''}`;
   } else {
     corpo = `<p class="muted">A aula deste assunto ainda não foi publicada. Enquanto isso, você pode treinar com as questões abaixo.</p>`;
   }
