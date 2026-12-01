@@ -2707,11 +2707,11 @@
           "ano": "2026",
           "enunciado": "No Descritivo do Setor de uma área rural da Região Norte, constam dois registros importantes: no campo \"Estruturas territoriais não setorizadas\", aparece o nome de um pequeno aglomerado rural; no campo \"Acessibilidade e Observações\", consta \"RESTRIÇÃO DE ACESSO: ACESSO FLUVIAL A PARTIR DO POLO BASE\". Com base na apostila, como o Recenseador deve proceder em relação a esses dois registros?",
           "alternativas": {
-            "A": "Deve deixar de recensear o aglomerado rural, pois estruturas não setorizadas são excluídas da coleta, e alugar embarcação por conta própria sem avisar o posto.",
-            "B": "Deve recensear o aglomerado rural apenas se ele possuir mais de 50 domicílios, dispensando planejamento logístico para o trajeto fluvial.",
-            "C": "Deve recensear normalmente a estrutura territorial não setorizada, com atenção especial ao acesso e à abordagem, e realizar planejamento logístico prévio junto à supervisão devido à restrição de acesso fluvial.",
-            "D": "Deve solicitar a criação imediata de um novo setor censitário para o aglomerado rural antes de iniciar qualquer entrevista.",
-            "E": "Deve realizar a entrevista dos moradores do aglomerado rural por telefone, evitando o deslocamento fluvial."
+            "A": "Deve deixar de recensear o aglomerado rural, pois estruturas não setorizadas ficam excluídas da coleta, e contratar embarcação por conta própria.",
+            "B": "Deve recensear o aglomerado rural apenas se ele ultrapassar 50 domicílios ocupados, dispensando o planejamento logístico prévio para o trajeto fluvial.",
+            "C": "Deve recensear a estrutura não setorizada, com atenção ao acesso e à abordagem, e planejar previamente a logística fluvial junto à supervisão.",
+            "D": "Deve paralisar o percurso do setor e solicitar ao posto a criação imediata de um novo setor censitário para o aglomerado antes de iniciar entrevistas.",
+            "E": "Deve realizar as entrevistas dos moradores do aglomerado rural exclusivamente por telefone, evitando o deslocamento por via fluvial a partir do polo."
           },
           "gabarito": "C",
           "comentario": "A alternativa C está correta: estruturas territoriais não setorizadas (agrupamentos humanos que não possuem a quantidade mínima de domicílios para formar um setor destacado) devem ser recenseadas normalmente dentro do setor, exigindo atenção especial quanto ao acesso e à abordagem. Já informações de restrição de acesso (como acesso fluvial com uso de embarcação e maior tempo de deslocamento) registradas em \"Acessibilidade e Observações\" exigem planejamento logístico prévio junto à supervisão. A, B, D e E contrariam essas orientações. Apostila, cap. Orientações de navegação para o trabalho em campo, p. 31.",
@@ -3687,11 +3687,11 @@
           "ano": "2026",
           "enunciado": "Sobre a organização dos municípios brasileiros na divisão político-administrativa apresentada pelo IBGE para o 12º Censo Agropecuário, assinale a alternativa correta.",
           "alternativas": {
-            "A": "São unidades subordinadas administrativamente aos distritos, sendo criados por decretos federais do Poder Executivo.",
-            "B": "Totalizam 5.569 unidades federativas autônomas de caráter local que dividem integralmente os estados, criados, incorporados, fundidos ou desmembrados por lei estadual.",
-            "C": "Totalizam 10.744 unidades territoriais sem autonomia administrativa, utilizadas apenas para fins de planejamento estatístico.",
-            "D": "Dividem apenas a área urbana dos estados, ficando as áreas rurais diretamente sob gestão da União.",
-            "E": "São criados exclusivamente por lei municipal, sendo atualmente 645 em todo o território nacional."
+            "A": "São unidades subordinadas administrativamente aos distritos locais, sendo criados, incorporados ou extintos por decretos federais do Executivo.",
+            "B": "Totalizam 5.569 unidades autônomas locais que dividem integralmente os estados, criados, incorporados, fundidos ou desmembrados por lei estadual.",
+            "C": "Totalizam 10.744 unidades territoriais desprovidas de autonomia administrativa, instituídas exclusivamente para fins de planejamento estatístico.",
+            "D": "Dividem exclusivamente as áreas urbanas dos estados brasileiros, permanecendo todas as áreas rurais diretamente sob gestão administrativa da União.",
+            "E": "São instituídos exclusivamente por legislação municipal específica, somando atualmente cerca de 645 unidades autônomas em todo o território nacional."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: os municípios são unidades federativas autônomas de caráter local que dividem integralmente os estados em áreas menores, criados, incorporados, fundidos ou desmembrados por lei estadual, totalizando 5.569 municípios brasileiros. A inverte a relação com os distritos e erra o instrumento legal. C confunde o número de municípios com o de distritos (10.744) e atribui ausência de autonomia. D erra porque os municípios dividem integralmente os estados (áreas urbanas e rurais). E confunde com subdistritos (645) e com a lei de criação dos distritos. Apostila, cap. Divisão político-administrativa do Brasil, p. 32-33.",
@@ -3707,11 +3707,11 @@
           "ano": "2026",
           "enunciado": "Ao estudar a divisão político-administrativa do Brasil para orientar a coleta censitária, um Recenseador precisa diferenciar corretamente Estados, Distrito Federal e Distritos. Com base na apostila, é correto afirmar que os distritos",
           "alternativas": {
-            "A": "possuem autonomia administrativa própria e são criados por lei federal.",
-            "B": "existem apenas nos municípios das capitais estaduais, não ocorrendo em cidades do interior.",
-            "C": "dividem integralmente os municípios em áreas menores, são criados por legislação municipal e não possuem autonomia administrativa.",
-            "D": "correspondem às unidades federativas autônomas de maior abrangência territorial no país.",
-            "E": "são sempre em número mínimo de dois por município, não existindo municípios de distrito único."
+            "A": "possuem autonomia política e administrativa própria, sendo criados ou desmembrados por meio de lei federal específica.",
+            "B": "existem exclusivamente nos municípios das capitais estaduais, não sendo instituídos na divisão das cidades do interior.",
+            "C": "dividem integralmente os municípios em áreas menores, são criados por lei municipal e não têm autonomia administrativa.",
+            "D": "correspondem às unidades federativas autônomas de maior abrangência territorial dentro da divisão política brasileira.",
+            "E": "são obrigatoriamente instituídos em número mínimo de dois por município, inexistindo municípios formados por distrito único."
           },
           "gabarito": "C",
           "comentario": "A alternativa C está correta: os distritos dividem integralmente os municípios em áreas menores, são criados por legislação municipal para organizar a administração e o planejamento do território e não possuem autonomia administrativa, pois estão subordinados ao governo municipal. A erra sobre autonomia e lei criadora. B confunde distritos com a regra geral de subdistritos. D descreve os Estados. E está errada porque há municípios que possuem apenas um distrito (distrito único). Apostila, cap. Divisão político-administrativa do Brasil, p. 32.",
@@ -3727,11 +3727,11 @@
           "ano": "2026",
           "enunciado": "Em relação aos subdistritos na divisão político-administrativa do Brasil, assinale a alternativa correta.",
           "alternativas": {
-            "A": "Todos os 5.569 municípios brasileiros são obrigatoriamente subdivididos em pelo menos dois subdistritos.",
-            "B": "São unidades criadas exclusivamente em áreas rurais de baixa densidade para facilitar a coleta do Censo Agropecuário.",
-            "C": "Existem aproximadamente 10.744 subdistritos no país, todos dotados de autonomia política.",
-            "D": "Geralmente são estabelecidos apenas nas grandes cidades para subdividir distritos de grande população ou extensão, existindo aproximadamente 645 subdistritos no Brasil.",
-            "E": "Substituem os setores censitários nos municípios com mais de um milhão de habitantes."
+            "A": "Todos os 5.569 municípios brasileiros são obrigatoriamente subdivididos por lei municipal em pelo menos dois subdistritos.",
+            "B": "São unidades instituídas exclusivamente em áreas rurais de baixa densidade para facilitar a coleta do Censo Agropecuário.",
+            "C": "Existem aproximadamente 10.744 subdistritos distribuídos pelo país, todos eles dotados de autonomia política e financeira.",
+            "D": "Em geral existem só nas grandes cidades, subdividindo distritos extensos ou populosos, somando cerca de 645 no Brasil.",
+            "E": "Substituem formalmente a divisão em setores censitários nos municípios brasileiros com mais de um milhão de habitantes."
           },
           "gabarito": "D",
           "comentario": "A alternativa D está correta: os subdistritos geralmente são estabelecidos apenas nas grandes cidades para subdividir distritos de grande população ou extensão, existindo aproximadamente 645 subdistritos no Brasil, e a maior parte dos municípios brasileiros não possui subdistritos. A erra ao dizer que todos os municípios possuem subdistritos. B erra ao associá-los a áreas rurais de baixa densidade. C confunde a quantidade com a de distritos (10.744). E erra porque os subdistritos não substituem os setores censitários. Apostila, cap. Divisão político-administrativa do Brasil, p. 33.",
@@ -3827,11 +3827,11 @@
           "ano": "2026",
           "enunciado": "Para fins de classificação dos setores censitários, o IBGE utiliza dois códigos distintos: \"situação\" e \"tipo\". Sobre a diferença entre esses dois códigos, assinale a alternativa correta.",
           "alternativas": {
-            "A": "A situação indica o número de estabelecimentos agropecuários do setor, enquanto o tipo indica o nome do distrito.",
-            "B": "A situação está associada à classificação entre urbanos e rurais segundo as formas de ocupação do espaço geográfico, enquanto o tipo refere-se a características específicas do território, como restrições de acesso ou procedimentos diferenciados em campo.",
-            "C": "A situação aplica-se somente a áreas urbanas, enquanto o tipo aplica-se exclusivamente a áreas rurais de ocupação dispersa.",
-            "D": "O tipo define se o setor é urbano ou rural, enquanto a situação indica se há presença de povos tradicionais.",
-            "E": "Ambos os códigos são utilizados apenas para classificar grandes porções de água interiores ou costeiras."
+            "A": "A situação informa o total estimado de estabelecimentos agropecuários cadastrados no setor, enquanto o tipo identifica o nome oficial do distrito.",
+            "B": "A situação classifica setores urbanos ou rurais pela ocupação do espaço; o tipo indica particularidades, como restrição de acesso ou abordagem.",
+            "C": "A situação aplica-se apenas à classificação de áreas urbanas consolidadas, enquanto o tipo aplica-se exclusivamente às áreas rurais dispersas.",
+            "D": "O tipo define se o setor censitário é urbano ou rural segundo a prefeitura, enquanto a situação aponta a existência de comunidades tradicionais.",
+            "E": "Ambos os códigos são utilizados exclusivamente na cartografia censitária para diferenciar grandes porções de água interiores ou costeiras."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: a situação associa-se à classificação dos setores entre urbanos e rurais, segundo suas formas de ocupação do espaço geográfico; o tipo associa-se a características específicas do território, considerando eventuais restrições de acesso e/ou procedimentos diferenciados em campo. A, C, D e E invertem ou distorcem os conceitos. Apostila, cap. Estruturas Territoriais, p. 35.",
@@ -3867,11 +3867,11 @@
           "ano": "2026",
           "enunciado": "Considere uma aglomeração composta por conjuntos habitacionais e condomínios residenciais que se encontra localizada a 2,5 quilômetros de distância da franja da cidade. De acordo com o quadro de classificações de situações dos setores censitários da apostila, essa aglomeração deve ser classificada como",
           "alternativas": {
-            "A": "Aglomerado rural, pois está distante mais de 1 km da cidade.",
-            "B": "Área rural (excluindo aglomerados), em razão do afastamento do centro urbano.",
-            "C": "Núcleo urbano, pois, mesmo superando 1 km de distância das cidades e vilas, apresenta características urbanas como conjuntos habitacionais e condomínios.",
-            "D": "Setor com Baixo Patamar Domiciliar, por se tratar de expansão recente fora da franja urbana.",
-            "E": "Agrovila, por reunir concentração de domicílios fora da sede municipal."
+            "A": "Aglomerado rural, pois a distância de 2,5 km ultrapassa o limite de 1 km em relação à franja da cidade.",
+            "B": "Área rural (excluindo aglomerados), em razão do afastamento físico em relação ao perímetro do centro urbano.",
+            "C": "Núcleo urbano, pois, mesmo além de 1 km de cidades e vilas, possui conjuntos habitacionais e condomínios.",
+            "D": "Setor com Baixo Patamar Domiciliar, por se tratar de expansão recente localizada fora da franja urbana.",
+            "E": "Agrovila, por reunir concentração de domicílios residenciais em área externa aos limites da sede municipal."
           },
           "gabarito": "C",
           "comentario": "A alternativa C está correta: o Núcleo urbano abrange aglomerações urbanas separadas das cidades e vilas por menos de 1 km ou que, superando essa distância, apresentem características urbanas (loteamentos, conjuntos habitacionais e condomínios). A ignora a exceção expressa dos núcleos urbanos. B refere-se à área rural dispersa. D e E referem-se a tipos de setores, não à situação de núcleo urbano (além de agrovila exigir vínculo a Projeto de Assentamento). Apostila, cap. Estruturas Territoriais, p. 36 e 38.",
@@ -3887,11 +3887,11 @@
           "ano": "2026",
           "enunciado": "Em relação às áreas urbanas de baixa densidade de edificações e aos setores classificados como massa d'água no contexto do 12º Censo Agropecuário, assinale a alternativa correta.",
           "alternativas": {
-            "A": "Áreas urbanas de baixa densidade nunca são trabalhadas no Censo Agropecuário, pois a coleta ocorre exclusivamente em áreas rurais.",
-            "B": "Massas d'água são áreas prioritárias de coleta para o levantamento de toda a pesca marítima do país.",
-            "C": "Setores de área urbana de alta densidade são automaticamente excluídos, mesmo que contenham estabelecimentos agropecuários.",
-            "D": "Áreas urbanas de baixa densidade estão entre os setores mais trabalhados por poderem conter estabelecimentos agropecuários, enquanto massas d'água são grandes porções de água que não são áreas de coleta, mas podem interferir na operação.",
-            "E": "Massas d'água correspondem apenas a açudes artificiais construídos dentro de fazendas de criação de gado."
+            "A": "Áreas urbanas de baixa densidade nunca são incluídas na operação do Censo Agropecuário, pois a coleta restringe-se exclusivamente às áreas rurais do país.",
+            "B": "Massas d'água constituem áreas prioritárias de coleta em campo para o levantamento censitário de toda a atividade de pesca marítima e fluvial brasileira.",
+            "C": "Setores classificados como área urbana de alta densidade são automaticamente excluídos da operação, ainda que possuam estabelecimentos agropecuários.",
+            "D": "Áreas urbanas de baixa densidade são muito trabalhadas por abrigarem estabelecimentos; massas d'água não são de coleta, mas podem interferir na operação.",
+            "E": "Massas d'água correspondem unicamente a açudes, tanques e reservatórios artificiais construídos no interior de fazendas voltadas à criação de gado."
           },
           "gabarito": "D",
           "comentario": "A alternativa D está correta: a apostila aponta áreas urbanas de baixa densidade de edificações entre os setores mais trabalhados (pois podem conter estabelecimentos agropecuários) e define massa d'água como grandes porções de água interiores ou costeiras que, embora não sejam áreas de coleta, podem interferir na operação. A e C estão erradas porque estabelecimentos agropecuários podem existir tanto em áreas urbanas de baixa quanto de alta densidade. B e E definem incorretamente massa d'água. Apostila, cap. Estruturas Territoriais, p. 35-36.",
@@ -3947,11 +3947,11 @@
           "ano": "2026",
           "enunciado": "Sobre o tipo de setor censitário \"Convento / Hospital / ILPI / IACA\" e a terminologia atualizada adotada pelas instituições e políticas públicas mencionada na apostila, assinale a alternativa correta.",
           "alternativas": {
-            "A": "Abrange domicílios coletivos com pelo menos 15 habitantes temporários, mantendo oficialmente os termos \"asilo\" e \"orfanato\".",
-            "B": "Inclui estabelecimentos com mais de 30 leitos, sendo ILPI a sigla para Instituto de Lavoura e Pecuária Integrada.",
-            "C": "Compreende conventos, hospitais e instituições de acolhimento com mais de 50 habitantes permanentes residindo há mais de um ano, sendo ILPI (Instituição de Longa Permanência para Idosos) e IACA (Instituição de Acolhimento de Crianças e Adolescentes) os termos que substituíram asilo e orfanato.",
-            "D": "Aplica-se exclusivamente a hospitais públicos rurais com mais de 50 funcionários efetivos.",
-            "E": "Reúne apenas instituições religiosas voltadas à produção agrícola em áreas de assentamento."
+            "A": "Abrange domicílios coletivos com pelo menos 15 moradores temporários, preservando oficialmente na malha censitária os termos antigos asilo e orfanato.",
+            "B": "Inclui estabelecimentos assistenciais com mais de 30 leitos ocupados, sendo ILPI a sigla oficial para Instituto de Lavoura e Pecuária Integrada.",
+            "C": "Abrange locais com mais de 50 moradores permanentes (mais de 1 ano); ILPI (idosos) e IACA (crianças e adolescentes) substituíram asilo e orfanato.",
+            "D": "Aplica-se exclusivamente a hospitais públicos localizados em áreas rurais que possuam quadro funcional superior a 50 servidores efetivos em exercício.",
+            "E": "Reúne exclusivamente instituições religiosas de caráter filantrópico voltadas à produção agrícola familiar em áreas de projetos de assentamento rural."
           },
           "gabarito": "C",
           "comentario": "A alternativa C está correta: o tipo Convento / Hospital / ILPI / IACA refere-se aos domicílios coletivos relacionados ao acolhimento de crianças ou idosos, conventos e hospitais que contenham, cada um, mais de 50 habitantes permanentes residindo há mais de um ano no local; a apostila ressalta que os termos asilo e orfanato foram substituídos por Instituição de Longa Permanência para Idosos (ILPI) e Instituição de Acolhimento de Crianças e Adolescentes (IACA). A, B, D e E erram nos números, nas siglas ou nas definições. Apostila, cap. Estruturas Territoriais, p. 37-38.",
@@ -3987,11 +3987,11 @@
           "ano": "2026",
           "enunciado": "Ao comparar os critérios de definição de \"Agrupamento Indígena\", \"Agrupamento Quilombola\", \"Unidade prisional\" e \"Setor com Baixo Patamar Domiciliar\", assinale a alternativa correta.",
           "alternativas": {
-            "A": "Agrupamento Indígena e Agrupamento Quilombola exigem 15 ou mais indivíduos residentes em uma ou mais moradias contíguas espacialmente e por vínculos familiares ou comunitários.",
-            "B": "Unidade prisional exige no mínimo 15 presos temporários ou permanentes em qualquer estabelecimento penal.",
-            "C": "Setor com Baixo Patamar Domiciliar é aquele que possui exatamente entre 50 e 100 domicílios concentrados.",
-            "D": "Agrupamento Quilombola exige no mínimo 50 domicílios, enquanto Agrupamento Indígena exige no mínimo 15 domicílios.",
-            "E": "Agrupamento Indígena só é reconhecido quando houver mais de 50 habitantes permanentes residindo há mais de um ano."
+            "A": "Agrupamento Indígena e Quilombola exigem 15 ou mais residentes em moradias contíguas, ligados por vínculos familiares ou comunitários.",
+            "B": "Unidade prisional exige no mínimo 15 internos temporários ou permanentes, independentemente do porte ou regime do estabelecimento penal.",
+            "C": "Setor com Baixo Patamar Domiciliar corresponde àquele que reúne exatamente entre 50 e 100 domicílios permanentes concentrados em área rural.",
+            "D": "Agrupamento Quilombola exige no mínimo 50 domicílios ocupados, enquanto Agrupamento Indígena exige no mínimo 15 domicílios na mesma área.",
+            "E": "Agrupamento Indígena somente é classificado como tal quando reunir mais de 50 habitantes permanentes residindo no local há mais de um ano."
           },
           "gabarito": "A",
           "comentario": "A alternativa A está correta: tanto o Agrupamento Indígena quanto o Agrupamento Quilombola são compostos por 15 ou mais indivíduos (indígenas ou autodeclarados quilombolas, respectivamente) residentes em uma ou mais moradias contíguas espacialmente e por vínculos familiares ou comunitários. B erra porque Unidade prisional exige mais de 50 presos permanentes. C erra porque Baixo Patamar Domiciliar abrange baixa quantidade de domicílios ou ausência de domicílios identificados. D e E atribuem limites numéricos incorretos. Apostila, cap. Estruturas Territoriais, p. 37-38.",
@@ -4007,11 +4007,11 @@
           "ano": "2026",
           "enunciado": "De acordo com a definição apresentada na apostila para o 12º Censo Agropecuário, os Povos e Comunidades Tradicionais (PCTs) são caracterizados como grupos",
           "alternativas": {
-            "A": "formados exclusivamente por indígenas e quilombolas que residem em áreas urbanas de baixa densidade.",
-            "B": "culturalmente diferenciados que se reconhecem como tais, com formas próprias de organização social, que ocupam e usam territórios e recursos naturais como condição para sua reprodução cultural, social, religiosa, ancestral e econômica, utilizando conhecimentos e práticas transmitidos pela tradição.",
-            "C": "constituídos apenas por agricultores patronais que utilizam técnicas tradicionais de plantio sem mecanização.",
-            "D": "definidos exclusivamente por ato administrativo das prefeituras municipais, sem relação com o uso de recursos naturais.",
-            "E": "restritos aos extrativistas da Região Norte do Brasil que desenvolvem atividades de coleta vegetal."
+            "A": "formados exclusivamente por populações indígenas e comunidades quilombolas residentes em áreas urbanas de baixa densidade ou em núcleos urbanos isolados.",
+            "B": "culturalmente diferenciados e autorreconhecidos, com organização própria, usando territórios e recursos naturais para sua reprodução com saberes tradicionais.",
+            "C": "constituídos unicamente por produtores rurais patronais que empregam técnicas tradicionais de manejo e cultivo do solo sem o uso de mecanização agrícola.",
+            "D": "definidos exclusivamente por ato administrativo ou decreto das prefeituras municipais, sem vinculação territorial ou relação com o uso de recursos naturais.",
+            "E": "restritos às populações extrativistas localizadas na Região Norte do Brasil que desenvolvem atividades sazonais de coleta vegetal em reservas federais."
           },
           "gabarito": "B",
           "comentario": "A alternativa B reproduz fielmente o conceito de Povos e Comunidades Tradicionais apresentado na apostila. A e E restringem indevidamente a diversidade de PCTs (que inclui povos ciganos, pescadores artesanais, caiçaras, caatingueiros, vazanteiros, pantaneiros, retireiros, morroquianos, fundos e fechos de pasto, entre outros, em todo o país). C e D distorcem completamente o conceito. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 39-40.",
@@ -4027,11 +4027,11 @@
           "ano": "2026",
           "enunciado": "Durante uma entrevista em um estabelecimento agropecuário localizado próximo a uma região de várzea, o produtor declara ao Recenseador que se reconhece simultaneamente como pescador artesanal e vazanteiro. Considerando a orientação da apostila sobre multiplicidade de identidades e autodeclaração, o Recenseador deve",
           "alternativas": {
-            "A": "solicitar que o informante escolha apenas uma identidade, pois o sistema não admite pertencimento a mais de uma comunidade tradicional.",
-            "B": "exigir documento oficial de associação comunitária para comprovar qual das duas identidades é juridicamente válida.",
-            "C": "corrigir a resposta do informante com base na atividade econômica que lhe gera maior renda anual.",
-            "D": "registrar a identificação com base na declaração do próprio informante, reconhecendo a multiplicidade de identidades, sem questionamentos, julgamentos ou tentativas de correção.",
-            "E": "deixar o quesito em branco e encaminhar a decisão de enquadramento étnico ao Agente Censitário Regional."
+            "A": "solicitar ao informante que escolha apenas uma identidade, pois o sistema do DMC não admite o registro simultâneo de mais de uma comunidade.",
+            "B": "exigir documento oficial expedido por associação comunitária ou órgão público para comprovar qual das duas identidades é juridicamente válida.",
+            "C": "ajustar a resposta do produtor no questionário levando em conta apenas a atividade econômica que lhe proporciona maior rendimento bruto anual.",
+            "D": "registrar a autodeclaração do informante, reconhecendo a multiplicidade de identidades, sem questionamentos, julgamentos ou correções.",
+            "E": "deixar o quesito de identificação tradicional sem preenchimento e encaminhar a decisão de enquadramento étnico ao Agente Censitário Regional."
           },
           "gabarito": "D",
           "comentario": "A alternativa D está correta: a apostila destaca que uma mesma pessoa pode se reconhecer como pertencente a mais de uma comunidade tradicional (multiplicidade de identidades) e que o pertencimento étnico é autodeclaratório, devendo ser registrado com base na declaração do próprio informante, sem questionamentos, julgamentos ou tentativas de correção. A, B, C e E violam diretamente o princípio da autodeclaração. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 40.",
@@ -4047,11 +4047,11 @@
           "ano": "2026",
           "enunciado": "Para fins de organização do trabalho censitário, as áreas de Povos e Comunidades Tradicionais são divididas em três categorias. Assinale a alternativa que associa corretamente cada categoria ao que ela inclui.",
           "alternativas": {
-            "A": "Territórios oficialmente reconhecidos pelo Estado Brasileiro incluem Terras Indígenas e Territórios Quilombolas oficialmente delimitados, Unidades de Conservação e parte dos Projetos de Assentamento.",
-            "B": "Agrupamentos identificados pelo IBGE incluem apenas Unidades de Conservação e Projetos de Assentamento.",
-            "C": "Áreas delimitadas para fins da operação censitária incluem exclusivamente Terras Indígenas homologadas pela União.",
-            "D": "Agrupamentos identificados pelo IBGE correspondem às Áreas de Interesse Operacional (AIO) criadas pelas prefeituras.",
-            "E": "Territórios oficialmente reconhecidos pelo Estado Brasileiro englobam apenas as Áreas de Interesse Operacional (AIO) de PCTs."
+            "A": "Territórios oficialmente reconhecidos pelo Estado incluem Terras Indígenas e Quilombolas delimitadas, Unidades de Conservação e parte dos Assentamentos.",
+            "B": "Agrupamentos identificados pelo IBGE em campo incluem exclusivamente as Unidades de Conservação federais e todos os Projetos de Assentamento rural.",
+            "C": "Áreas delimitadas para fins da operação censitária abrangem unicamente as Terras Indígenas já homologadas e registradas pela Administração Federal.",
+            "D": "Agrupamentos identificados pelo IBGE correspondem diretamente às Áreas de Interesse Operacional (AIO) instituídas e delimitadas pelas prefeituras.",
+            "E": "Territórios oficialmente reconhecidos pelo Estado Brasileiro englobam apenas as Áreas de Interesse Operacional (AIO) associadas aos grupos de PCTs."
           },
           "gabarito": "A",
           "comentario": "A alternativa A está correta: conforme o quadro da p. 40, as três categorias são: (1) Territórios oficialmente reconhecidos pelo Estado Brasileiro (Terras Indígenas oficialmente delimitadas, Territórios Quilombolas oficialmente delimitados, Unidades de Conservação e Parte dos Projetos de Assentamento); (2) Agrupamentos identificados pelo IBGE (Agrupamentos Indígenas e Agrupamentos Quilombolas); e (3) Áreas delimitadas para fins da operação censitária (Áreas de Interesse Operacional - AIO de PCTs). B, C, D e E trocam os conteúdos das categorias. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 40.",
@@ -4067,11 +4067,11 @@
           "ano": "2026",
           "enunciado": "Sobre as Áreas de Interesse Operacional (AIOs) utilizadas no 12º Censo Agropecuário, Florestal e Aquícola, assinale a alternativa correta.",
           "alternativas": {
-            "A": "Seguem rigorosamente os mesmos limites geográficos dos setores censitários, nunca podendo ultrapassar o perímetro de um setor.",
-            "B": "São recortes diferenciados, independentes dos setores censitários, que indicam presença efetiva ou potencial de PCTs, podendo ser menores ou maiores que um setor e cobrir até um município inteiro.",
-            "C": "Exigem que o Recenseador ative manualmente no DMC as perguntas específicas de PCTs, pois o aplicativo não carrega essas áreas automaticamente.",
-            "D": "Servem exclusivamente para excluir do Censo Agropecuário os setores habitados por povos e comunidades tradicionais.",
-            "E": "São utilizadas apenas em Terras Indígenas oficialmente delimitadas, não se aplicando a outros grupos tradicionais."
+            "A": "Coincidem rigorosamente com os limites geográficos dos setores censitários, não podendo em hipótese alguma ultrapassar o perímetro de um setor.",
+            "B": "São recortes independentes dos setores que indicam presença efetiva ou potencial de PCTs, podendo ser menores, maiores ou cobrir um município.",
+            "C": "Exigem que o Recenseador habilite manualmente no DMC o bloco de perguntas de PCTs, pois o aplicativo não carrega essas áreas de forma automática.",
+            "D": "Servem exclusivamente para excluir da coleta do Censo Agropecuário os setores rurais habitados por povos indígenas e comunidades tradicionais.",
+            "E": "São empregadas exclusivamente no interior de Terras Indígenas oficialmente homologadas, não sendo aplicáveis a outros grupos tradicionais rurais."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: as AIOs são recortes diferenciados, independentes dos setores censitários, que indicam a presença efetiva ou potencial de PCTs no setor; elas não seguem a setorização do IBGE, podendo ser menores ou maiores que um setor e cobrir até mesmo um município inteiro. A erra ao restringir aos limites do setor. C erra porque, quando o setor pertence total ou parcialmente a uma AIO, a área é automaticamente carregada no mapa digital e as perguntas específicas são automaticamente apresentadas no DMC. D e E distorcem a finalidade das AIOs. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 41.",
@@ -4087,11 +4087,11 @@
           "ano": "2026",
           "enunciado": "Ao iniciar a coleta em um setor rural que pertence parcialmente a uma Área de Interesse Operacional (AIO) de uma comunidade tradicional, o que ocorre no Dispositivo Móvel de Coleta (DMC) do Recenseador?",
           "alternativas": {
-            "A": "O DMC bloqueia a coleta na parte do setor abrangida pela AIO até que o Recenseador transfira o setor para o CNQ.",
-            "B": "A AIO é automaticamente carregada no mapa do setor digital e as entrevistas passam a contar com perguntas específicas automaticamente apresentadas no DMC.",
-            "C": "O questionário padrão é substituído por um formulário em papel, desativando o uso do mapa digital.",
-            "D": "O aplicativo oculta os limites do setor censitário para que o Recenseador percorra toda a extensão do município.",
-            "E": "As coordenadas geográficas dos estabelecimentos dentro da AIO deixam de ser capturadas por razões operacionais."
+            "A": "O DMC bloqueia a coleta na parcela do setor abrangida pela AIO até que o Recenseador transfira formalmente o setor para o CNQ.",
+            "B": "A AIO é carregada automaticamente no mapa digital do setor e o DMC passa a exibir perguntas específicas durante as entrevistas.",
+            "C": "O questionário eletrônico padrão é substituído por um formulário impresso em papel, desativando o uso do mapa digital em campo.",
+            "D": "O aplicativo oculta os limites oficiais do setor censitário para permitir que o Recenseador percorra toda a extensão do município.",
+            "E": "As coordenadas geográficas dos estabelecimentos situados dentro da AIO deixam de ser capturadas por medidas de segurança operativa."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: segundo a apostila, caso o setor censitário pertença total ou parcialmente a uma AIO de algum povo ou comunidade tradicional, essa área será automaticamente carregada no mapa do setor digital e as entrevistas contarão com perguntas específicas que também serão automaticamente apresentadas no DMC. A, C, D e E descrevem comportamentos incorretos. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 41.",
@@ -4148,10 +4148,10 @@
           "enunciado": "No IBGE, o registro dos endereços deve seguir o padrão do Cadastro Nacional de Endereços para Fins Estatísticos (CNEFE), optando prioritariamente pelo endereço formal e, na sua ausência, por referências localmente reconhecidas. Assinale a alternativa que apresenta corretamente os componentes que formam o registro de um endereço segundo esse padrão.",
           "alternativas": {
             "A": "Logradouro, Localidade, CEP, Número e modificador, Complemento, Ponto de referência e Coordenadas geográficas.",
-            "B": "Nome do produtor, CPF, Logradouro, Município, CEP e Área total do estabelecimento.",
-            "C": "Geocódigo do setor, Logradouro, Bairro, Telefone do informante e Ponto de referência.",
-            "D": "Logradouro, Distrito, Subdistrito, Número do lote, Nome da fazenda e Tipo de cultura.",
-            "E": "Localidade, CEP, Nome da família residente, Complemento e Escala do mapa."
+            "B": "Nome completo do produtor, CPF, Logradouro, Município, CEP, Código do distrito e Área total do estabelecimento.",
+            "C": "Geocódigo completo do setor, Logradouro, Bairro, Telefone de contato do informante, CEP e Ponto de referência.",
+            "D": "Logradouro, Distrito, Subdistrito, Número do lote rural, Nome comercial da fazenda e Principal tipo de cultura.",
+            "E": "Localidade, CEP, Nome do responsável pela família residente, Complemento, Código do posto e Escala do mapa."
           },
           "gabarito": "A",
           "comentario": "A alternativa A está correta e lista exatamente os componentes do padrão CNEFE apresentados na apostila: Logradouro, Localidade, CEP, Número e modificador, Complemento, Ponto de referência e Coordenadas geográficas. B, C, D e E incluem dados estranhos ao padrão de endereçamento ou que violam o sigilo (como nome do produtor/família ou CPF). Apostila, cap. Endereço, p. 43.",
@@ -4167,11 +4167,11 @@
           "ano": "2026",
           "enunciado": "Em áreas rurais, o registro correto do componente \"logradouro\" exige atenção às particularidades locais. De acordo com a apostila, sobre o logradouro e sua forma de registro no CNEFE, assinale a alternativa correta.",
           "alternativas": {
-            "A": "Apenas vias pavimentadas com placas oficiais podem ser registradas como logradouro, excluindo estradas de terra e rios.",
-            "B": "Para economizar espaço no DMC, o Recenseador deve sempre abreviar os tipos e termos dos nomes oficiais dos logradouros.",
-            "C": "Pode ser uma estrada, rodovia, travessa, acesso ou até mesmo um rio, devendo ser registrado preferencialmente na forma oficial reconhecida pela prefeitura, sem omissão de termos e sem abreviações, ou pelo nome localmente reconhecido na ausência do oficial.",
-            "D": "Quando o logradouro não tiver nome oficial da prefeitura, o Recenseador deve criar um nome próprio com base no sobrenome do proprietário da fazenda mais próxima.",
-            "E": "Em setores rurais, o campo logradouro deve permanecer sempre em branco, sendo substituído pelo CEP da agência dos Correios."
+            "A": "Somente vias pavimentadas com placas oficiais da prefeitura podem ser registradas como logradouro, excluindo estradas de terra, travessas e rios.",
+            "B": "Para economizar espaço de memória no DMC, o Recenseador deve sempre abreviar os tipos e suprimir termos secundários dos nomes oficiais das vias.",
+            "C": "Inclui estrada, rodovia, travessa, acesso ou rio, registrado pelo nome oficial sem omissões nem abreviações, ou pelo nome reconhecido localmente.",
+            "D": "Na ausência de nome oficial definido pela prefeitura, o Recenseador deve criar um nome provisório usando o sobrenome do proprietário mais próximo.",
+            "E": "Em setores rurais extensos, o campo de logradouro deve permanecer obrigatoriamente em branco, sendo substituído pelo CEP da agência dos Correios."
           },
           "gabarito": "C",
           "comentario": "A alternativa C está correta: o logradouro (área pública de circulação de pessoas, veículos e mercadorias reconhecida pela comunidade) pode ser estrada, rodovia, travessa, acesso ou até mesmo um rio; deve ser registrado preferencialmente segundo a forma oficial reconhecida pela prefeitura, sem omissão de termos e sem abreviações, e, na ausência ou impossibilidade de identificar o nome oficial, utiliza-se prioritariamente o nome localmente reconhecido. A exclui rios e estradas de terra. B recomenda o oposto (proíbe abreviações). D viola o sigilo estatístico e a regra do nome localmente reconhecido. E está incorreta. Apostila, cap. Endereço, p. 43-44.",
@@ -4187,11 +4187,11 @@
           "ano": "2026",
           "enunciado": "No cadastramento de endereços no CNEFE, o componente \"Localidade\" e o componente \"CEP\" possuem regras específicas. Sobre ambos, assinale a alternativa correta.",
           "alternativas": {
-            "A": "A localidade deve ser registrada com expressões genéricas como \"zona rural\" ou \"interior\", e o CEP é um código de seis dígitos mantido pelo IBGE.",
-            "B": "A localidade corresponde nas áreas urbanas ao bairro e nas rurais a povoados, lugarejos, assentamentos ou comunidades quilombolas, evitando-se expressões genéricas; já o CEP é um conjunto numérico de oito dígitos mantido pela ECT.",
-            "C": "O CEP está sempre associado exclusivamente a um município inteiro, nunca podendo corresponder a um único logradouro ou edificação.",
-            "D": "A localidade só deve ser preenchida em áreas urbanas de alta densidade, sendo dispensada em assentamentos e quilombos.",
-            "E": "O Recenseador não deve perguntar o nome da localidade à população local, baseando-se apenas na placa da rodovia mais próxima."
+            "A": "A localidade deve ser preenchida com termos genéricos como \"zona rural\" ou \"interior\", enquanto o CEP é um código de seis dígitos mantido pelo IBGE.",
+            "B": "A localidade é bairro (urbano) ou povoado, assentamento ou quilombo (rural), sem termos genéricos; o CEP tem oito dígitos e é mantido pela ECT.",
+            "C": "O CEP permanece sempre vinculado exclusivamente ao território de um município inteiro, nunca podendo corresponder a um único logradouro ou prédio.",
+            "D": "A localidade deve ser preenchida somente em setores urbanos de alta densidade, sendo dispensada em povoados, projetos de assentamento e quilombos.",
+            "E": "O Recenseador não deve consultar os moradores sobre o nome da localidade, baseando-se exclusivamente na sinalização das placas rodoviárias próximas."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: a localidade indica o nome pelo qual é conhecido o local ou região (nas áreas rurais: povoados, lugarejos, assentamentos, comunidades quilombolas etc.; nas urbanas assemelha-se ao bairro), não se devendo usar expressões genéricas e recomendando-se perguntar à população local; o CEP é mantido pela Empresa Brasileira de Correios e Telégrafos (ECT) e possui oito dígitos. A erra sobre expressões genéricas, quantidade de dígitos e órgão mantenedor. C erra porque em áreas de alta demanda postal o CEP pode estar associado a uma localidade, logradouro, trecho de logradouro ou até a uma única edificação. D e E contrariam as orientações da apostila. Apostila, cap. Endereço, p. 44-45.",
@@ -4247,11 +4247,11 @@
           "ano": "2026",
           "enunciado": "Ao preencher o campo \"Ponto de referência\" de um estabelecimento rural que não possui numeração nem complemento, um Recenseador cogita escrever \"Ao lado da casa do Sr. João da Silva\". De acordo com as normas do IBGE sobre pontos de referência e sigilo estatístico, essa conduta está",
           "alternativas": {
-            "A": "correta, pois identificar o vizinho pelo nome completo facilita a localização em áreas rurais sem numeração.",
-            "B": "correta, desde que o Sr. João da Silva autorize verbalmente o uso de seu nome no ponto de referência.",
-            "C": "incorreta apenas porque o ponto de referência é facultativo em endereços sem número ou complemento.",
-            "D": "incorreta, pois não é permitido identificar pessoas nos componentes dos endereços, uma vez que isso fere o sigilo estatístico que o IBGE tem obrigação legal de preservar; deve-se usar pontos fixos e estáveis de fácil visualização.",
-            "E": "incorreta apenas porque pontos de referência não devem ser precedidos por expressões como \"ao lado de\" ou \"em frente a\"."
+            "A": "correta, pois identificar o proprietário vizinho pelo nome completo facilita a localização exata do imóvel em áreas rurais sem numeração predial.",
+            "B": "correta, desde que o Sr. João da Silva assine termo ou autorize verbalmente o uso de seu nome próprio no campo de ponto de referência do DMC.",
+            "C": "incorreta apenas porque o preenchimento do ponto de referência é facultativo em endereços rurais que não possuam numeração nem complemento.",
+            "D": "incorreta, pois citar nomes de pessoas no endereço fere o sigilo estatístico legal do IBGE, devendo-se usar pontos fixos e de fácil visualização.",
+            "E": "incorreta apenas porque a norma do CNEFE proíbe iniciar pontos de referência com expressões locativas como \"ao lado de\" ou \"em frente a\"."
           },
           "gabarito": "D",
           "comentario": "A alternativa D está correta: a apostila determina de forma categórica que não é permitido identificar pessoas nos componentes dos endereços, pois isso fere o sigilo estatístico que o IBGE tem a obrigação legal de preservar. O ponto de referência deve descrever pontos fixos e estáveis de fácil visualização (como caixa d'água, ponte, igreja, açude), sendo obrigatório quando o endereço não possui número ou complemento. A e B violam o sigilo estatístico. C erra porque o ponto de referência é obrigatório nesses casos. E erra porque expressões de posição relativa (\"ao lado do...\", \"em frente a...\") são normalmente usadas. Apostila, cap. Endereço, p. 46-47.",
@@ -4267,11 +4267,11 @@
           "ano": "2026",
           "enunciado": "No Sistema de Coordenadas Geográficas apresentado na apostila, um ponto de interesse localizado no Brasil aparece registrado com Latitude -22.326 e Longitude -42.669. Sobre os conceitos de latitude, longitude e o significado desses sinais negativos, assinale a alternativa correta.",
           "alternativas": {
-            "A": "A latitude varia de 0º a 180º a partir do meridiano de Greenwich, e o sinal negativo indica posição a leste.",
-            "B": "A latitude é o afastamento em graus da linha do Equador (0º a 90º), indicando o sinal negativo posição ao sul; a longitude é o afastamento do meridiano de Greenwich (0º a 180º), indicando o sinal negativo posição a oeste.",
-            "C": "A longitude é representada pelas linhas horizontais da grade de coordenadas e varia de 0º a 90º Norte ou Sul.",
-            "D": "O sinal negativo na latitude indica posição ao norte da linha do Equador, enquanto o sinal negativo na longitude indica posição a leste de Greenwich.",
-            "E": "Latitude e longitude variam igualmente de 0º a 90º, sendo ambas medidas exclusivamente a partir da linha do Equador."
+            "A": "A latitude varia de 0º a 180º a partir do meridiano de Greenwich, sendo que o sinal negativo indica sempre uma posição a leste desse meridiano.",
+            "B": "A latitude mede o afastamento do Equador (0º a 90º, negativo ao sul); a longitude mede o de Greenwich (0º a 180º, negativo a oeste).",
+            "C": "A longitude é representada pelas linhas horizontais paralelas da grade cartográfica de coordenadas e varia de 0º a 90º para Norte ou para Sul.",
+            "D": "O sinal negativo na latitude representa localização ao norte da linha do Equador, enquanto o sinal negativo na longitude indica posição a leste.",
+            "E": "Latitude e longitude variam igualmente dentro do intervalo de 0º a 90º, sendo ambas medidas exclusivamente em relação à linha do Equador."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: a latitude é o afastamento, medido em graus (0º a 90º), da linha do Equador (linhas horizontais), sendo Norte (+) e Sul (-); a longitude é o afastamento, medido em graus (0º a 180º), do meridiano de Greenwich (linhas verticais), sendo Leste (+) e Oeste (-). No exemplo da apostila, Latitude -22.326 indica sul do Equador e Longitude -42.669 indica oeste de Greenwich. A, C, D e E invertem os referenciais, os intervalos ou os sinais. Apostila, cap. Coordenadas Geográficas, p. 48-49.",
@@ -4307,11 +4307,11 @@
           "ano": "2026",
           "enunciado": "Ao planejar e executar a coleta em um setor rural extenso, um Recenseador decide deixar o mapa em papel no Posto Censitário para trabalhar confiando exclusivamente no receptor GPS integrado ao DMC. Segundo as orientações da apostila sobre coordenadas geográficas e navegação, essa postura está",
           "alternativas": {
-            "A": "correta, pois o GPS do DMC elimina completamente a necessidade de interpretar o mapa impresso em campo.",
-            "B": "correta, desde que o Recenseador tenha visualizado o ponto de interesse no computador do Posto Censitário antes de sair.",
-            "C": "incorreta apenas nos dias chuvosos, sendo recomendada em condições climáticas favoráveis.",
-            "D": "incorreta, pois confiar exclusivamente no GPS ou deixar de utilizar o mapa em papel são erros que devem ser evitados, já que a tecnologia auxilia o trabalho, mas a interpretação correta depende do Recenseador.",
-            "E": "incorreta apenas porque o GPS do DMC não funciona em setores classificados como área rural."
+            "A": "correta, pois a precisão do GPS integrado ao DMC dispensa completamente a consulta e a interpretação do mapa impresso durante o percurso.",
+            "B": "correta, desde que o Recenseador tenha visualizado previamente o ponto de interesse no computador do Posto Censitário antes de ir a campo.",
+            "C": "incorreta apenas em dias chuvosos ou de céu encoberto, sendo amplamente recomendada pela supervisão em condições climáticas favoráveis.",
+            "D": "incorreta, pois confiar só no GPS e abrir mão do mapa em papel são erros evitáveis; a tecnologia auxilia, mas a leitura cabe ao Recenseador.",
+            "E": "incorreta apenas porque o receptor GPS integrado ao DMC fica tecnicamente desabilitado em setores classificados como área rural dispersa."
           },
           "gabarito": "D",
           "comentario": "A alternativa D está correta: a apostila alerta expressamente que confiar exclusivamente no GPS ou deixar de utilizar o mapa em papel são erros que devem ser evitados, pois a tecnologia auxilia o trabalho, mas a interpretação correta das informações depende do Recenseador. A, B, C e E contrariam diretamente essa recomendação. Apostila, cap. Coordenadas Geográficas, p. 50.",
@@ -4327,11 +4327,11 @@
           "ano": "2026",
           "enunciado": "Para explicar a diferença entre data de referência e período de referência no Censo Agropecuário, a apostila utiliza um exemplo em que a data de referência é 31/12/2025 e o período de referência é de 01/01/2025 a 31/12/2025. Nesse exemplo, as informações coletadas devem considerar",
           "alternativas": {
-            "A": "apenas a produção vendida exatamente no dia 31/12/2025, desconsiderando o restante do ano.",
-            "B": "a situação existente na data de referência e os acontecimentos ocorridos ao longo de todo o ano do período de referência.",
-            "C": "exclusivamente os acontecimentos previstos para o ano seguinte à data de referência.",
-            "D": "a média da produção dos últimos dez anos anteriores à data de referência.",
-            "E": "somente os estabelecimentos fundados entre 01/01/2025 e 31/12/2025."
+            "A": "apenas a produção efetivamente vendida no dia 31/12/2025, desconsiderando as atividades do restante do ano.",
+            "B": "a situação existente na data de referência e os acontecimentos ocorridos ao longo do período de referência.",
+            "C": "exclusivamente as safras e os acontecimentos produtivos previstos para o ano seguinte à data de referência.",
+            "D": "a média histórica anual da produção agropecuária dos dez anos imediatamente anteriores à data de referência.",
+            "E": "somente os estabelecimentos agropecuários formalmente fundados e registrados entre 01/01/2025 e 31/12/2025."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: a data de referência indica o momento específico ao qual determinadas informações devem se referir (situação existente na data), e o período de referência corresponde ao intervalo de tempo considerado para o levantamento de determinadas informações (acontecimentos ocorridos ao longo de todo o ano). A, C, D e E distorcem esses conceitos fundamentais. Apostila, cap. Estabelecimento Agropecuário, p. 51.",
@@ -4387,11 +4387,11 @@
           "ano": "2026",
           "enunciado": "Sobre o conceito de \"produção de subsistência\" adotado no 12º Censo Agropecuário, Florestal e Aquícola, assinale a alternativa correta.",
           "alternativas": {
-            "A": "Configura-se apenas quando 100% da produção é consumida pela família, sendo descaracterizada se houver qualquer venda ou troca de excedente.",
-            "B": "É aquela voltada para atender às necessidades vitais do produtor e de sua família, podendo eventualmente parte da produção ser vendida ou trocada, de modo que a alimentação familiar depende, totalmente ou em sua maior parte, dessa atividade.",
-            "C": "Corresponde a qualquer horta de quintal mantida por moradores urbanos ou rurais para lazer nos fins de semana.",
-            "D": "Não é investigada pelo Censo Agropecuário, que recenseia somente estabelecimentos com faturamento anual comprovado.",
-            "E": "Refere-se exclusivamente à coleta de frutas silvestres realizada em parques públicos municipais."
+            "A": "Configura-se apenas quando 100% da produção é consumida pela família, perdendo essa condição se houver qualquer venda ou troca de excedente.",
+            "B": "Atende às necessidades vitais do produtor e da família, podendo haver venda ou troca eventual, garantindo toda ou a maior parte da alimentação.",
+            "C": "Corresponde a qualquer pequena horta doméstica de quintal mantida por moradores urbanos ou rurais unicamente para lazer nos finais de semana.",
+            "D": "Não é investigada no Censo Agropecuário, pois a pesquisa abrange exclusivamente estabelecimentos com faturamento anual formalmente comprovado.",
+            "E": "Refere-se exclusivamente à atividade sazonal de coleta de frutas e espécies vegetais silvestres realizada em parques públicos municipais."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: a produção de subsistência é aquela na qual os alimentos produzidos atendem às necessidades vitais do produtor e de sua família, podendo eventualmente parte ser comercializada por venda ou troca para atender a outras necessidades, dependendo a quantidade, qualidade ou diversidade dos alimentos consumidos pela família, totalmente ou em sua maior parte, da atividade agropecuária. A erra ao proibir eventual venda/troca. C confunde com lazer. D erra porque a subsistência é recenseável. E distorce o conceito. Apostila, cap. Estabelecimento Agropecuário, p. 53.",
@@ -4407,11 +4407,11 @@
           "ano": "2026",
           "enunciado": "Ao passar em frente a uma propriedade rural cercada por muros altos, o Recenseador observa algumas bananeiras e um pequeno galinheiro e suspeita tratar-se apenas de um sítio de lazer. De acordo com a apostila, como ele deve proceder para definir se a propriedade é ou não uma unidade recenseável?",
           "alternativas": {
-            "A": "Decidir diretamente com base na observação feita sobre o muro e seguir para a próxima propriedade, para economizar tempo.",
-            "B": "Registrar imediatamente todos os animais e plantas visíveis do lado de fora, sem precisar abordar os moradores.",
-            "C": "Consultar o vizinho mais próximo e, se este confirmar tratar-se de lazer, excluir o endereço da lista prévia.",
-            "D": "Abordar e perguntar sempre à pessoa encontrada na propriedade se ali existe atividade agropecuária, florestal ou aquícola, deixando a classificação a cargo do questionário de abordagem inicial.",
-            "E": "Fotografar a propriedade pelo DMC e aguardar o retorno do Analista Censitário Estadual para definir o enquadramento."
+            "A": "Decidir diretamente com base na observação visual feita sobre o muro e seguir para a propriedade seguinte para otimizar o tempo de coleta.",
+            "B": "Registrar imediatamente no DMC todos os animais e cultivos visíveis do lado externo da propriedade, sem necessidade de abordar os moradores.",
+            "C": "Consultar um vizinho da mesma localidade e, caso este confirme tratar-se de sítio de lazer, excluir de imediato o endereço da lista prévia.",
+            "D": "Abordar e perguntar à pessoa do local se há atividade agropecuária, florestal ou aquícola, deixando o enquadramento ao questionário inicial.",
+            "E": "Fotografar a fachada da propriedade pelo DMC e aguardar o parecer técnico do Analista Censitário Estadual para definir o enquadramento."
           },
           "gabarito": "D",
           "comentario": "A alternativa D está correta: a apostila orienta que não é possível identificar apenas olhando através da cerca ou sobre o muro se existe atividade recenseável; o Recenseador deve sempre perguntar à pessoa encontrada na propriedade, e a classificação será realizada pelo questionário de abordagem inicial, e não por uma decisão direta do Recenseador. A, B, C e E contrariam esse procedimento obrigatório. Apostila, cap. Estabelecimento Agropecuário, p. 53.",
@@ -4427,11 +4427,11 @@
           "ano": "2026",
           "enunciado": "Nem toda criação de animais configura atividade agropecuária para fins do 12º Censo Agropecuário, Florestal e Aquícola. De acordo com a apostila, são exemplos de criações NÃO recenseáveis:",
           "alternativas": {
-            "A": "criação de abelhas para produção de mel e criação de rãs em cativeiro.",
-            "B": "criação exclusiva de pássaros, cães e gatos, bem como a criação de animais destinados a experiências de laboratório ou à produção de soros e vacinas.",
-            "C": "criação de suínos para subsistência familiar e recria de bovinos em pequena propriedade urbana.",
-            "D": "criação de jacarés e moluscos em meio aquático com finalidade comercial.",
-            "E": "avicultura de pequeno porte voltada para a venda de ovos em feiras municipais."
+            "A": "criação racional de abelhas para produção comercial de mel e criação de rãs em cativeiro com fins econômicos.",
+            "B": "criação exclusiva de pássaros, cães e gatos, ou de animais destinados a laboratório, soros e vacinas.",
+            "C": "criação de suínos voltada à subsistência familiar e recria de bovinos de corte em pequena propriedade urbana.",
+            "D": "criação de jacarés, camarões e moluscos em meio aquático conduzida em tanques com finalidade comercial.",
+            "E": "avicultura de pequeno porte instalada em área periurbana voltada para a venda de ovos em feiras municipais."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: a apostila especifica que a criação exclusiva de pássaros, cães e gatos e a criação de animais destinados a experiências de laboratório ou à produção de soros, vacinas e produtos similares não são consideradas atividades agropecuárias, florestais e aquícolas (não recenseáveis). A, C, D e E são atividades recenseáveis (criação de animais e aquicultura). Apostila, cap. Estabelecimento Agropecuário, p. 54 e 56.",
@@ -4447,11 +4447,11 @@
           "ano": "2026",
           "enunciado": "A apostila relaciona determinados locais que devem ser automaticamente excluídos do Censo Agro 2027, independentemente do que cultivam. Assinale a alternativa que apresenta SOMENTE locais automaticamente excluídos (não recenseáveis).",
           "alternativas": {
-            "A": "Agrovilas, fazendas de café e áreas de cultivo hidropônico.",
-            "B": "Propriedades em área urbana com horta comercial, reservas extrativistas e sítios de subsistência.",
-            "C": "Hortos, postos zootécnicos, estações experimentais, hotéis-fazenda e locais de lazer, conventos e igrejas, hospitais, asilos e orfanatos, escolas profissionalizantes e patronatos, prisões e reformatórios.",
-            "D": "Projetos de assentamento, terras indígenas com roça comunitária e propriedades com menos de 5 hectares.",
-            "E": "Estabelecimentos com lavoura temporária de subsistência, pesque-pagues com criação de peixes e granjas de aves."
+            "A": "Agrovilas, fazendas produtoras de café, áreas de cultivo hidropônico comercial, sítios familiares, granjas de corte e propriedades arrendadas.",
+            "B": "Propriedades urbanas com horta comercial, reservas extrativistas, sítios de subsistência, projetos de assentamento, apiários e lavouras de café.",
+            "C": "Hortos, postos zootécnicos, estações experimentais, hotéis-fazenda, locais de lazer, conventos, hospitais, asilos, orfanatos, prisões e patronatos.",
+            "D": "Projetos de assentamento rural, terras indígenas com roça comunitária, propriedades com menos de 5 hectares, comunidades quilombolas e várzeas.",
+            "E": "Estabelecimentos com lavoura temporária de subsistência, pesque-pagues com criação e engorda de peixes, viveiros comerciais e granjas de aves."
           },
           "gabarito": "C",
           "comentario": "A alternativa C está correta e reúne os locais listados na página 55 da apostila como automaticamente excluídos do Censo Agro 2027, independentemente do que cultivam: hortos, postos zootécnicos e estações experimentais; hotéis-fazenda e locais de lazer; conventos e igrejas; hospitais, asilos e orfanatos; escolas profissionalizantes e patronatos; prisões e reformatórios. As demais alternativas listam unidades e atividades recenseáveis. Apostila, cap. Estabelecimento Agropecuário, p. 54-55.",
@@ -4467,11 +4467,11 @@
           "ano": "2026",
           "enunciado": "Um pequeno produtor cultiva alface e tomate sem utilização de solo, por meio de solução nutritiva balanceada com água e nutrientes (hidroponia), em um terreno de 200 m² localizado na área urbana de um município, vendendo toda a produção em feiras locais. Considerando o conceito de estabelecimento agropecuário e os exemplos de atividades da apostila, essa unidade",
           "alternativas": {
-            "A": "não deve ser recenseada, por estar situada em área urbana e ter área inferior a um hectare.",
-            "B": "não deve ser recenseada, pois o cultivo sem solo (hidroponia) não é considerado atividade agropecuária.",
-            "C": "deve ser recenseada apenas se pertencer a uma pessoa jurídica com registro industrial.",
-            "D": "deve ser recenseada apenas se o valor anual da produção ultrapassar um limite mínimo definido pelo IBGE.",
-            "E": "deve ser recenseada como estabelecimento agropecuário, pois o conceito independe de tamanho, forma jurídica, localização (rural ou urbana) ou valor da produção, e a hidroponia é atividade investigada."
+            "A": "não deve ser recenseada no Censo Agropecuário, por estar situada em área urbana consolidada e possuir extensão territorial inferior a um hectare.",
+            "B": "não deve ser recenseada como estabelecimento, pois o cultivo sem uso de solo em solução nutritiva (hidroponia) não configura atividade agropecuária.",
+            "C": "deve ser recenseada apenas se o produtor constituir pessoa jurídica formalmente inscrita no cadastro industrial e possuir funcionários registrados.",
+            "D": "deve ser recenseada apenas se o valor bruto anual da produção comercializada ultrapassar o piso mínimo de faturamento estabelecido pelo IBGE.",
+            "E": "deve ser recenseada, pois o conceito independe de tamanho, forma jurídica, localização ou valor da produção, e a hidroponia é investigada."
           },
           "gabarito": "E",
           "comentario": "A alternativa E está correta: o conceito de estabelecimento agropecuário independe de tamanho, forma jurídica, localização (área rural ou urbana) e valor da produção, desde que tenha objetivo de produção para venda ou subsistência; além disso, o cultivo em outros meios, como a hidroponia, consta expressamente entre os exemplos de atividades investigadas. A, B, C e D impõem restrições que não existem no conceito oficial. Apostila, cap. Estabelecimento Agropecuário, p. 55-56.",
@@ -4487,11 +4487,11 @@
           "ano": "2026",
           "enunciado": "Em relação às atividades de aquicultura e ao enquadramento de estabelecimentos do tipo \"pesque-pague\" no 12º Censo Agropecuário, Florestal e Aquícola, assinale a alternativa correta.",
           "alternativas": {
-            "A": "Todo pesque-pague é automaticamente recenseado, mesmo quando apenas compra peixes já criados de terceiros para soltar nos tanques.",
-            "B": "Nenhum pesque-pague é recenseado, por se tratar sempre de estabelecimento exclusivo de lazer.",
-            "C": "O pesque-pague é considerado estabelecimento agropecuário quando nele houver criação e engorda de peixes; se houver somente compra de peixes criados, não deve ser considerado.",
-            "D": "A aquicultura abrange exclusivamente a criação de peixes de água doce, não incluindo camarões, moluscos, jacarés ou rãs.",
-            "E": "O pesque-pague só é recenseado se possuir também lavoura temporária ou permanente na mesma propriedade."
+            "A": "Todo pesque-pague é automaticamente recenseado, mesmo quando apenas adquire peixes já adultos de terceiros para soltar nos tanques.",
+            "B": "Nenhum pesque-pague deve ser recenseado pela equipe de campo, por se enquadrar sempre como estabelecimento exclusivo de lazer rural.",
+            "C": "É estabelecimento agropecuário quando houver criação e engorda de peixes; se houver só compra de peixes criados, não é considerado.",
+            "D": "A aquicultura investigada abrange exclusivamente a criação de peixes de água doce, excluindo camarões, moluscos, jacarés e rãs.",
+            "E": "O pesque-pague somente pode ser recenseado caso o produtor mantenha também lavoura temporária ou permanente na mesma propriedade."
           },
           "gabarito": "C",
           "comentario": "A alternativa C está correta: conforme a apostila, o pesque-pague é considerado estabelecimento agropecuário quando nele houver criação e engorda de peixes; porém, se houver somente compra de peixes criados, não deve ser considerado. A e B adotam posições absolutas incorretas. D erra porque a aquicultura inclui criação de peixes, camarões, moluscos, jacarés e rãs. E cria exigência inexistente. Apostila, cap. Estabelecimento Agropecuário, p. 56.",
@@ -4507,11 +4507,11 @@
           "ano": "2026",
           "enunciado": "No âmbito do 12º Censo Agropecuário, Florestal e Aquícola, o que caracteriza um \"produtor sem área\" e qual deve ser a conduta do Recenseador ao identificá-lo?",
           "alternativas": {
-            "A": "É o produtor que não possui escritura registrada em cartório; o Recenseador não deve aplicar o questionário até a regularização fundiária.",
-            "B": "É o produtor que desenvolve atividades agropecuárias sem possuir área própria ou espaço físico delimitado, utilizando recursos naturais ou áreas temporariamente disponíveis; sua atividade deve ser registrada e o questionário aplicado.",
-            "C": "É o trabalhador assalariado de grandes fazendas; o Recenseador deve aplicar um questionário separado para cada funcionário.",
-            "D": "É o proprietário que deixou suas terras sem produção durante todo o período de referência; o Recenseador deve excluí-lo da coleta.",
-            "E": "É o produtor urbano que pratica hidroponia em estufas; o Recenseador deve cadastrá-lo apenas na lista prévia, sem questionário."
+            "A": "É o produtor que não dispõe de escritura registrada em cartório; o Recenseador deve suspender o questionário até a regularização fundiária.",
+            "B": "É quem produz sem área própria ou espaço físico delimitado, usando recursos naturais ou áreas temporárias; deve ser registrado e entrevistado.",
+            "C": "É o trabalhador assalariado permanente de grandes fazendas; o Recenseador deve aplicar um questionário individual para cada funcionário.",
+            "D": "É o proprietário rural que manteve suas terras ociosas e sem cultivo durante todo o período de referência; o Recenseador deve excluí-lo.",
+            "E": "É o agricultor urbano que pratica hidroponia em estufas fechadas; o Recenseador deve incluí-lo apenas na lista prévia, sem questionário."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: produtores sem área são aqueles que realizam atividades produtivas sem possuir área própria ou espaço físico delimitado, utilizando recursos naturais ou áreas disponíveis temporariamente; quando isso ocorre, a atividade desenvolvida deve ser registrada e o questionário também deve ser aplicado. A, C, D e E confundem o conceito ou contrariam a obrigatoriedade da coleta. Apostila, cap. Produtores sem área, p. 57.",
@@ -4547,10 +4547,10 @@
           "ano": "2026",
           "enunciado": "Entre os exemplos de produtores sem área previstos na apostila, incluem-se aqueles que exercem atividades eventuais dependentes da melhor época do ano. Assinale a alternativa que apresenta corretamente dois desses exemplos.",
           "alternativas": {
-            "A": "Criador de animais em beira de estradas e produtor que trabalha em vazantes de rios ou roças itinerantes, mas que na data de referência não ocupava mais essas áreas.",
-            "B": "Proprietário de hotel-fazenda com horta ornamental e dono de canil comercial de cães de raça.",
-            "C": "Diretor de escola profissionalizante agrícola e administrador de estação experimental pública.",
-            "D": "Comerciante de insumos agropecuários na área urbana e transportador autônomo de grãos.",
+            "A": "Criador de animais em beira de estradas e produtor em vazantes de rios ou roças itinerantes que não ocupava mais essas áreas na data de referência.",
+            "B": "Proprietário de hotel-fazenda rural que mantém horta ornamental para hóspedes e dono de canil comercial voltado à criação de cães de raça.",
+            "C": "Diretor de escola profissionalizante agrícola mantida pelo estado e administrador de estação experimental pública de pesquisa agronômica.",
+            "D": "Comerciante de insumos e defensivos agropecuários situado na sede urbana e transportador autônomo dedicado exclusivamente ao frete de grãos.",
             "E": "Produtor que possui 100 hectares próprios em atividade contínua na data de referência e empresa de confinamento exclusivo de gado de terceiros."
           },
           "gabarito": "A",
@@ -4567,11 +4567,11 @@
           "ano": "2026",
           "enunciado": "Um agricultor cultivou milho e feijão durante o período de referência em um terreno cedido em comodato (emprestado sem pagamento), mas encerrou a colheita e devolveu a terra ao dono antes da data de referência, não estando mais nessas terras nessa data. Para fins do Censo Agropecuário, esse agricultor",
           "alternativas": {
-            "A": "deixa de ser investigado, pois a posse da terra na data de referência é obrigatória para qualquer coleta.",
-            "B": "enquadra-se como produtor sem área, pois produziu no período de referência em terras em comodato, mas na data de referência não estava mais nessas terras.",
-            "C": "deve ter sua produção declarada como se fosse do dono da terra, ainda que este não tenha participado do cultivo.",
-            "D": "só pode ser considerado produtor sem área se o uso da terra tivesse sido mediante arrendamento pago, e não em comodato.",
-            "E": "deve ser classificado como unidade não recenseável, por não possuir área própria nem contrato de parceria."
+            "A": "deixa de ser investigado pela pesquisa, pois a posse direta da terra na data de referência é requisito indispensável para a coleta.",
+            "B": "é produtor sem área, pois produziu no período de referência em terras em comodato, mas não estava mais nelas na data de referência.",
+            "C": "deve ter toda a sua produção declarada como se pertencesse ao dono da terra, ainda que este não tenha participado do cultivo.",
+            "D": "somente poderia ser enquadrado como produtor sem área caso o uso temporário da terra tivesse ocorrido mediante arrendamento pago.",
+            "E": "deve ser classificado como unidade não recenseável, por não possuir área própria registrada nem contrato formal de parceria rural."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: a apostila inclui expressamente entre os produtores sem área o produtor que produziu em terras próprias, arrendadas, em comodato (terra emprestada, sem pagar), em parceria ou ocupadas, mas que na data de referência não estava mais nessas terras. A, C, D e E contrariam essa definição. Apostila, cap. Produtores sem área, p. 57.",
@@ -4587,11 +4587,11 @@
           "ano": "2026",
           "enunciado": "Considere o caso apresentado na apostila envolvendo o Sr. Mário e o Sr. Jorge: durante o trabalho de campo, o Recenseador chega à propriedade do Sr. Mário, que informa ter arrendado sua terra durante o período de referência para o Sr. Jorge, o qual realizou atividades agropecuárias no local, mas a partir da data de referência não estava mais em posse da área. Nesse caso, como o Recenseador deve proceder?",
           "alternativas": {
-            "A": "Coletar com o Sr. Mário toda a produção do Sr. Jorge, registrando o Sr. Mário como produtor com área.",
-            "B": "Encerrar o atendimento sem coletar a produção do Sr. Jorge, pois ele já deixou a propriedade antes da data de referência.",
-            "C": "Caso consiga localizar o Sr. Jorge, apresentar-se, explicar sobre o Censo Agropecuário, coletar as informações referentes àquela produção e assinalar, em quadro específico do questionário, o item que identifica o produtor sem área.",
-            "D": "Registrar o Sr. Jorge no endereço do Sr. Mário como produtor com área arrendada, mantendo a área total da fazenda no questionário do Sr. Jorge.",
-            "E": "Transferir o caso ao Agente Censitário de Informática para que a entrevista seja feita posteriormente por e-mail."
+            "A": "Coletar diretamente com o Sr. Mário toda a produção obtida pelo Sr. Jorge durante o ano, registrando o Sr. Mário como produtor com área.",
+            "B": "Encerrar o atendimento no local sem registrar a produção do Sr. Jorge, uma vez que ele já deixou a propriedade antes da data de referência.",
+            "C": "Se localizar o Sr. Jorge, apresentar-se, explicar o Censo, coletar dados daquela produção e assinalar o item de produtor sem área no questionário.",
+            "D": "Cadastrar o Sr. Jorge no endereço do Sr. Mário como produtor com área arrendada, mantendo toda a extensão da fazenda no questionário dele.",
+            "E": "Encaminhar a ocorrência ao Agente Censitário de Informática do posto para que a entrevista com o Sr. Jorge seja aplicada depois por e-mail."
           },
           "gabarito": "C",
           "comentario": "A alternativa C reproduz exatamente a orientação da apostila para o caso do Sr. Mário e do Sr. Jorge: se o Recenseador conseguir localizar o Sr. Jorge, deve apresentar-se, explicar sobre o Censo Agropecuário e realizar a coleta das informações referentes àquela produção, assinalando, em quadro específico do questionário, o item que identifica o produtor sem área. A, B, D e E contrariam o procedimento descrito. Apostila, cap. Produtores sem área, p. 57-58.",
@@ -4607,11 +4607,11 @@
           "ano": "2026",
           "enunciado": "Durante a coleta em um setor rural, o Recenseador identifica uma grande indústria de laticínios que possui, anexa à fábrica, uma fazenda própria dedicada à criação de vacas leiteiras que fornecem parte da matéria-prima. Sabendo que a atividade principal da empresa é a indústria, como o Censo Agropecuário deve proceder nesse caso?",
           "alternativas": {
-            "A": "Excluir completamente a empresa da coleta, pois estabelecimentos ligados a indústrias nunca são investigados pelo Censo Agropecuário.",
+            "A": "Excluir integralmente a empresa da operação de coleta, pois estabelecimentos vinculados a indústrias não são investigados pelo Censo Agropecuário.",
             "B": "Investigar tanto a atividade industrial (produção fabril, vendas, trabalhadores e salários da fábrica) quanto a criação de gado no mesmo questionário.",
-            "C": "Investigar somente a parte diretamente ligada à atividade agropecuária, florestal e aquícola, pois os dados referentes à atividade industrial serão coletados por outras pesquisas do IBGE.",
-            "D": "Coletar apenas os salários e o número de trabalhadores da fábrica, desconsiderando o rebanho bovino.",
-            "E": "Solicitar à empresa que escolha se prefere responder pela parte industrial ou pela parte agropecuária."
+            "C": "Investigar apenas a parte ligada à atividade agropecuária, florestal e aquícola, pois os dados industriais competem a outras pesquisas do IBGE.",
+            "D": "Coletar apenas a folha de salários e o efetivo de trabalhadores da fábrica de laticínios, desconsiderando os dados do rebanho bovino anexo.",
+            "E": "Solicitar formalmente à administração da empresa que escolha se prefere responder ao questionário pela atividade industrial ou pela pecuária."
           },
           "gabarito": "C",
           "comentario": "A alternativa C está correta: ao encontrar estabelecimentos agropecuários pertencentes a indústrias cuja atividade principal seja a própria indústria, o Censo Agropecuário deverá investigar somente a parte diretamente ligada à atividade agropecuária, florestal e aquícola; os dados referentes à atividade industrial (produção, venda, trabalhadores, salários etc.) serão coletados por outras pesquisas do IBGE. A, B, D e E contrariam essa regra. Apostila, cap. Situações especiais, p. 59.",
@@ -4667,11 +4667,11 @@
           "ano": "2026",
           "enunciado": "Dentro de uma única fazenda pertencente a um só proprietário, três produtores distintos arrendam cada um uma gleba separada, decidindo de forma independente o que plantar, utilizando seus próprios recursos e mantendo produções separadas. De acordo com a apostila, quantos estabelecimentos agropecuários devem ser considerados nessa situação?",
           "alternativas": {
-            "A": "Apenas um estabelecimento, em nome do proprietário legal da fazenda.",
-            "B": "Três estabelecimentos agropecuários distintos, pois diferentes produtores exploram partes distintas da mesma propriedade, cada um com sua própria produção.",
-            "C": "Quatro estabelecimentos: um para o proprietário e um para cada arrendatário, mesmo que o proprietário não produza nada.",
-            "D": "Nenhum estabelecimento, pois áreas arrendadas dentro de uma mesma propriedade são excluídas da coleta.",
-            "E": "Apenas um estabelecimento comunitário, com preenchimento de um único questionário coletivo."
+            "A": "Apenas um estabelecimento agropecuário, registrado integralmente em nome do proprietário legal da fazenda.",
+            "B": "Três estabelecimentos distintos, pois diferentes produtores exploram partes da fazenda com produção própria.",
+            "C": "Quatro estabelecimentos: um para o proprietário e um para cada arrendatário, mesmo que o dono não produza.",
+            "D": "Nenhum estabelecimento recenseável, pois glebas arrendadas dentro de uma mesma fazenda ficam fora da coleta.",
+            "E": "Apenas um estabelecimento de exploração comunitária, consolidando tudo em um único questionário coletivo."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: uma única propriedade rural pode ter mais de um estabelecimento agropecuário quando, dentro da mesma propriedade, diferentes produtores exploram partes distintas da área, cada um com sua própria produção; nesse caso, cada exploração corresponde a um estabelecimento agropecuário diferente. A, C, D e E desrespeitam essa distinção. Apostila, cap. Situações especiais, p. 60.",
@@ -4687,11 +4687,11 @@
           "ano": "2026",
           "enunciado": "Um estabelecimento agropecuário de área contínua estende-se por dois setores censitários vizinhos dentro do mesmo município: 70% de suas terras ficam no setor 0012 e 30% ficam no setor 0013. A residência do produtor, onde funciona a administração dos trabalhos do estabelecimento, está situada dentro da área do estabelecimento no setor 0013. Onde esse estabelecimento deve ser recenseado?",
           "alternativas": {
-            "A": "No setor 0012, pois é onde se localiza a maior parte de suas terras.",
-            "B": "Em ambos os setores, dividindo-se a produção proporcionalmente entre 70% no setor 0012 e 30% no setor 0013.",
-            "C": "No setor 0013, pois o estabelecimento que se estende por mais de um setor censitário deve ser recenseado no setor onde estiver localizada a sua Sede.",
-            "D": "Em qualquer um dos dois setores, a critério do Recenseador que chegar primeiro à porteira.",
-            "E": "No setor 0012, pois a residência do produtor nunca pode ser considerada Sede do estabelecimento."
+            "A": "No setor 0012, pois é nesse polígono censitário que está situada a maior proporção territorial de suas terras.",
+            "B": "Em ambos os setores, dividindo a produção e o rebanho proporcionalmente: 70% no setor 0012 e 30% no setor 0013.",
+            "C": "No setor 0013, pois o estabelecimento que ultrapassa os limites de um setor deve ser recenseado onde fica a Sede.",
+            "D": "Em qualquer um dos dois setores censitários, ficando a definição a critério do Recenseador que chegar primeiro.",
+            "E": "No setor 0012, pois a residência do produtor rural nunca pode ser considerada como a Sede do estabelecimento."
           },
           "gabarito": "C",
           "comentario": "A alternativa C está correta: Sede é o local destinado à administração dos trabalhos do estabelecimento, desde que localizada na área do estabelecimento (em muitos casos, a residência do produtor). O estabelecimento cuja área se estenda por mais de um setor censitário será recenseado no setor onde estiver localizada a sua Sede (neste caso, setor 0013). A regra da maior parte das terras só se aplica na inexistência da Sede. A, B, D e E erram o critério de prioridade da Sede. Apostila, cap. Situações especiais, p. 61.",
@@ -4707,11 +4707,11 @@
           "ano": "2026",
           "enunciado": "Uma fazenda de área contínua atravessa a divisa entre o Município X e o Município Y, não possuindo nenhuma edificação destinada à administração dos trabalhos (inexistência de Sede) em seu interior. Sabe-se que 65% das terras estão no Município X e 35% no Município Y. Considerando as regras da apostila sobre estabelecimentos em mais de um setor ou município, como deve ser feito o recenseamento?",
           "alternativas": {
-            "A": "Na inexistência da Sede, o estabelecimento será recenseado no setor em que estiver localizada a maior parte de suas terras, ou seja, no Município X.",
-            "B": "A fazenda deve ser dividida em dois estabelecimentos, um para cada município, independentemente de ser área contínua.",
-            "C": "O estabelecimento não deve ser recenseado até que o produtor construa uma sede administrativa.",
-            "D": "A produção deve ser computada no município onde o produtor mantém sua residência urbana.",
-            "E": "O estabelecimento deve ser recenseado no setor do Município Y, por possuir menor área e facilitar a coleta."
+            "A": "Na falta de Sede, o estabelecimento é recenseado no setor com a maior parte de suas terras, ou seja, no Município X.",
+            "B": "A fazenda deve ser desmembrada em dois estabelecimentos distintos, um para cada município, mesmo sendo área contínua.",
+            "C": "O estabelecimento fica suspenso da coleta censitária até que o produtor construa uma sede administrativa na propriedade.",
+            "D": "A produção agropecuária total deve ser contabilizada exclusivamente no município onde o produtor mantém residência urbana.",
+            "E": "O estabelecimento deve ser recenseado no setor do Município Y, por abranger menor área e simplificar a coleta em campo."
           },
           "gabarito": "A",
           "comentario": "A alternativa A está correta: para estabelecimentos que se estendem por mais de um setor ou município, toda a produção é computada no setor/município onde estiver a Sede; na inexistência da Sede (como no caso descrito), o estabelecimento será recenseado no setor em que estiver localizada a maior parte de suas terras (Município X). B, C, D e E contrariam essa regra. Apostila, cap. Situações especiais, p. 61-62.",
@@ -4727,11 +4727,11 @@
           "ano": "2026",
           "enunciado": "Um produtor explora duas áreas não contínuas (separadas fisicamente por terras de terceiros) dentro do mesmo município. Ambas estão subordinadas à administração única do produtor e compartilham as mesmas máquinas e implementos agrícolas, porém cada área possui sua própria equipe fixa de trabalhadores, sem compartilhamento de pessoal entre elas. De acordo com as quatro condições da apostila para áreas não contínuas, essas duas áreas devem ser consideradas",
           "alternativas": {
-            "A": "um único estabelecimento agropecuário, pois atendem a três das quatro condições exigidas.",
-            "B": "dois estabelecimentos agropecuários distintos, pois as quatro condições devem ser atendidas simultaneamente, e a condição de utilizar os mesmos recursos humanos não foi cumprida.",
-            "C": "um único estabelecimento agropecuário, bastando que estejam situadas no mesmo município e sob a mesma administração.",
-            "D": "produtores sem área, por não formarem um polígono contínuo no mapa do setor.",
-            "E": "um único estabelecimento, desde que a distância entre as duas áreas seja inferior a 1 quilômetro."
+            "A": "um único estabelecimento agropecuário, pois já atendem simultaneamente a três das quatro condições estabelecidas na apostila.",
+            "B": "dois estabelecimentos distintos, pois as quatro condições devem ocorrer juntas, e não há uso dos mesmos recursos humanos.",
+            "C": "um único estabelecimento agropecuário, bastando para esse enquadramento estarem no mesmo município sob a mesma administração.",
+            "D": "unidades classificadas como produtores sem área, por não formarem um polígono territorial contínuo no mapa digital do setor.",
+            "E": "um único estabelecimento agropecuário, desde que a distância linear medida entre as duas áreas não contínuas seja menor que 1 km."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: áreas não contínuas exploradas por um mesmo produtor só formam um único estabelecimento se atenderem SIMULTANEAMENTE às quatro condições: (1) estar no mesmo município; (2) utilizar os mesmos recursos técnicos (máquinas, implementos, animais de trabalho); (3) utilizar os mesmos recursos humanos (mesmo pessoal); e (4) estar subordinadas a uma única administração. Se qualquer uma das quatro condições não for atendida, a área deve ser considerada como outro estabelecimento agropecuário. A, C, D e E contrariam a exigência simultânea. Apostila, cap. Situações especiais, p. 61-62.",
@@ -4768,10 +4768,10 @@
           "enunciado": "Um produtor explora duas áreas não contínuas totalmente localizadas em municípios diferentes: a Área 1 fica integralmente no Município Alfa e a Área 2 fica integralmente no Município Beta, embora ele utilize as mesmas máquinas, o mesmo pessoal e a mesma administração em ambas. Segundo as regras da apostila para áreas não contínuas em municípios diferentes, qual procedimento está correto?",
           "alternativas": {
             "A": "Considerar as duas áreas como um único estabelecimento no Município Alfa, pois compartilham pessoal, máquinas e administração.",
-            "B": "Considerar cada área como um estabelecimento agropecuário diferente, tendo o cuidado de não registrar as mesmas informações em mais de um estabelecimento e contatando o supervisor.",
-            "C": "Recensear apenas a área de maior extensão territorial e descartar a área situada no outro município.",
-            "D": "Somar toda a produção nas duas entrevistas, garantindo que ambos os municípios contabilizem o total do produtor.",
-            "E": "Registrar o produtor como produtor sem área em ambos os municípios, sem necessidade de acionar a supervisão."
+            "B": "Considerar cada área um estabelecimento distinto, evitando duplicar informações entre os questionários e acionando o supervisor.",
+            "C": "Recensear apenas a área de maior extensão territorial no Município Alfa e descartar a área localizada no Município Beta.",
+            "D": "Somar integralmente a produção nas duas entrevistas, garantindo que ambos os municípios contabilizem o total do produtor.",
+            "E": "Enquadrar o agricultor como produtor sem área em ambos os municípios, dispensando a comunicação prévia à supervisão do posto."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: na Situação 1 de áreas não contínuas em municípios diferentes (áreas totalmente localizadas em municípios distintos), cada uma será considerada um estabelecimento agropecuário diferente; o Recenseador deve ter cuidado para não registrar as mesmas informações em mais de um estabelecimento e deve contatar o supervisor. A ignora que a primeira das 4 condições exige estar no mesmo município. C, D e E provocariam omissão, duplicidade ou erro conceitual. Apostila, cap. Situações especiais, p. 62-63.",
@@ -4787,11 +4787,11 @@
           "ano": "2026",
           "enunciado": "Um fazendeiro faleceu e deixou uma propriedade rural em processo de sucessão e fase de partilha entre seus três filhos. Ao visitar o local, o Recenseador verifica que há consenso entre os herdeiros quanto à gestão conjunta do imóvel enquanto a divisão formal não é concluída. De acordo com a apostila, como esse estabelecimento deve ser recenseado?",
           "alternativas": {
-            "A": "Como três estabelecimentos distintos, atribuindo um terço da área e da produção a cada filho.",
-            "B": "Não deve ser recenseado até a conclusão definitiva da partilha em cartório ou na Justiça.",
-            "C": "Como um único estabelecimento, cabendo ao inventariante, ao seu representante legal ou ao condômino responsável prestar as informações.",
-            "D": "Em nome do fazendeiro falecido, dispensando a identificação de qualquer responsável atual.",
-            "E": "Como área de exploração comunitária, desde que os herdeiros residam na mesma moradia."
+            "A": "Como três estabelecimentos agropecuários distintos, dividindo um terço da área e da produção para cada filho.",
+            "B": "Não deve ser recenseado na operação atual até a conclusão definitiva da partilha em cartório ou na Justiça.",
+            "C": "Como um único estabelecimento, cabendo ao inventariante, representante legal ou condômino informar os dados.",
+            "D": "Em nome do fazendeiro falecido, dispensando a identificação cadastral de qualquer responsável atual pela área.",
+            "E": "Como área de exploração comunitária tradicional, desde que os três herdeiros residam na mesma moradia rural."
           },
           "gabarito": "C",
           "comentario": "A alternativa C está correta: na Situação 1 (existe consenso entre herdeiros), o estabelecimento agropecuário em processo de sucessão ou em fase de partilha deve ser recenseado como um único estabelecimento, cabendo ao inventariante, ao seu representante legal ou ao condômino responsável prestar as informações. A aplica a regra da Situação 2 (quando cada herdeiro ocupa uma parte). B, D e E não têm respaldo na apostila. Apostila, cap. Situações especiais, p. 64-65.",
@@ -4807,11 +4807,11 @@
           "ano": "2026",
           "enunciado": "Em relação às situações especiais envolvendo partilha e litígio (disputa judicial) em estabelecimentos agropecuários, assinale a alternativa correta.",
           "alternativas": {
-            "A": "Quando cada herdeiro ocupa uma parte do terreno em partilha, cada parte é considerada um estabelecimento diferente; e quando houver disputa judicial, o estabelecimento é recenseado considerando como produtor quem, na data de referência, era responsável economicamente pela exploração.",
-            "B": "Em qualquer processo de partilha, mesmo que cada herdeiro ocupe e explore separadamente sua parte, deve-se sempre preencher apenas um questionário.",
-            "C": "Quando houver litígio judicial sobre a posse da terra, o Recenseador deve suspender a coleta do estabelecimento até a sentença final.",
-            "D": "Em caso de disputa judicial, o Recenseador deve recensear o estabelecimento exclusivamente em nome de quem apresentar a escritura mais antiga, ainda que não explore a terra.",
-            "E": "Sucessão refere-se à disputa judicial de terras, enquanto litígio refere-se à transmissão de bens após a morte do proprietário."
+            "A": "Se cada herdeiro ocupa uma parte em partilha, cada qual é um estabelecimento; em litígio, é produtor quem respondia economicamente na data de referência.",
+            "B": "Em qualquer processo de partilha familiar, ainda que cada herdeiro ocupe e explore separadamente sua fração, deve-se preencher sempre um único questionário.",
+            "C": "Sempre que existir litígio judicial envolvendo a posse ou a propriedade da terra, o Recenseador deve suspender a coleta do imóvel até a sentença definitiva.",
+            "D": "Havendo disputa judicial, o Recenseador deve registrar o estabelecimento exclusivamente em nome de quem apresentar a escritura mais antiga, mesmo sem explorar.",
+            "E": "Na terminologia da apostila, sucessão corresponde à disputa judicial pela posse de terras, enquanto litígio designa a transmissão de bens após falecimento."
           },
           "gabarito": "A",
           "comentario": "A alternativa A está correta: na Situação 2 da partilha, quando cada herdeiro ocupa uma parte do terreno, cada parte será considerada um estabelecimento diferente; e quando houver disputa judicial (litígio), o estabelecimento deve ser recenseado considerando como produtor a pessoa que, na data de referência, era responsável economicamente pela exploração. B, C e D contrariam essas diretrizes. E inverte as definições de sucessão (transmissão de direitos, obrigações e bens após a morte) e litígio (disputa, pendência, questão judicial). Apostila, cap. Situações especiais, p. 64-65.",
@@ -4847,11 +4847,11 @@
           "ano": "2026",
           "enunciado": "Em áreas de exploração comunitária, como terras indígenas, reservas indígenas e reservas extrativistas, a produção pode se organizar de forma coletiva ou individual. Assinale a alternativa que apresenta corretamente o procedimento de coleta de questionários para cada uma dessas duas situações.",
           "alternativas": {
-            "A": "Na produção coletiva preenche-se um questionário para cada família; na produção individual preenche-se apenas um questionário para toda a comunidade.",
-            "B": "Na produção coletiva (famílias trabalham juntas numa mesma área e dividem a produção entre si), preenche-se apenas um questionário; na produção individual (cada família decide o que produzir e o destino da produção), preenche-se um questionário para cada família.",
-            "C": "Tanto na produção coletiva quanto na produção individual, deve-se preencher sempre um único questionário em nome da liderança comunitária.",
-            "D": "Tanto na produção coletiva quanto na produção individual, deve-se preencher obrigatoriamente um questionário para cada morador adulto da reserva.",
-            "E": "Áreas de exploração comunitária em reservas extrativistas não são recenseadas por utilizarem recursos naturais de forma coletiva."
+            "A": "Na produção coletiva preenche-se um questionário por família residente; na produção individual preenche-se apenas um questionário consolidado para toda a comunidade.",
+            "B": "Na produção coletiva (famílias produzem e dividem juntas), preenche-se um só questionário; na individual (cada família decide produção e destino), um por família.",
+            "C": "Tanto na produção coletiva quanto na produção individual de reservas, deve-se preencher obrigatoriamente um único questionário geral em nome da liderança comunitária.",
+            "D": "Tanto na produção coletiva quanto na produção individual de terras indígenas, deve-se preencher obrigatoriamente um questionário separado para cada morador adulto.",
+            "E": "Áreas de exploração comunitária situadas em reservas extrativistas ou terras indígenas não são recenseadas pelo IBGE por utilizarem recursos naturais coletivamente."
           },
           "gabarito": "B",
           "comentario": "A alternativa B está correta: nas áreas de exploração comunitária, na Situação 1 (Produção coletiva — famílias trabalham juntas numa mesma área e dividem a produção entre si), deve-se preencher apenas um questionário; na Situação 2 (Produção individual — cada família decide o que produzir e qual será o destino da produção), a coleta considera a forma individualizada e deve-se preencher um questionário para cada família. A inverte as regras. C, D e E desrespeitam a distinção estabelecida na apostila. Apostila, cap. Situações especiais, p. 66.",
