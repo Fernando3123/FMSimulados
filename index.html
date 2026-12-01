@@ -538,20 +538,17 @@ function renderMain(){
 
   const tabs = [
     ['banco','Banco de questões'],
-    ['importar','Importar'],
     ['montar','Montar simulado'],
     ['historico','Histórico'],
     ['estudar','Estudar'],
     ['estatisticas','Estatísticas']
   ];
   let tabsHtml = tabs.map(([id,label]) => `
-    <div class="tab ${ui.subtela === id || (ui.subtela === 'duplicatas' && id === 'banco') ? 'active' : ''}" data-acao="ir-para" data-subtela="${id}">${label}</div>
+    <div class="tab ${ui.subtela === id ? 'active' : ''}" data-acao="ir-para" data-subtela="${id}">${label}</div>
   `).join('');
 
   let conteudo = '';
   if(ui.subtela === 'banco') conteudo = renderBanco(p);
-  else if(ui.subtela === 'duplicatas') conteudo = renderDuplicatas(p);
-  else if(ui.subtela === 'importar') conteudo = renderImportar(p);
   else if(ui.subtela === 'montar') conteudo = renderMontar(p);
   else if(ui.subtela === 'prova') conteudo = renderProva(p);
   else if(ui.subtela === 'resultado') conteudo = renderResultado(p);
@@ -777,12 +774,6 @@ function renderBanco(p){
 
   return `
     <div class="card">
-      <div class="btn-group">
-        <button class="btn secundario" data-acao="abrir-expandir-ai">💡 Transformar Alternativas em Questões (IA)</button>
-        <button class="btn secundario" data-acao="executar-detector-duplicatas">🔍 Detectar Duplicatas (Local)</button>
-        <button class="btn secundario" data-acao="abrir-exportar-ai">🤖 Exportar p/ Revisão com IA</button>
-        <button class="btn secundario" data-acao="abrir-comando-ai">⚡ Excluir por Comando de IA</button>
-      </div>
       ${msg}
       <div class="row">
         <div class="field">
@@ -1477,46 +1468,216 @@ function treinarAssunto(materia, assunto){
   render();
 }
 
+function corMeta(pct){
+  if(pct >= 80) return '#2d8a56';
+  if(pct >= 60) return '#d49a2a';
+  return '#c0392b';
+}
+
+function seloMeta(pct){
+  if(pct >= 80) return { cor: '#2d8a56', txt: '🟢 Meta batida (Nível de aprovação)' };
+  if(pct >= 60) return { cor: '#d49a2a', txt: '🟡 Quase lá — falta pouco para os 80%' };
+  return { cor: '#c0392b', txt: '🔴 Reforçar a base' };
+}
+
+function formatarDuracaoCurta(segs){
+  const s = Math.max(0, Math.round(segs || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if(h > 0) return `${h}h ${String(m).padStart(2,'0')}m`;
+  return `${m}m ${String(r).padStart(2,'0')}s`;
+}
+
 function renderEstatisticas(p){
   if(!p.simulados || p.simulados.length === 0){
     return `<div class="empty-state"><h3>Faça ao menos um simulado para ver estatísticas</h3></div>`;
   }
 
+  const porId = {};
   const porMateria = {};
-
   p.questoes.forEach(q => {
-    if(!porMateria[q.materia]) porMateria[q.materia] = { tent: 0, acert: 0 };
+    porId[q.id] = q;
+    if(!porMateria[q.materia]) porMateria[q.materia] = { tent: 0, acert: 0, totalBanco: 0, vistas: new Set() };
+    porMateria[q.materia].totalBanco++;
   });
 
+  const ultimaPorQuestao = {};
+  const porAssunto = {};
+  let totalSegundos = 0;
+  let totalRespComTempo = 0;
+
   p.simulados.forEach(sim => {
+    if(sim.tempoTotalSegundos > 0 && sim.totalQuestoes > 0){
+      totalSegundos += sim.tempoTotalSegundos;
+      totalRespComTempo += sim.totalQuestoes;
+    }
     if(Array.isArray(sim.respostas)){
       sim.respostas.forEach(r => {
-        if(!porMateria[r.materia]) porMateria[r.materia] = { tent: 0, acert: 0 };
-        porMateria[r.materia].tent++;
-        if(r.correta) porMateria[r.materia].acert++;
+        const q = porId[r.questaoId];
+        const mat = r.materia || (q ? q.materia : 'Geral');
+        if(!porMateria[mat]) porMateria[mat] = { tent: 0, acert: 0, totalBanco: 0, vistas: new Set() };
+        porMateria[mat].tent++;
+        if(r.correta) porMateria[mat].acert++;
+        if(q) porMateria[mat].vistas.add(q.id);
+
+        ultimaPorQuestao[r.questaoId] = !!r.correta;
+
+        if(q && q.assunto){
+          const chave = q.materia + '||' + q.assunto;
+          if(!porAssunto[chave]) porAssunto[chave] = { materia: q.materia, assunto: q.assunto, tent: 0, acert: 0 };
+          porAssunto[chave].tent++;
+          if(r.correta) porAssunto[chave].acert++;
+        }
       });
     }
   });
 
+  // 1. Termômetro de Domínio Real do Banco (meta 80% sobre todas as questões)
+  const totalBanco = p.questoes.length;
+  const dominadas = p.questoes.filter(q => ultimaPorQuestao[q.id] === true).length;
+  const vistasTotal = p.questoes.filter(q => ultimaPorQuestao[q.id] !== undefined).length;
+  const pctDominio = totalBanco > 0 ? Math.round((dominadas / totalBanco) * 100) : 0;
+  const alvo80 = Math.ceil(totalBanco * 0.8);
+  const faltamMeta = Math.max(0, alvo80 - dominadas);
+  const seloDominio = seloMeta(pctDominio);
+
+  // 2. Projeção de Nota na Prova Real (60 questões segundo padraoQuestoes)
+  const padrao = p.padraoQuestoes || { 'Língua Portuguesa': 15, 'Matemática': 15, 'Conhecimentos Técnicos - IBGE': 30 };
+  let pesoTotal = 0;
+  let pontosProj = 0;
+  Object.keys(padrao).forEach(m => {
+    const peso = padrao[m] || 0;
+    pesoTotal += peso;
+    const d = porMateria[m];
+    const taxa = d && d.tent > 0 ? (d.acert / d.tent) : 0;
+    pontosProj += peso * taxa;
+  });
+  const pontosArred = Math.round(pontosProj);
+  const pctProj = pesoTotal > 0 ? Math.round((pontosProj / pesoTotal) * 100) : 0;
+  const metaPontos = Math.ceil(pesoTotal * 0.8);
+
+  // 3. Tempo médio por questão
+  const segsPorQuestao = totalRespComTempo > 0 ? (totalSegundos / totalRespComTempo) : 0;
+  const tempoProva60 = segsPorQuestao * (pesoTotal || 60);
+
+  const cardResumo = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;">Termômetro da Meta (80% do Banco)</h3>
+        <span style="font-size:13px;font-weight:600;color:${seloDominio.cor};">${seloDominio.txt}</span>
+      </div>
+      <div style="margin:12px 0 6px;display:flex;justify-content:space-between;font-size:14px;">
+        <span><strong>${dominadas} / ${totalBanco}</strong> questões dominadas na última tentativa (${vistasTotal} já vistas)</span>
+        <strong>${pctDominio}%</strong>
+      </div>
+      <div style="position:relative;background:var(--paper-alt);height:12px;border-radius:6px;overflow:hidden;">
+        <div style="background:${seloDominio.cor};height:100%;width:${pctDominio}%;"></div>
+        <div title="Meta 80%" style="position:absolute;left:80%;top:0;bottom:0;width:2px;background:var(--ink);opacity:0.65;"></div>
+      </div>
+      <div class="muted" style="margin-top:6px;">
+        ${faltamMeta > 0 ? `Faltam <strong>${faltamMeta}</strong> questão(ões) dominada(s) para atingir 80% (${alvo80} de ${totalBanco}).` : `Você já domina pelo menos 80% do banco (${alvo80} questões)!`}
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);">
+        <div>
+          <div class="muted">Projeção na Prova Real (${pesoTotal} questões)</div>
+          <div style="font-size:20px;font-weight:700;color:${corMeta(pctProj)};margin-top:2px;">~${pontosArred} / ${pesoTotal} pts (${pctProj}%)</div>
+          <div class="muted">Meta: ${metaPontos} / ${pesoTotal} pts (80%)</div>
+        </div>
+        <div>
+          <div class="muted">Ritmo Médio de Resolução</div>
+          <div style="font-size:20px;font-weight:700;margin-top:2px;">${segsPorQuestao > 0 ? `${formatarDuracaoCurta(segsPorQuestao)} / questão` : 'Sem dados de tempo'}</div>
+          <div class="muted">${segsPorQuestao > 0 ? `Estimativa p/ ${pesoTotal} questões: ~${formatarDuracaoCurta(tempoProva60)}` : 'Finalize um simulado cronometrado'}</div>
+        </div>
+      </div>
+    </div>`;
+
+  // 4. Desempenho por Matéria com marca de 80% + cobertura
   const ordenado = Object.keys(porMateria)
     .map(m => {
       const d = porMateria[m];
       const pct = d.tent > 0 ? Math.round((d.acert / d.tent) * 100) : 0;
-      return { materia: m, ...d, pct };
+      return { materia: m, ...d, pct, vistasCount: d.vistas.size };
     })
     .sort((a,b) => a.pct - b.pct);
 
-  const linhas = ordenado.map(d => `
-    <div style="margin-bottom:12px;">
-      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
-        <span>${escapeHtml(d.materia)}</span><span>${d.pct}% (${d.acert}/${d.tent})</span>
+  const linhasMat = ordenado.map(d => `
+    <div style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;gap:8px;">
+        <span><strong>${escapeHtml(d.materia)}</strong> <span class="muted">(${d.vistasCount} de ${d.totalBanco} vistas)</span></span>
+        <span style="font-weight:600;color:${corMeta(d.pct)};">${d.pct}% (${d.acert}/${d.tent})</span>
       </div>
-      <div style="background:var(--paper-alt);height:8px;border-radius:4px;overflow:hidden;">
-        <div style="background:var(--gold);height:100%;width:${d.pct}%;"></div>
+      <div style="position:relative;background:var(--paper-alt);height:10px;border-radius:5px;overflow:hidden;">
+        <div style="background:${corMeta(d.pct)};height:100%;width:${d.pct}%;"></div>
+        <div title="Meta 80%" style="position:absolute;left:80%;top:0;bottom:0;width:2px;background:var(--ink);opacity:0.65;"></div>
       </div>
     </div>`).join('');
+  const cardMaterias = `<div class="card"><h3>Desempenho por Matéria</h3><p class="muted" style="margin-top:0;">A linha vertical marca a meta de 80%.</p>${linhasMat}</div>`;
 
-  return `<div class="card"><h3>Precisão Geral por Matéria</h3>${linhas}</div>`;
+  // 5. Gráfico de Evolução dos Simulados (últimos 12, inline SVG)
+  const ultimos = p.simulados.slice(-12);
+  const w = 640, h = 160, padL = 34, padR = 14, padT = 14, padB = 26;
+  const cw = w - padL - padR, ch = h - padT - padB;
+  const y80 = padT + ch * (1 - 0.8);
+  const barW = Math.min(34, Math.max(12, Math.floor(cw / Math.max(1, ultimos.length)) - 8));
+  const step = cw / Math.max(1, ultimos.length);
+
+  const barrasSvg = ultimos.map((sim, idx) => {
+    const pct = sim.totalQuestoes > 0 ? Math.round((sim.totalCorretas / sim.totalQuestoes) * 100) : 0;
+    const bh = Math.max(2, Math.round((pct / 100) * ch));
+    const bx = Math.round(padL + idx * step + (step - barW) / 2);
+    const by = padT + ch - bh;
+    const dataCurta = new Date(sim.data).toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit' });
+    return `
+      <rect x="${bx}" y="${by}" width="${barW}" height="${bh}" rx="3" fill="${corMeta(pct)}"></rect>
+      <text x="${bx + barW/2}" y="${Math.max(11, by - 4)}" text-anchor="middle" font-size="10" fill="currentColor">${pct}%</text>
+      <text x="${bx + barW/2}" y="${h - 6}" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.65">${dataCurta}</text>`;
+  }).join('');
+
+  const cardEvolucao = `
+    <div class="card">
+      <h3>Evolução nos Simulados</h3>
+      <p class="muted" style="margin-top:0;">Últimos ${ultimos.length} simulado(s) realizados — linha tracejada indica a meta de 80%.</p>
+      <div style="width:100%;overflow-x:auto;">
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:640px;height:auto;display:block;">
+          <line x1="${padL}" y1="${padT + ch}" x2="${w - padR}" y2="${padT + ch}" stroke="currentColor" stroke-opacity="0.2"/>
+          <line x1="${padL}" y1="${y80}" x2="${w - padR}" y2="${y80}" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity="0.55"/>
+          <text x="${padL - 4}" y="${y80 + 3}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.75">80%</text>
+          ${barrasSvg}
+        </svg>
+      </div>
+    </div>`;
+
+  // 6. O que estudar agora (top 3 assuntos abaixo de 80%)
+  const prioridades = Object.values(porAssunto)
+    .map(a => ({ ...a, pct: Math.round((a.acert / a.tent) * 100), erros: a.tent - a.acert }))
+    .filter(a => a.pct < 80)
+    .sort((a, b) => a.pct - b.pct || b.erros - a.erros)
+    .slice(0, 3);
+
+  const listaPrioridades = prioridades.length > 0
+    ? prioridades.map(a => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line);">
+          <div>
+            <strong>${escapeHtml(a.assunto)}</strong>
+            <div class="muted">${escapeHtml(a.materia)} · <span style="color:${corMeta(a.pct)};font-weight:600;">${a.pct}%</span> (${a.acert}/${a.tent} acertos)</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn secundario" data-acao="ir-estudar-assunto" data-materia="${escapeAttr(a.materia)}" data-assunto="${escapeAttr(a.assunto)}">Ver aula</button>
+            <button class="btn" data-acao="estudar-treinar" data-materia="${escapeAttr(a.materia)}" data-assunto="${escapeAttr(a.assunto)}">Treinar</button>
+          </div>
+        </div>`).join('')
+    : `<p class="muted">Todos os assuntos que você já praticou estão com 80% ou mais de acerto!</p>`;
+
+  const cardPrioridades = `
+    <div class="card">
+      <h3>O que estudar agora</h3>
+      <p class="muted" style="margin-top:0;">Assuntos abaixo da meta de 80% que mais vão subir sua nota.</p>
+      ${listaPrioridades}
+    </div>`;
+
+  return cardResumo + cardMaterias + cardEvolucao + cardPrioridades;
 }
 
 /* ===================== IMPORTAR JSON ===================== */
@@ -1747,6 +1908,7 @@ function ligarEventosGlobais(){
       }
       case 'iniciar-simulado': iniciarSimulado(); break;
       case 'estudar-abrir': ui.estudoAssunto = { materia: el.getAttribute('data-materia'), assunto: el.getAttribute('data-assunto') }; render(); window.scrollTo(0, 0); break;
+      case 'ir-estudar-assunto': ui.subtela = 'estudar'; ui.estudoAssunto = { materia: el.getAttribute('data-materia'), assunto: el.getAttribute('data-assunto') }; render(); window.scrollTo(0, 0); break;
       case 'estudar-voltar': ui.estudoAssunto = null; render(); break;
       case 'estudar-treinar': treinarAssunto(el.getAttribute('data-materia'), el.getAttribute('data-assunto')); break;
       case 'responder': responderQuestao(el.getAttribute('data-qid'), el.getAttribute('data-letra')); break;
