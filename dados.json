@@ -4625,6 +4625,606 @@
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-2097e9f45b",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Coordenadas geográficas",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "No Sistema de Coordenadas Geográficas apresentado na apostila, um ponto de interesse localizado no Brasil aparece registrado com Latitude -22.326 e Longitude -42.669. Sobre os conceitos de latitude, longitude e o significado desses sinais negativos, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "A latitude varia de 0º a 180º a partir do meridiano de Greenwich, e o sinal negativo indica posição a leste.",
+            "B": "A latitude é o afastamento em graus da linha do Equador (0º a 90º), indicando o sinal negativo posição ao sul; a longitude é o afastamento do meridiano de Greenwich (0º a 180º), indicando o sinal negativo posição a oeste.",
+            "C": "A longitude é representada pelas linhas horizontais da grade de coordenadas e varia de 0º a 90º Norte ou Sul.",
+            "D": "O sinal negativo na latitude indica posição ao norte da linha do Equador, enquanto o sinal negativo na longitude indica posição a leste de Greenwich.",
+            "E": "Latitude e longitude variam igualmente de 0º a 90º, sendo ambas medidas exclusivamente a partir da linha do Equador."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: a latitude é o afastamento, medido em graus (0º a 90º), da linha do Equador (linhas horizontais), sendo Norte (+) e Sul (-); a longitude é o afastamento, medido em graus (0º a 180º), do meridiano de Greenwich (linhas verticais), sendo Leste (+) e Oeste (-). No exemplo da apostila, Latitude -22.326 indica sul do Equador e Longitude -42.669 indica oeste de Greenwich. A, C, D e E invertem os referenciais, os intervalos ou os sinais. Apostila, cap. Coordenadas Geográficas, p. 48-49.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-828ba6ea56",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Coordenadas geográficas",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Durante o trabalho de coleta em um setor rural, um Recenseador precisa registrar as coordenadas geográficas de um estabelecimento agropecuário que possui sede construída em seu interior. De acordo com a apostila, qual é o procedimento correto para essa captura?",
+          "alternativas": {
+            "A": "A captura nas áreas rurais é sempre automática, ocorrendo assim que o Recenseador entra na estrada de acesso ao setor.",
+            "B": "A captura deve ser feita manualmente pelo Recenseador, posicionando-se com o DMC na entrada da edificação que representa a sede do estabelecimento, caso haja.",
+            "C": "A captura deve ser realizada manualmente apenas no limite externo do setor censitário, sem necessidade de ir até a sede.",
+            "D": "A captura de coordenadas é facultativa em áreas rurais quando o estabelecimento já possuir ponto de referência registrado.",
+            "E": "O ponto de coordenadas deve ser obtido exclusivamente no computador do Posto Censitário, dispensando o uso do GPS do DMC."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: nas áreas rurais, todas as capturas de coordenadas geográficas dos estabelecimentos devem ser realizadas manualmente, posicionando-se o Recenseador com o DMC no local correto antes de permitir o registro do ponto; como as coordenadas representam o ponto de acesso à unidade, o local ideal de captura é na entrada da edificação que representa a sede do estabelecimento, caso haja. A erra ao dizer que é automática. C, D e E contrariam as regras de captura em campo. Apostila, cap. Coordenadas Geográficas, p. 49.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-c7715c0fd3",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Coordenadas geográficas",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Ao planejar e executar a coleta em um setor rural extenso, um Recenseador decide deixar o mapa em papel no Posto Censitário para trabalhar confiando exclusivamente no receptor GPS integrado ao DMC. Segundo as orientações da apostila sobre coordenadas geográficas e navegação, essa postura está",
+          "alternativas": {
+            "A": "correta, pois o GPS do DMC elimina completamente a necessidade de interpretar o mapa impresso em campo.",
+            "B": "correta, desde que o Recenseador tenha visualizado o ponto de interesse no computador do Posto Censitário antes de sair.",
+            "C": "incorreta apenas nos dias chuvosos, sendo recomendada em condições climáticas favoráveis.",
+            "D": "incorreta, pois confiar exclusivamente no GPS ou deixar de utilizar o mapa em papel são erros que devem ser evitados, já que a tecnologia auxilia o trabalho, mas a interpretação correta depende do Recenseador.",
+            "E": "incorreta apenas porque o GPS do DMC não funciona em setores classificados como área rural."
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta: a apostila alerta expressamente que confiar exclusivamente no GPS ou deixar de utilizar o mapa em papel são erros que devem ser evitados, pois a tecnologia auxilia o trabalho, mas a interpretação correta das informações depende do Recenseador. A, B, C e E contrariam diretamente essa recomendação. Apostila, cap. Coordenadas Geográficas, p. 50.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-c9146bfb8c",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estabelecimento agropecuário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Para explicar a diferença entre data de referência e período de referência no Censo Agropecuário, a apostila utiliza um exemplo em que a data de referência é 31/12/2025 e o período de referência é de 01/01/2025 a 31/12/2025. Nesse exemplo, as informações coletadas devem considerar",
+          "alternativas": {
+            "A": "apenas a produção vendida exatamente no dia 31/12/2025, desconsiderando o restante do ano.",
+            "B": "a situação existente na data de referência e os acontecimentos ocorridos ao longo de todo o ano do período de referência.",
+            "C": "exclusivamente os acontecimentos previstos para o ano seguinte à data de referência.",
+            "D": "a média da produção dos últimos dez anos anteriores à data de referência.",
+            "E": "somente os estabelecimentos fundados entre 01/01/2025 e 31/12/2025."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: a data de referência indica o momento específico ao qual determinadas informações devem se referir (situação existente na data), e o período de referência corresponde ao intervalo de tempo considerado para o levantamento de determinadas informações (acontecimentos ocorridos ao longo de todo o ano). A, C, D e E distorcem esses conceitos fundamentais. Apostila, cap. Estabelecimento Agropecuário, p. 51.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-fe073342c5",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estabelecimento agropecuário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Ao percorrer um setor censitário rural que contém também um pequeno povoado, o Recenseador encontra uma mercearia, uma escola municipal, uma igreja, um posto de saúde, três casas residenciais sem produção e duas propriedades com criação de gado leiteiro para venda. De acordo com o conceito de unidades recenseáveis no 12º Censo Agropecuário, quais dessas unidades devem ser recenseadas?",
+          "alternativas": {
+            "A": "Apenas as duas propriedades com criação de gado leiteiro, pois somente estabelecimentos agropecuários são recenseados.",
+            "B": "Todas as unidades encontradas, incluindo lojas, escolas, igrejas e residências, para garantir cobertura completa do setor.",
+            "C": "As duas propriedades com gado leiteiro e as três casas residenciais, excluindo apenas os prédios públicos.",
+            "D": "As duas propriedades com gado leiteiro e a mercearia, por esta comercializar alimentos de origem agrícola.",
+            "E": "Todas as edificações do setor, exceto o posto de saúde e a escola municipal."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: no Censo Agropecuário, apenas os estabelecimentos agropecuários (unidades com produção e/ou exploração, total ou parcial, dedicada à atividade agropecuária, florestal e aquícola) são unidades recenseáveis; lojas, escolas, hospitais, igrejas e unidades domiciliares não fazem parte da coleta do Censo Agro. B, C, D e E incluem unidades não recenseáveis. Apostila, cap. Estabelecimento Agropecuário, p. 51.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-9d18b3045e",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estabelecimento agropecuário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um Recenseador visita uma chácara habitada por um casal aposentado. No quintal da residência, há um jardim, quatro árvores frutíferas, uma pequena horta doméstica e cinco galinhas. Os moradores informam que não vendem nem trocam nada e que mantêm essas plantas e animais apenas por passatempo, lazer e pelo prazer de colher uma fruta no pé ou comer um ovo fresco, comprando no mercado os alimentos de sua rotina. Essa chácara deve ser considerada",
+          "alternativas": {
+            "A": "unidade recenseável, pois toda propriedade rural com galinhas e árvores frutíferas constitui estabelecimento agropecuário.",
+            "B": "unidade recenseável apenas para o registro das galinhas, excluindo-se a horta doméstica.",
+            "C": "unidade não recenseável, pois a produção destina-se exclusivamente ao lazer, passatempo ou deleite dos moradores.",
+            "D": "estabelecimento de subsistência, independentemente de a família depender ou não dessa produção para seu sustento.",
+            "E": "unidade recenseável de lavoura permanente, em razão da presença das quatro árvores frutíferas."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: quando há apenas quintal, jardim, árvores frutíferas, horta doméstica ou alguns animais mantidos exclusivamente para deleite, passatempo e lazer dos moradores, não há atividade agropecuária investigada pelo Censo Agropecuário, tratando-se de unidade não recenseável. A, B, D e E classificam indevidamente a situação de lazer como estabelecimento recenseável. Apostila, cap. Estabelecimento Agropecuário, p. 52-54.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-28071aa0a3",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estabelecimento agropecuário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Sobre o conceito de \"produção de subsistência\" adotado no 12º Censo Agropecuário, Florestal e Aquícola, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "Configura-se apenas quando 100% da produção é consumida pela família, sendo descaracterizada se houver qualquer venda ou troca de excedente.",
+            "B": "É aquela voltada para atender às necessidades vitais do produtor e de sua família, podendo eventualmente parte da produção ser vendida ou trocada, de modo que a alimentação familiar depende, totalmente ou em sua maior parte, dessa atividade.",
+            "C": "Corresponde a qualquer horta de quintal mantida por moradores urbanos ou rurais para lazer nos fins de semana.",
+            "D": "Não é investigada pelo Censo Agropecuário, que recenseia somente estabelecimentos com faturamento anual comprovado.",
+            "E": "Refere-se exclusivamente à coleta de frutas silvestres realizada em parques públicos municipais."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: a produção de subsistência é aquela na qual os alimentos produzidos atendem às necessidades vitais do produtor e de sua família, podendo eventualmente parte ser comercializada por venda ou troca para atender a outras necessidades, dependendo a quantidade, qualidade ou diversidade dos alimentos consumidos pela família, totalmente ou em sua maior parte, da atividade agropecuária. A erra ao proibir eventual venda/troca. C confunde com lazer. D erra porque a subsistência é recenseável. E distorce o conceito. Apostila, cap. Estabelecimento Agropecuário, p. 53.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-a885639b99",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estabelecimento agropecuário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Ao passar em frente a uma propriedade rural cercada por muros altos, o Recenseador observa algumas bananeiras e um pequeno galinheiro e suspeita tratar-se apenas de um sítio de lazer. De acordo com a apostila, como ele deve proceder para definir se a propriedade é ou não uma unidade recenseável?",
+          "alternativas": {
+            "A": "Decidir diretamente com base na observação feita sobre o muro e seguir para a próxima propriedade, para economizar tempo.",
+            "B": "Registrar imediatamente todos os animais e plantas visíveis do lado de fora, sem precisar abordar os moradores.",
+            "C": "Consultar o vizinho mais próximo e, se este confirmar tratar-se de lazer, excluir o endereço da lista prévia.",
+            "D": "Abordar e perguntar sempre à pessoa encontrada na propriedade se ali existe atividade agropecuária, florestal ou aquícola, deixando a classificação a cargo do questionário de abordagem inicial.",
+            "E": "Fotografar a propriedade pelo DMC e aguardar o retorno do Analista Censitário Estadual para definir o enquadramento."
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta: a apostila orienta que não é possível identificar apenas olhando através da cerca ou sobre o muro se existe atividade recenseável; o Recenseador deve sempre perguntar à pessoa encontrada na propriedade, e a classificação será realizada pelo questionário de abordagem inicial, e não por uma decisão direta do Recenseador. A, B, C e E contrariam esse procedimento obrigatório. Apostila, cap. Estabelecimento Agropecuário, p. 53.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-006cca31ee",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estabelecimento agropecuário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Nem toda criação de animais configura atividade agropecuária para fins do 12º Censo Agropecuário, Florestal e Aquícola. De acordo com a apostila, são exemplos de criações NÃO recenseáveis:",
+          "alternativas": {
+            "A": "criação de abelhas para produção de mel e criação de rãs em cativeiro.",
+            "B": "criação exclusiva de pássaros, cães e gatos, bem como a criação de animais destinados a experiências de laboratório ou à produção de soros e vacinas.",
+            "C": "criação de suínos para subsistência familiar e recria de bovinos em pequena propriedade urbana.",
+            "D": "criação de jacarés e moluscos em meio aquático com finalidade comercial.",
+            "E": "avicultura de pequeno porte voltada para a venda de ovos em feiras municipais."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: a apostila especifica que a criação exclusiva de pássaros, cães e gatos e a criação de animais destinados a experiências de laboratório ou à produção de soros, vacinas e produtos similares não são consideradas atividades agropecuárias, florestais e aquícolas (não recenseáveis). A, C, D e E são atividades recenseáveis (criação de animais e aquicultura). Apostila, cap. Estabelecimento Agropecuário, p. 54 e 56.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-129e7ba20d",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estabelecimento agropecuário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "A apostila relaciona determinados locais que devem ser automaticamente excluídos do Censo Agro 2027, independentemente do que cultivam. Assinale a alternativa que apresenta SOMENTE locais automaticamente excluídos (não recenseáveis).",
+          "alternativas": {
+            "A": "Agrovilas, fazendas de café e áreas de cultivo hidropônico.",
+            "B": "Propriedades em área urbana com horta comercial, reservas extrativistas e sítios de subsistência.",
+            "C": "Hortos, postos zootécnicos, estações experimentais, hotéis-fazenda e locais de lazer, conventos e igrejas, hospitais, asilos e orfanatos, escolas profissionalizantes e patronatos, prisões e reformatórios.",
+            "D": "Projetos de assentamento, terras indígenas com roça comunitária e propriedades com menos de 5 hectares.",
+            "E": "Estabelecimentos com lavoura temporária de subsistência, pesque-pagues com criação de peixes e granjas de aves."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta e reúne os locais listados na página 55 da apostila como automaticamente excluídos do Censo Agro 2027, independentemente do que cultivam: hortos, postos zootécnicos e estações experimentais; hotéis-fazenda e locais de lazer; conventos e igrejas; hospitais, asilos e orfanatos; escolas profissionalizantes e patronatos; prisões e reformatórios. As demais alternativas listam unidades e atividades recenseáveis. Apostila, cap. Estabelecimento Agropecuário, p. 54-55.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-c4e11caea1",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estabelecimento agropecuário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um pequeno produtor cultiva alface e tomate sem utilização de solo, por meio de solução nutritiva balanceada com água e nutrientes (hidroponia), em um terreno de 200 m² localizado na área urbana de um município, vendendo toda a produção em feiras locais. Considerando o conceito de estabelecimento agropecuário e os exemplos de atividades da apostila, essa unidade",
+          "alternativas": {
+            "A": "não deve ser recenseada, por estar situada em área urbana e ter área inferior a um hectare.",
+            "B": "não deve ser recenseada, pois o cultivo sem solo (hidroponia) não é considerado atividade agropecuária.",
+            "C": "deve ser recenseada apenas se pertencer a uma pessoa jurídica com registro industrial.",
+            "D": "deve ser recenseada apenas se o valor anual da produção ultrapassar um limite mínimo definido pelo IBGE.",
+            "E": "deve ser recenseada como estabelecimento agropecuário, pois o conceito independe de tamanho, forma jurídica, localização (rural ou urbana) ou valor da produção, e a hidroponia é atividade investigada."
+          },
+          "gabarito": "E",
+          "comentario": "A alternativa E está correta: o conceito de estabelecimento agropecuário independe de tamanho, forma jurídica, localização (área rural ou urbana) e valor da produção, desde que tenha objetivo de produção para venda ou subsistência; além disso, o cultivo em outros meios, como a hidroponia, consta expressamente entre os exemplos de atividades investigadas. A, B, C e D impõem restrições que não existem no conceito oficial. Apostila, cap. Estabelecimento Agropecuário, p. 55-56.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-68180b1756",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estabelecimento agropecuário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Em relação às atividades de aquicultura e ao enquadramento de estabelecimentos do tipo \"pesque-pague\" no 12º Censo Agropecuário, Florestal e Aquícola, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "Todo pesque-pague é automaticamente recenseado, mesmo quando apenas compra peixes já criados de terceiros para soltar nos tanques.",
+            "B": "Nenhum pesque-pague é recenseado, por se tratar sempre de estabelecimento exclusivo de lazer.",
+            "C": "O pesque-pague é considerado estabelecimento agropecuário quando nele houver criação e engorda de peixes; se houver somente compra de peixes criados, não deve ser considerado.",
+            "D": "A aquicultura abrange exclusivamente a criação de peixes de água doce, não incluindo camarões, moluscos, jacarés ou rãs.",
+            "E": "O pesque-pague só é recenseado se possuir também lavoura temporária ou permanente na mesma propriedade."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: conforme a apostila, o pesque-pague é considerado estabelecimento agropecuário quando nele houver criação e engorda de peixes; porém, se houver somente compra de peixes criados, não deve ser considerado. A e B adotam posições absolutas incorretas. D erra porque a aquicultura inclui criação de peixes, camarões, moluscos, jacarés e rãs. E cria exigência inexistente. Apostila, cap. Estabelecimento Agropecuário, p. 56.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-0d5e45b578",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Produtores sem área",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "No âmbito do 12º Censo Agropecuário, Florestal e Aquícola, o que caracteriza um \"produtor sem área\" e qual deve ser a conduta do Recenseador ao identificá-lo?",
+          "alternativas": {
+            "A": "É o produtor que não possui escritura registrada em cartório; o Recenseador não deve aplicar o questionário até a regularização fundiária.",
+            "B": "É o produtor que desenvolve atividades agropecuárias sem possuir área própria ou espaço físico delimitado, utilizando recursos naturais ou áreas temporariamente disponíveis; sua atividade deve ser registrada e o questionário aplicado.",
+            "C": "É o trabalhador assalariado de grandes fazendas; o Recenseador deve aplicar um questionário separado para cada funcionário.",
+            "D": "É o proprietário que deixou suas terras sem produção durante todo o período de referência; o Recenseador deve excluí-lo da coleta.",
+            "E": "É o produtor urbano que pratica hidroponia em estufas; o Recenseador deve cadastrá-lo apenas na lista prévia, sem questionário."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: produtores sem área são aqueles que realizam atividades produtivas sem possuir área própria ou espaço físico delimitado, utilizando recursos naturais ou áreas disponíveis temporariamente; quando isso ocorre, a atividade desenvolvida deve ser registrada e o questionário também deve ser aplicado. A, C, D e E confundem o conceito ou contrariam a obrigatoriedade da coleta. Apostila, cap. Produtores sem área, p. 57.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-ee20c8e574",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Produtores sem área",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um Recenseador encontra, em sua área de coleta, dois produtores que não possuem terras próprias nem área delimitada: o primeiro é um apicultor que instala suas colmeias em matas e em propriedades de terceiros para produzir mel; o segundo é um extrativista que coleta babaçu e castanha-do-brasil em matas nativas. De acordo com a apostila, esses dois produtores",
+          "alternativas": {
+            "A": "não devem ser recenseados, pois a ausência de área delimitada impede o preenchimento do questionário.",
+            "B": "devem ser recenseados apenas se pagarem aluguel formal pelo uso das matas onde atuam.",
+            "C": "são exemplos típicos de produtores sem área, devendo ter suas atividades registradas com aplicação do questionário.",
+            "D": "devem ter sua produção somada ao questionário do proprietário da fazenda mais próxima.",
+            "E": "enquadram-se como unidades não recenseáveis por realizarem atividades eventuais."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: o produtor de mel que instala colmeias em matas ou em áreas de outros estabelecimentos agropecuários e o extrativista que coleta produtos de matas ou florestas (como babaçu, castanha-do-brasil, látex ou lenha) são citados expressamente como exemplos de produtores sem área, devendo ter sua atividade registrada e o questionário aplicado. A, B, D e E contrariam essa regra. Apostila, cap. Produtores sem área, p. 57.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-8de00f1be5",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Produtores sem área",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Entre os exemplos de produtores sem área previstos na apostila, incluem-se aqueles que exercem atividades eventuais dependentes da melhor época do ano. Assinale a alternativa que apresenta corretamente dois desses exemplos.",
+          "alternativas": {
+            "A": "Criador de animais em beira de estradas e produtor que trabalha em vazantes de rios ou roças itinerantes, mas que na data de referência não ocupava mais essas áreas.",
+            "B": "Proprietário de hotel-fazenda com horta ornamental e dono de canil comercial de cães de raça.",
+            "C": "Diretor de escola profissionalizante agrícola e administrador de estação experimental pública.",
+            "D": "Comerciante de insumos agropecuários na área urbana e transportador autônomo de grãos.",
+            "E": "Produtor que possui 100 hectares próprios em atividade contínua na data de referência e empresa de confinamento exclusivo de gado de terceiros."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: a apostila cita expressamente como exemplos de produtores sem área o criador de animais em beira de estradas e o produtor que trabalha em vazantes de rios, roças itinerantes ou em beira de estradas, mas que na data de referência não ocupava mais essas áreas. B e C citam atividades/locais não recenseáveis. D cita comércio e transporte. E cita produtor com área própria e boitel sem animais próprios. Apostila, cap. Produtores sem área, p. 57.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-9558940339",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Produtores sem área",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um agricultor cultivou milho e feijão durante o período de referência em um terreno cedido em comodato (emprestado sem pagamento), mas encerrou a colheita e devolveu a terra ao dono antes da data de referência, não estando mais nessas terras nessa data. Para fins do Censo Agropecuário, esse agricultor",
+          "alternativas": {
+            "A": "deixa de ser investigado, pois a posse da terra na data de referência é obrigatória para qualquer coleta.",
+            "B": "enquadra-se como produtor sem área, pois produziu no período de referência em terras em comodato, mas na data de referência não estava mais nessas terras.",
+            "C": "deve ter sua produção declarada como se fosse do dono da terra, ainda que este não tenha participado do cultivo.",
+            "D": "só pode ser considerado produtor sem área se o uso da terra tivesse sido mediante arrendamento pago, e não em comodato.",
+            "E": "deve ser classificado como unidade não recenseável, por não possuir área própria nem contrato de parceria."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: a apostila inclui expressamente entre os produtores sem área o produtor que produziu em terras próprias, arrendadas, em comodato (terra emprestada, sem pagar), em parceria ou ocupadas, mas que na data de referência não estava mais nessas terras. A, C, D e E contrariam essa definição. Apostila, cap. Produtores sem área, p. 57.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-302e16fd39",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Produtores sem área",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Considere o caso apresentado na apostila envolvendo o Sr. Mário e o Sr. Jorge: durante o trabalho de campo, o Recenseador chega à propriedade do Sr. Mário, que informa ter arrendado sua terra durante o período de referência para o Sr. Jorge, o qual realizou atividades agropecuárias no local, mas a partir da data de referência não estava mais em posse da área. Nesse caso, como o Recenseador deve proceder?",
+          "alternativas": {
+            "A": "Coletar com o Sr. Mário toda a produção do Sr. Jorge, registrando o Sr. Mário como produtor com área.",
+            "B": "Encerrar o atendimento sem coletar a produção do Sr. Jorge, pois ele já deixou a propriedade antes da data de referência.",
+            "C": "Caso consiga localizar o Sr. Jorge, apresentar-se, explicar sobre o Censo Agropecuário, coletar as informações referentes àquela produção e assinalar, em quadro específico do questionário, o item que identifica o produtor sem área.",
+            "D": "Registrar o Sr. Jorge no endereço do Sr. Mário como produtor com área arrendada, mantendo a área total da fazenda no questionário do Sr. Jorge.",
+            "E": "Transferir o caso ao Agente Censitário de Informática para que a entrevista seja feita posteriormente por e-mail."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C reproduz exatamente a orientação da apostila para o caso do Sr. Mário e do Sr. Jorge: se o Recenseador conseguir localizar o Sr. Jorge, deve apresentar-se, explicar sobre o Censo Agropecuário e realizar a coleta das informações referentes àquela produção, assinalando, em quadro específico do questionário, o item que identifica o produtor sem área. A, B, D e E contrariam o procedimento descrito. Apostila, cap. Produtores sem área, p. 57-58.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-be4563edf2",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Situações especiais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Durante a coleta em um setor rural, o Recenseador identifica uma grande indústria de laticínios que possui, anexa à fábrica, uma fazenda própria dedicada à criação de vacas leiteiras que fornecem parte da matéria-prima. Sabendo que a atividade principal da empresa é a indústria, como o Censo Agropecuário deve proceder nesse caso?",
+          "alternativas": {
+            "A": "Excluir completamente a empresa da coleta, pois estabelecimentos ligados a indústrias nunca são investigados pelo Censo Agropecuário.",
+            "B": "Investigar tanto a atividade industrial (produção fabril, vendas, trabalhadores e salários da fábrica) quanto a criação de gado no mesmo questionário.",
+            "C": "Investigar somente a parte diretamente ligada à atividade agropecuária, florestal e aquícola, pois os dados referentes à atividade industrial serão coletados por outras pesquisas do IBGE.",
+            "D": "Coletar apenas os salários e o número de trabalhadores da fábrica, desconsiderando o rebanho bovino.",
+            "E": "Solicitar à empresa que escolha se prefere responder pela parte industrial ou pela parte agropecuária."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: ao encontrar estabelecimentos agropecuários pertencentes a indústrias cuja atividade principal seja a própria indústria, o Censo Agropecuário deverá investigar somente a parte diretamente ligada à atividade agropecuária, florestal e aquícola; os dados referentes à atividade industrial (produção, venda, trabalhadores, salários etc.) serão coletados por outras pesquisas do IBGE. A, B, D e E contrariam essa regra. Apostila, cap. Situações especiais, p. 59.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-705ab0113f",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Situações especiais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um Recenseador visita uma unidade especializada em confinamento de gado (boitel) que recebe 800 bois pertencentes a diversos pecuaristas da região, cobrando pela engorda. Ao entrevistar o responsável, constata-se que o boitel não possui nenhum animal próprio e não desenvolve nenhuma outra atividade agropecuária, florestal ou aquícola. Segundo a apostila, essa unidade",
+          "alternativas": {
+            "A": "não deve ser considerada estabelecimento agropecuário, e os 800 bois de terceiros deverão ser contados nos estabelecimentos dos respectivos proprietários.",
+            "B": "deve ser considerada estabelecimento agropecuário, registrando-se os 800 bois de terceiros como efetivo próprio do boitel.",
+            "C": "deve ser considerada estabelecimento agropecuário apenas se o tempo de confinamento dos bois de terceiros superar seis meses.",
+            "D": "não deve ser considerada estabelecimento agropecuário, e os 800 bois de terceiros não devem ser contados em nenhum estabelecimento do Censo.",
+            "E": "deve ser recenseada como unidade de produção industrial, registrando-se apenas o faturamento dos serviços prestados."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: as unidades especializadas em confinamento de gado (boitel) só serão consideradas estabelecimentos agropecuários se possuírem animais próprios ou se desenvolverem outra atividade agropecuária; os animais pertencentes a terceiros deverão ser contados nos estabelecimentos dos respectivos proprietários. B, C, D e E violam essa diretriz. Apostila, cap. Situações especiais, p. 59.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-8661e07360",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Situações especiais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "A apostila destaca que propriedade rural e estabelecimento agropecuário não são a mesma coisa. Sobre a relação entre esses dois conceitos, assinale a alternativa INCORRETA.",
+          "alternativas": {
+            "A": "Nem toda propriedade rural é um estabelecimento agropecuário, como ocorre nos casos de sítios de lazer ou unidades produtoras de vacinas.",
+            "B": "Uma única propriedade rural pode ter mais de um estabelecimento agropecuário quando diferentes produtores exploram partes distintas da área, cada um com sua própria produção.",
+            "C": "Mais de uma propriedade rural pode formar um único estabelecimento agropecuário quando um mesmo produtor explora áreas de diferentes proprietários (por aluguel, parceria, comodato etc.), atendidas as condições necessárias.",
+            "D": "A correspondência entre propriedade rural e estabelecimento agropecuário é sempre exata de um para um, definida exclusivamente pela matrícula do imóvel no cartório.",
+            "E": "Compreender a diferença entre propriedade rural e estabelecimento agropecuário é fundamental para o correto preenchimento do questionário."
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D é a incorreta (gabarito da questão): propriedade rural e estabelecimento agropecuário NÃO têm correspondência fixa de um para um, pois nem toda propriedade é estabelecimento, uma propriedade pode conter mais de um estabelecimento e mais de uma propriedade pode formar um único estabelecimento. A, B, C e E reproduzem corretamente o conteúdo da apostila. Apostila, cap. Situações especiais, p. 60.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-f2d392fe3b",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Situações especiais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Dentro de uma única fazenda pertencente a um só proprietário, três produtores distintos arrendam cada um uma gleba separada, decidindo de forma independente o que plantar, utilizando seus próprios recursos e mantendo produções separadas. De acordo com a apostila, quantos estabelecimentos agropecuários devem ser considerados nessa situação?",
+          "alternativas": {
+            "A": "Apenas um estabelecimento, em nome do proprietário legal da fazenda.",
+            "B": "Três estabelecimentos agropecuários distintos, pois diferentes produtores exploram partes distintas da mesma propriedade, cada um com sua própria produção.",
+            "C": "Quatro estabelecimentos: um para o proprietário e um para cada arrendatário, mesmo que o proprietário não produza nada.",
+            "D": "Nenhum estabelecimento, pois áreas arrendadas dentro de uma mesma propriedade são excluídas da coleta.",
+            "E": "Apenas um estabelecimento comunitário, com preenchimento de um único questionário coletivo."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: uma única propriedade rural pode ter mais de um estabelecimento agropecuário quando, dentro da mesma propriedade, diferentes produtores exploram partes distintas da área, cada um com sua própria produção; nesse caso, cada exploração corresponde a um estabelecimento agropecuário diferente. A, C, D e E desrespeitam essa distinção. Apostila, cap. Situações especiais, p. 60.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-03650e4387",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Situações especiais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um estabelecimento agropecuário de área contínua estende-se por dois setores censitários vizinhos dentro do mesmo município: 70% de suas terras ficam no setor 0012 e 30% ficam no setor 0013. A residência do produtor, onde funciona a administração dos trabalhos do estabelecimento, está situada dentro da área do estabelecimento no setor 0013. Onde esse estabelecimento deve ser recenseado?",
+          "alternativas": {
+            "A": "No setor 0012, pois é onde se localiza a maior parte de suas terras.",
+            "B": "Em ambos os setores, dividindo-se a produção proporcionalmente entre 70% no setor 0012 e 30% no setor 0013.",
+            "C": "No setor 0013, pois o estabelecimento que se estende por mais de um setor censitário deve ser recenseado no setor onde estiver localizada a sua Sede.",
+            "D": "Em qualquer um dos dois setores, a critério do Recenseador que chegar primeiro à porteira.",
+            "E": "No setor 0012, pois a residência do produtor nunca pode ser considerada Sede do estabelecimento."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: Sede é o local destinado à administração dos trabalhos do estabelecimento, desde que localizada na área do estabelecimento (em muitos casos, a residência do produtor). O estabelecimento cuja área se estenda por mais de um setor censitário será recenseado no setor onde estiver localizada a sua Sede (neste caso, setor 0013). A regra da maior parte das terras só se aplica na inexistência da Sede. A, B, D e E erram o critério de prioridade da Sede. Apostila, cap. Situações especiais, p. 61.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-99d690a0e7",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Situações especiais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Uma fazenda de área contínua atravessa a divisa entre o Município X e o Município Y, não possuindo nenhuma edificação destinada à administração dos trabalhos (inexistência de Sede) em seu interior. Sabe-se que 65% das terras estão no Município X e 35% no Município Y. Considerando as regras da apostila sobre estabelecimentos em mais de um setor ou município, como deve ser feito o recenseamento?",
+          "alternativas": {
+            "A": "Na inexistência da Sede, o estabelecimento será recenseado no setor em que estiver localizada a maior parte de suas terras, ou seja, no Município X.",
+            "B": "A fazenda deve ser dividida em dois estabelecimentos, um para cada município, independentemente de ser área contínua.",
+            "C": "O estabelecimento não deve ser recenseado até que o produtor construa uma sede administrativa.",
+            "D": "A produção deve ser computada no município onde o produtor mantém sua residência urbana.",
+            "E": "O estabelecimento deve ser recenseado no setor do Município Y, por possuir menor área e facilitar a coleta."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: para estabelecimentos que se estendem por mais de um setor ou município, toda a produção é computada no setor/município onde estiver a Sede; na inexistência da Sede (como no caso descrito), o estabelecimento será recenseado no setor em que estiver localizada a maior parte de suas terras (Município X). B, C, D e E contrariam essa regra. Apostila, cap. Situações especiais, p. 61-62.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-1fef777382",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Situações especiais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um produtor explora duas áreas não contínuas (separadas fisicamente por terras de terceiros) dentro do mesmo município. Ambas estão subordinadas à administração única do produtor e compartilham as mesmas máquinas e implementos agrícolas, porém cada área possui sua própria equipe fixa de trabalhadores, sem compartilhamento de pessoal entre elas. De acordo com as quatro condições da apostila para áreas não contínuas, essas duas áreas devem ser consideradas",
+          "alternativas": {
+            "A": "um único estabelecimento agropecuário, pois atendem a três das quatro condições exigidas.",
+            "B": "dois estabelecimentos agropecuários distintos, pois as quatro condições devem ser atendidas simultaneamente, e a condição de utilizar os mesmos recursos humanos não foi cumprida.",
+            "C": "um único estabelecimento agropecuário, bastando que estejam situadas no mesmo município e sob a mesma administração.",
+            "D": "produtores sem área, por não formarem um polígono contínuo no mapa do setor.",
+            "E": "um único estabelecimento, desde que a distância entre as duas áreas seja inferior a 1 quilômetro."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: áreas não contínuas exploradas por um mesmo produtor só formam um único estabelecimento se atenderem SIMULTANEAMENTE às quatro condições: (1) estar no mesmo município; (2) utilizar os mesmos recursos técnicos (máquinas, implementos, animais de trabalho); (3) utilizar os mesmos recursos humanos (mesmo pessoal); e (4) estar subordinadas a uma única administração. Se qualquer uma das quatro condições não for atendida, a área deve ser considerada como outro estabelecimento agropecuário. A, C, D e E contrariam a exigência simultânea. Apostila, cap. Situações especiais, p. 61-62.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-27eafa9ec2",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Situações especiais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um produtor rural explora, no Município A, um terreno contínuo composto por 15,5 hectares de terras próprias e 4,5 hectares de terras arrendadas contíguas, onde desenvolve sua produção agrícola. Já no Município B, outro produtor explora cinco áreas não contínuas (de 20 ha, 25 ha, 10 ha, 5 ha e 15 ha) que atendem simultaneamente às quatro condições previstas na apostila. Nesses dois casos, respectivamente, deve-se considerar:",
+          "alternativas": {
+            "A": "dois estabelecimentos no Município A (15,5 ha e 4,5 ha) e cinco estabelecimentos no Município B.",
+            "B": "um único estabelecimento de 20 ha no Município A e cinco estabelecimentos distintos no Município B.",
+            "C": "dois estabelecimentos no Município A e um único estabelecimento de 75 ha no Município B.",
+            "D": "um único estabelecimento de 15,5 ha no Município A (excluindo-se a área arrendada) e um único estabelecimento de 75 ha no Município B.",
+            "E": "um único estabelecimento de 20 ha no Município A e um único estabelecimento de 75 ha no Município B."
+          },
+          "gabarito": "E",
+          "comentario": "A alternativa E está correta e corresponde exatamente aos Exemplos 1 e 2 da apostila (p. 63-64). No Exemplo 1 (áreas contínuas com diferentes formas de posse), 15,5 ha próprios + 4,5 ha arrendados = 20 ha, constituindo um único estabelecimento agropecuário. No Exemplo 2 (áreas não contínuas atendendo às 4 condições), 20 + 25 + 10 + 5 + 15 = 75 ha, também constituindo um único estabelecimento agropecuário. A, B, C e D erram na contagem de estabelecimentos ou na soma das áreas. Apostila, cap. Situações especiais, p. 63-64.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-206f5b10a6",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Situações especiais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um produtor explora duas áreas não contínuas totalmente localizadas em municípios diferentes: a Área 1 fica integralmente no Município Alfa e a Área 2 fica integralmente no Município Beta, embora ele utilize as mesmas máquinas, o mesmo pessoal e a mesma administração em ambas. Segundo as regras da apostila para áreas não contínuas em municípios diferentes, qual procedimento está correto?",
+          "alternativas": {
+            "A": "Considerar as duas áreas como um único estabelecimento no Município Alfa, pois compartilham pessoal, máquinas e administração.",
+            "B": "Considerar cada área como um estabelecimento agropecuário diferente, tendo o cuidado de não registrar as mesmas informações em mais de um estabelecimento e contatando o supervisor.",
+            "C": "Recensear apenas a área de maior extensão territorial e descartar a área situada no outro município.",
+            "D": "Somar toda a produção nas duas entrevistas, garantindo que ambos os municípios contabilizem o total do produtor.",
+            "E": "Registrar o produtor como produtor sem área em ambos os municípios, sem necessidade de acionar a supervisão."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: na Situação 1 de áreas não contínuas em municípios diferentes (áreas totalmente localizadas em municípios distintos), cada uma será considerada um estabelecimento agropecuário diferente; o Recenseador deve ter cuidado para não registrar as mesmas informações em mais de um estabelecimento e deve contatar o supervisor. A ignora que a primeira das 4 condições exige estar no mesmo município. C, D e E provocariam omissão, duplicidade ou erro conceitual. Apostila, cap. Situações especiais, p. 62-63.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-07c9e16568",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Situações especiais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um fazendeiro faleceu e deixou uma propriedade rural em processo de sucessão e fase de partilha entre seus três filhos. Ao visitar o local, o Recenseador verifica que há consenso entre os herdeiros quanto à gestão conjunta do imóvel enquanto a divisão formal não é concluída. De acordo com a apostila, como esse estabelecimento deve ser recenseado?",
+          "alternativas": {
+            "A": "Como três estabelecimentos distintos, atribuindo um terço da área e da produção a cada filho.",
+            "B": "Não deve ser recenseado até a conclusão definitiva da partilha em cartório ou na Justiça.",
+            "C": "Como um único estabelecimento, cabendo ao inventariante, ao seu representante legal ou ao condômino responsável prestar as informações.",
+            "D": "Em nome do fazendeiro falecido, dispensando a identificação de qualquer responsável atual.",
+            "E": "Como área de exploração comunitária, desde que os herdeiros residam na mesma moradia."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: na Situação 1 (existe consenso entre herdeiros), o estabelecimento agropecuário em processo de sucessão ou em fase de partilha deve ser recenseado como um único estabelecimento, cabendo ao inventariante, ao seu representante legal ou ao condômino responsável prestar as informações. A aplica a regra da Situação 2 (quando cada herdeiro ocupa uma parte). B, D e E não têm respaldo na apostila. Apostila, cap. Situações especiais, p. 64-65.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-1b62275bf7",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Situações especiais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Em relação às situações especiais envolvendo partilha e litígio (disputa judicial) em estabelecimentos agropecuários, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "Quando cada herdeiro ocupa uma parte do terreno em partilha, cada parte é considerada um estabelecimento diferente; e quando houver disputa judicial, o estabelecimento é recenseado considerando como produtor quem, na data de referência, era responsável economicamente pela exploração.",
+            "B": "Em qualquer processo de partilha, mesmo que cada herdeiro ocupe e explore separadamente sua parte, deve-se sempre preencher apenas um questionário.",
+            "C": "Quando houver litígio judicial sobre a posse da terra, o Recenseador deve suspender a coleta do estabelecimento até a sentença final.",
+            "D": "Em caso de disputa judicial, o Recenseador deve recensear o estabelecimento exclusivamente em nome de quem apresentar a escritura mais antiga, ainda que não explore a terra.",
+            "E": "Sucessão refere-se à disputa judicial de terras, enquanto litígio refere-se à transmissão de bens após a morte do proprietário."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: na Situação 2 da partilha, quando cada herdeiro ocupa uma parte do terreno, cada parte será considerada um estabelecimento diferente; e quando houver disputa judicial (litígio), o estabelecimento deve ser recenseado considerando como produtor a pessoa que, na data de referência, era responsável economicamente pela exploração. B, C e D contrariam essas diretrizes. E inverte as definições de sucessão (transmissão de direitos, obrigações e bens após a morte) e litígio (disputa, pendência, questão judicial). Apostila, cap. Situações especiais, p. 64-65.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-f6ee72a9e7",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Situações especiais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Ao visitar dois estabelecimentos agropecuários existentes na data de referência, o Recenseador constata que: o primeiro é um pomar recém-implantado com pés novos de laranja ainda em idade não produtiva; o segundo teve perda total de sua safra de milho durante o período de referência em razão de uma seca severa. Sobre o recenseamento desses dois estabelecimentos, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "Nenhum dos dois deve ser recenseado, pois não houve produção colhida no período de referência.",
+            "B": "Apenas o estabelecimento que sofreu perda climática deve ser recenseado, excluindo-se o pomar com pés novos.",
+            "C": "Apenas o pomar com pés novos deve ser recenseado, pois lavouras perdidas por razões climáticas são desconsideradas.",
+            "D": "Ambos devem ser recenseados, registrando-se no campo Observações do DMC o motivo da ausência de produção.",
+            "E": "Ambos devem ser classificados como produtores sem área, em razão da produção zerada no período."
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta: estabelecimentos novos ou sem produção no período de referência existentes na data de referência DEVEM ser recenseados, incluindo expressamente estabelecimentos novos apresentando pés novos (em idade não produtiva) e estabelecimentos com perda de produção por razões climáticas; nessas situações, deve-se registrar no campo Observações do DMC o motivo da ausência de produção. A, B, C e E contrariam essa regra. Apostila, cap. Situações especiais, p. 65-66.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-4542881e37",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Situações especiais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Em áreas de exploração comunitária, como terras indígenas, reservas indígenas e reservas extrativistas, a produção pode se organizar de forma coletiva ou individual. Assinale a alternativa que apresenta corretamente o procedimento de coleta de questionários para cada uma dessas duas situações.",
+          "alternativas": {
+            "A": "Na produção coletiva preenche-se um questionário para cada família; na produção individual preenche-se apenas um questionário para toda a comunidade.",
+            "B": "Na produção coletiva (famílias trabalham juntas numa mesma área e dividem a produção entre si), preenche-se apenas um questionário; na produção individual (cada família decide o que produzir e o destino da produção), preenche-se um questionário para cada família.",
+            "C": "Tanto na produção coletiva quanto na produção individual, deve-se preencher sempre um único questionário em nome da liderança comunitária.",
+            "D": "Tanto na produção coletiva quanto na produção individual, deve-se preencher obrigatoriamente um questionário para cada morador adulto da reserva.",
+            "E": "Áreas de exploração comunitária em reservas extrativistas não são recenseadas por utilizarem recursos naturais de forma coletiva."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: nas áreas de exploração comunitária, na Situação 1 (Produção coletiva — famílias trabalham juntas numa mesma área e dividem a produção entre si), deve-se preencher apenas um questionário; na Situação 2 (Produção individual — cada família decide o que produzir e qual será o destino da produção), a coleta considera a forma individualizada e deve-se preencher um questionário para cada família. A inverte as regras. C, D e E desrespeitam a distinção estabelecida na apostila. Apostila, cap. Situações especiais, p. 66.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
         }
       ],
       "simulados": [],
