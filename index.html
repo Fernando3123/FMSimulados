@@ -957,7 +957,15 @@ function obterQtdInicialMateria(p, materia, disponivel){
 }
 
 function renderMontar(p){
-  const materias = Array.from(new Set(p.questoes.map(q => q.materia))).sort();
+  const ordemPadrao = Object.keys((p && p.padraoQuestoes) ? p.padraoQuestoes : PADRAO_QUESTOES_FALLBACK);
+  const materias = Array.from(new Set(p.questoes.map(q => q.materia))).sort((a, b) => {
+    const ia = ordemPadrao.indexOf(a);
+    const ib = ordemPadrao.indexOf(b);
+    if(ia !== -1 && ib !== -1) return ia - ib;
+    if(ia !== -1) return -1;
+    if(ib !== -1) return 1;
+    return a.localeCompare(b);
+  });
   if(materias.length === 0) return `<div class="empty-state"><h3>Nenhuma questão cadastrada</h3></div>`;
 
   const bloqueado = ui.presetMontar !== 'personalizado';
