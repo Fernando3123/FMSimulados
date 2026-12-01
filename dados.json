@@ -268,16 +268,16 @@
           "assunto": "Efeitos de sentido (paradoxo, ironia e humor)",
           "banca": "",
           "ano": "",
-          "enunciado": "Um pensador declarou: “Quanto mais leio sobre a ignorância humana, mais me sinto um sábio; quanto mais leio sobre a sabedoria humana, mais me sinto um ignorante.” Essa declaração constrói seu efeito de sentido por meio de uma",
+          "enunciado": "Um pensador disse: \"Quanto mais leio sobre a ignorância humana, mais me sinto um sábio; quanto mais leio sobre a sabedoria humana, mais me sinto um ignorante.\" Essa frase cria seu efeito de sentido usando uma",
           "alternativas": {
-            "A": "ambiguidade sintática decorrente da má posição dos advérbios.",
-            "B": "homonímia entre termos pertencentes a classes gramaticais opostas.",
-            "C": "contradição ilógica que invalida a coerência do texto.",
-            "D": "antítese entre sabedoria e ignorância sob perspectivas relativas.",
-            "E": "redundância estilística sem alteração do sentido básico."
+            "A": "frase com duplo sentido causado pela posição errada das palavras.",
+            "B": "mistura de palavras iguais que pertencem a grupos bem diferentes.",
+            "C": "contradição sem lógica que acaba deixando o texto todo sem sentido.",
+            "D": "antítese entre sabedoria e ignorância vistas de modos diferentes.",
+            "E": "repetição desnecessária de ideias sem mudar o sentido principal."
           },
           "gabarito": "D",
-          "comentario": "A declaração apoia-se na figura de linguagem antítese ('sábio/ignorância' e 'sabedoria/ignorante') para demonstrar a relatividade do conhecimento individual dependendo do termo de comparação adotado.",
+          "comentario": "A frase usa a figura de linguagem antítese (\"sábio/ignorância\" e \"sabedoria/ignorante\"). Ela mostra que o conhecimento de uma pessoa parece grande ou pequeno dependendo de com o que ela se compara.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -288,16 +288,16 @@
           "assunto": "Interpretação de texto",
           "banca": "",
           "ano": "",
-          "enunciado": "Leia o fragmento: “A transparência administrativa não consiste apenas em publicar dados brutos em portais oficiais, mas em torná-los inteligíveis e auditáveis pelo cidadão comum.” Infere-se corretamente do período que",
+          "enunciado": "Leia o trecho: \"A transparência pública não é apenas publicar dados brutos em sites oficiais. Ela também exige torná-los fáceis de entender e de conferir pelo cidadão comum.\" Com base nesse trecho, pode-se concluir que",
           "alternativas": {
-            "A": "a disponibilização técnica de informações é condição suficiente para o controle social.",
-            "B": "dados publicados sem clareza comprometem a efetividade da transparência pública.",
-            "C": "o cidadão comum carece de interesse para fiscalizar os atos da administração.",
-            "D": "os portais oficiais devem restringir o acesso a relatórios técnicos complexos.",
-            "E": "a auditabilidade dispensa a publicação formal dos registros administrativos."
+            "A": "apenas divulgar dados técnicos já basta para o controle social.",
+            "B": "dados divulgados sem clareza prejudicam a transparência pública.",
+            "C": "o cidadão comum não tem interesse em fiscalizar o setor público.",
+            "D": "os sites oficiais devem bloquear o acesso a relatórios complexos.",
+            "E": "poder conferir os dados dispensa a publicação oficial das contas."
           },
           "gabarito": "B",
-          "comentario": "O período contrapõe a mera publicação de dados brutos à necessidade de inteligibilidade. Logo, disponibilizar informações sem clareza impede que a transparência cumpra sua finalidade de controle público.",
+          "comentario": "O trecho compara apenas publicar dados brutos com a necessidade de deixá-los fáceis de entender. Por isso, divulgar informações sem clareza impede que a transparência funcione para o público.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -308,16 +308,16 @@
           "assunto": "Interpretação de texto",
           "banca": "",
           "ano": "",
-          "enunciado": "Considere a afirmação: “O excesso de informação não gera conhecimento; gera paralisia decisória quando falta critério de filtragem.” A ideia central desse enunciado reside na",
+          "enunciado": "Leia a frase: \"O excesso de informação não gera conhecimento. Ele trava as decisões quando falta critério para filtrar os dados.\" A ideia principal dessa frase está na",
           "alternativas": {
-            "A": "inutilidade dos meios digitais na disseminação de dados contemporâneos.",
-            "B": "superioridade da intuição humana sobre análises baseadas em evidências.",
-            "C": "necessidade de seleção crítica para converter dados em decisões eficazes.",
-            "D": "impossibilidade de tomar decisões racionais em ambientes complexos.",
-            "E": "eliminação gradual do conhecimento teórico pelo acúmulo de informações."
+            "A": "inutilidade dos meios digitais para espalhar dados atualmente.",
+            "B": "vantagem da intuição humana sobre análises feitas com provas.",
+            "C": "importância de escolher bem os dados para tomar boas decisões.",
+            "D": "impossibilidade de tomar decisões lógicas em locais complexos.",
+            "E": "perda lenta do conhecimento teórico pelo acúmulo de informações."
           },
           "gabarito": "C",
-          "comentario": "O núcleo argumentativo demonstra que o volume informacional, sem triagem criteriosa, bloqueia a tomada de decisão em vez de produzir conhecimento útil.",
+          "comentario": "A ideia principal mostra que muita informação, sem um bom filtro, atrapalha na hora de decidir. Em vez de gerar conhecimento útil, esse excesso acaba travando a escolha.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -328,16 +328,16 @@
           "assunto": "Efeitos de sentido (paradoxo, ironia e humor)",
           "banca": "",
           "ano": "",
-          "enunciado": "Em uma charge, um executivo diante de um gráfico com linha em queda acentuada diz aos acionistas: “Se virarmos o relatório de cabeça para baixo, atingimos nossa meta histórica.” O humor e a crítica da cena decorrem",
+          "enunciado": "Em uma charge, um chefe olha um gráfico com a linha caindo muito e diz aos sócios: \"Se virarmos o relatório de cabeça para baixo, atingimos nossa meta histórica.\" O humor e a crítica da cena vêm",
           "alternativas": {
-            "A": "da incompetência técnica dos acionistas para interpretar dados financeiros.",
-            "B": "da manipulação retórica usada para disfarçar um resultado negativo.",
-            "C": "da falha gráfica na impressão dos relatórios trimestrais da empresa.",
-            "D": "do otimismo realista necessário em períodos de retração econômica.",
-            "E": "da substituição de metas quantitativas por avaliações subjetivas."
+            "A": "da falta de preparo técnico dos sócios para ler dados financeiros.",
+            "B": "do truque de fala usado para esconder um resultado bem negativo.",
+            "C": "do erro gráfico na impressão dos relatórios trimestrais da empresa.",
+            "D": "do otimismo realista necessário em épocas de queda na economia.",
+            "E": "da troca de metas com números por opiniões pessoais dos chefes."
           },
           "gabarito": "B",
-          "comentario": "A fala ironiza a tentativa de distorcer visualmente a realidade (inverter o gráfico) para mascarar um desempenho financeiro desfavorável.",
+          "comentario": "A fala faz ironia com a tentativa de distorcer a realidade visualmente (virar o gráfico). O objetivo é disfarçar um resultado financeiro ruim.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -388,7 +388,7 @@
           "assunto": "Conjunções e orações subordinadas",
           "banca": "",
           "ano": "",
-          "enunciado": "Na frase “Ainda que os indicadores econômicos oscilem, a meta fiscal será mantida”, a locução destacada “Ainda que” introduz valor semântico de",
+          "enunciado": "Na frase \"Ainda que os indicadores econômicos oscilem, a meta fiscal será mantida\", a expressão \"Ainda que\" dá ideia de",
           "alternativas": {
             "A": "condição.",
             "B": "consequência.",
@@ -397,7 +397,7 @@
             "E": "proporção."
           },
           "gabarito": "C",
-          "comentario": "'Ainda que' é locução conjuntiva subordinativa concessiva (equivalente a 'embora'), expressando um obstáculo ou fato contrário que não impede o cumprimento da oração principal.",
+          "comentario": "\"Ainda que\" é uma expressão concessiva (tem o mesmo sentido de \"embora\"). Ela mostra um obstáculo ou fato contrário que não impede o que acontece na outra parte da frase.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -408,7 +408,7 @@
           "assunto": "Plural dos substantivos compostos",
           "banca": "",
           "ano": "",
-          "enunciado": "Assinale a alternativa em que a flexão de plural dos substantivos compostos está inteiramente de acordo com a norma-padrão.",
+          "enunciado": "Assinale a alternativa em que o plural de todas as palavras compostas está correto, de acordo com a norma-padrão.",
           "alternativas": {
             "A": "guarda-chuvas / abaixo-assinados / sextas-feiras",
             "B": "guardas-chuvas / abaixos-assinados / sexta-feiras",
@@ -417,7 +417,7 @@
             "E": "guarda-chuva / abaixo-assinado / sextas-feiras"
           },
           "gabarito": "A",
-          "comentario": "Em 'guarda-chuvas' (verbo + substantivo) e 'abaixo-assinados' (advérbio + particípio), apenas o segundo elemento flexiona. Em 'sextas-feiras' (numeral + substantivo), ambos os elementos vão para o plural.",
+          "comentario": "Em \"guarda-chuvas\" (verbo + substantivo) e \"abaixo-assinados\" (advérbio + particípio), só a segunda palavra vai para o plural. Em \"sextas-feiras\" (numeral + substantivo), as duas palavras vão para o plural.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -428,7 +428,7 @@
           "assunto": "Concordância verbal e nominal",
           "banca": "",
           "ano": "",
-          "enunciado": "Assinale a alternativa em que a concordância verbal está em conformidade com a norma-padrão.",
+          "enunciado": "Assinale a alternativa em que a concordância do verbo está correta, de acordo com a norma-padrão.",
           "alternativas": {
             "A": "Fazem dois anos que o sistema operacional foi atualizado.",
             "B": "Houveram muitas divergências durante a assembleia geral.",
@@ -437,7 +437,7 @@
             "E": "Existe várias alternativas viáveis para reduzir os custos."
           },
           "gabarito": "D",
-          "comentario": "Em D, o sujeito posposto ('poucas vagas') exige o verbo 'restar' no plural ('Restam'). Em A e B, 'fazer' (tempo decorrido) e 'haver' (existir) são impessoais. Em C, o sujeito paciente plural exige 'Alugam-se'; em E, 'várias alternativas' exige 'Existem'.",
+          "comentario": "Em D, o sujeito \"poucas vagas\" está no plural, então o verbo fica no plural (\"Restam\"). Em A e B, \"fazer\" (tempo passado) e \"haver\" (no sentido de existir) ficam sempre no singular. Em C, o certo é \"Alugam-se salas\"; em E, o certo é \"Existem várias alternativas\".",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -448,7 +448,7 @@
           "assunto": "Regência verbal e nominal",
           "banca": "",
           "ano": "",
-          "enunciado": "Assinale a alternativa que preenche, correta e respectivamente, as lacunas da frase: “O cargo _____ aspirávamos exige profissionais habituados _____ lidar com prazos rígidos.”",
+          "enunciado": "Assinale a alternativa que completa corretamente, na ordem, os espaços da frase: \"O cargo _____ aspirávamos exige profissionais habituados _____ lidar com prazos rígidos.\"",
           "alternativas": {
             "A": "que / em",
             "B": "a que / a",
@@ -457,7 +457,7 @@
             "E": "a que / de"
           },
           "gabarito": "B",
-          "comentario": "O verbo 'aspirar' (no sentido de almejar) é transitivo indireto regido pela preposição 'a', que antecede o pronome relativo ('a que'). O adjetivo 'habituados' também exige a preposição 'a' ('habituados a lidar').",
+          "comentario": "O verbo \"aspirar\" (no sentido de desejar) pede a preposição \"a\" antes do \"que\" (\"a que\"). A palavra \"habituados\" também pede a preposição \"a\" (\"habituados a lidar\").",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -528,16 +528,16 @@
           "assunto": "Clareza e construção textual",
           "banca": "",
           "ano": "",
-          "enunciado": "Na frase “O diretor informou ao gerente que sua proposta havia sido aprovada pela diretoria”, observa-se um problema de construção textual caracterizado como",
+          "enunciado": "Na frase \"O diretor informou ao gerente que sua proposta havia sido aprovada pela diretoria\", há um problema de clareza chamado de",
           "alternativas": {
-            "A": "pleonasmo vicioso.",
-            "B": "ambiguidade estrutural.",
-            "C": "solecismo de regência.",
-            "D": "barbarismo fonético.",
-            "E": "catacrese lexical."
+            "A": "pleonasmo (repetição sem necessidade).",
+            "B": "ambiguidade (duplo sentido na frase).",
+            "C": "solecismo (erro de regência verbal).",
+            "D": "barbarismo (erro no som da palavra).",
+            "E": "catacrese (empréstimo de uma palavra)."
           },
           "gabarito": "B",
-          "comentario": "O emprego do pronome possessivo 'sua' gera duplo sentido (ambiguidade), pois não permite identificar com precisão se a proposta aprovada pertence ao diretor ou ao gerente.",
+          "comentario": "O uso da palavra \"sua\" cria duplo sentido (ambiguidade). Não dá para saber com certeza se a proposta aprovada é do diretor ou do gerente.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -1240,16 +1240,16 @@
           "assunto": "Interpretação de texto",
           "banca": "",
           "ano": "",
-          "enunciado": "Um pensador contemporâneo afirmou: “Não se mede a sabedoria de um homem pelas respostas que ele acumula, mas pela qualidade das perguntas que ousam tirar-lhe o sono.” Depreende-se dessa afirmação que a verdadeira sabedoria está associada",
+          "enunciado": "Um pensador atual disse: \"Não se mede a sabedoria de um homem pelas respostas que ele acumula, mas pela qualidade das perguntas que ousam tirar-lhe o sono.\" Com base nessa frase, conclui-se que a verdadeira sabedoria está ligada",
           "alternativas": {
-            "A": "ao domínio enciclopédico de dados científicos já consolidados.",
-            "B": "à inquietação intelectual que motiva a investigação crítica.",
-            "C": "à tranquilidade emocional obtida pelo abandono das dúvidas.",
-            "D": "à capacidade de memorizar soluções prontas para problemas antigos.",
-            "E": "ao ceticismo absoluto que rejeita qualquer forma de conhecimento."
+            "A": "ao acúmulo de muitos dados científicos já confirmados.",
+            "B": "à curiosidade inquieta que leva a pesquisar e pensar.",
+            "C": "à calma emocional que surge quando se deixa as dúvidas.",
+            "D": "à habilidade de decorar respostas para problemas velhos.",
+            "E": "à dúvida extrema que rejeita todo tipo de conhecimento."
           },
           "gabarito": "B",
-          "comentario": "Ao contrapor o acúmulo passivo de respostas às perguntas que 'tiram o sono', o texto associa a sabedoria à curiosidade inquieta e ao espírito investigador.",
+          "comentario": "A frase compara apenas juntar respostas com fazer perguntas que \"tiram o sono\". Assim, ela liga a sabedoria à curiosidade inquieta e à vontade de investigar.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -1261,16 +1261,16 @@
           "assunto": "Interpretação de texto",
           "banca": "",
           "ano": "",
-          "enunciado": "Diz um antigo ditado: “Águas passadas não movem moinhos.” Empregado em contextos cotidianos, esse ditado expressa a ideia de que",
+          "enunciado": "Um antigo ditado diz: \"Águas passadas não movem moinhos.\" Usado no dia a dia, esse ditado passa a ideia de que",
           "alternativas": {
-            "A": "os recursos hídricos devem ser preservados para evitar crises energéticas.",
-            "B": "fatos já encerrados no passado não têm força para alterar o presente.",
-            "C": "a experiência acumulada é indispensável para impulsionar novos projetos.",
-            "D": "os erros cometidos anteriormente sempre retornam com maior intensidade.",
-            "E": "a lentidão nas decisões compromete o funcionamento das instituições."
+            "A": "a água dos rios deve ser poupada para evitar falta de energia.",
+            "B": "fatos que já passaram não têm força para mudar o presente.",
+            "C": "a experiência antiga é essencial para iniciar novos projetos.",
+            "D": "os erros feitos no passado sempre voltam ainda mais fortes.",
+            "E": "a demora nas decisões prejudica o trabalho das instituições."
           },
           "gabarito": "B",
-          "comentario": "Na metáfora do moinho d'água, a água que já passou pela roda não gera mais energia. Assim, acontecimentos passados não produzem efeitos práticos no momento atual.",
+          "comentario": "Na imagem do moinho de água, a água que já passou pela roda não gera mais movimento. Do mesmo modo, fatos antigos não mudam o momento atual.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -1282,16 +1282,16 @@
           "assunto": "Efeitos de sentido (paradoxo, ironia e humor)",
           "banca": "",
           "ano": "",
-          "enunciado": "Um escritor irônico observou: “Todos querem ir para o céu, mas ninguém quer morrer para chegar lá.” O efeito crítico dessa frase fundamenta-se na",
+          "enunciado": "Um escritor irônico disse: \"Todos querem ir para o céu, mas ninguém quer morrer para chegar lá.\" A crítica dessa frase se baseia na",
           "alternativas": {
-            "A": "negação religiosa da existência de vida após a morte.",
-            "B": "incoerência humana de desejar um fim recusando seu meio necessário.",
-            "C": "timidez humana diante de decisões que exigem sacrifício financeiro.",
-            "D": "certeza de que os objetivos elevados dispensam qualquer esforço.",
-            "E": "contradição entre valores espirituais e interesses estritamente materiais."
+            "A": "negação religiosa de que exista vida depois da morte.",
+            "B": "contradição de querer um resultado recusando o caminho.",
+            "C": "timidez humana diante de escolhas que custam dinheiro.",
+            "D": "certeza de que grandes metas não exigem nenhum esforço.",
+            "E": "briga entre valores religiosos e interesses materiais."
           },
           "gabarito": "B",
-          "comentario": "A ironia evidencia o comportamento contraditório de almejar um resultado ('ir para o céu') rejeitando a condição indispensável para alcançá-lo ('morrer').",
+          "comentario": "A ironia mostra a contradição de desejar um resultado (\"ir para o céu\") sem aceitar a condição necessária para chegar lá (\"morrer\").",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -1366,16 +1366,16 @@
           "assunto": "Classes de palavras",
           "banca": "",
           "ano": "",
-          "enunciado": "No período “Os relatórios que a equipe auditou apresentavam inconsistências graves”, o vocábulo destacado “que” classifica-se morfologicamente como",
+          "enunciado": "Na frase \"Os relatórios que a equipe auditou apresentavam inconsistências graves\", a palavra \"que\" é um(a)",
           "alternativas": {
-            "A": "conjunção subordinativa integrante.",
+            "A": "conjunção integrante.",
             "B": "pronome relativo.",
-            "C": "conjunção coordenativa explicativa.",
-            "D": "partícula expletiva de realce.",
+            "C": "conjunção explicativa.",
+            "D": "partícula de realce.",
             "E": "advérbio de intensidade."
           },
           "gabarito": "B",
-          "comentario": "O vocábulo 'que' retoma o substantivo antecedente 'Os relatórios' (podendo ser substituído por 'os quais') e introduz uma oração subordinada adjetiva restritiva, classificando-se como pronome relativo.",
+          "comentario": "A palavra \"que\" retoma o termo \"Os relatórios\" (pode ser trocada por \"os quais\"). Por isso, ela é um pronome relativo.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -1408,16 +1408,16 @@
           "assunto": "Conjunções e orações subordinadas",
           "banca": "",
           "ano": "",
-          "enunciado": "No período “À medida que o prazo final se aproximava, aumentava o volume de atendimentos”, a locução conjuntiva destacada estabelece relação semântico-sintática de",
+          "enunciado": "Na frase \"À medida que o prazo final se aproximava, aumentava o volume de atendimentos\", a expressão \"À medida que\" dá ideia de",
           "alternativas": {
-            "A": "proporcionalidade.",
+            "A": "proporção.",
             "B": "finalidade.",
             "C": "consequência.",
-            "D": "condicionalidade.",
-            "E": "temporalidade pontual."
+            "D": "condição.",
+            "E": "tempo exato."
           },
           "gabarito": "A",
-          "comentario": "A locução 'À medida que' introduz oração subordinada adverbial proporcional, indicando que dois fatos evoluem simultânea e proporcionalmente.",
+          "comentario": "A expressão \"À medida que\" dá ideia de proporção. Ela mostra que dois fatos acontecem e mudam juntos, ao mesmo tempo.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -1429,7 +1429,7 @@
           "assunto": "Concordância verbal e nominal",
           "banca": "",
           "ano": "",
-          "enunciado": "Assinale a alternativa em que as regras de concordância nominal e verbal estão integralmente respeitadas.",
+          "enunciado": "Assinale a alternativa em que a concordância das palavras e dos verbos está totalmente correta.",
           "alternativas": {
             "A": "É proibido a entrada de pessoas não autorizadas na sala de servidores.",
             "B": "Seguem anexo ao processo as cópias autenticadas dos contratos.",
@@ -1438,7 +1438,7 @@
             "E": "Os documentos custaram caro, mas estavam meio rasgados e bastantes confusos."
           },
           "gabarito": "C",
-          "comentario": "Com sujeito partitivo seguido de determinante plural ('A maioria dos entrevistados'), a norma-padrão admite o verbo tanto no singular ('respondeu') quanto no plural ('responderam'). Nas demais, o correto seria: 'É proibida a entrada' (A), 'Seguem anexas' (B), 'Houve poucas inscrições' (D) e 'bastante confusos' (E, advérbio invariável).",
+          "comentario": "Quando o sujeito tem \"A maioria dos...\" seguido de plural, o verbo pode ficar no singular (\"respondeu\") ou no plural (\"responderam\"). Nas outras opções, o certo seria: \"É proibida a entrada\" (A), \"Seguem anexas\" (B), \"Houve poucas inscrições\" (D) e \"bastante confusos\" (E, pois \"bastante\" aqui não muda).",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -1471,7 +1471,7 @@
           "assunto": "Crase",
           "banca": "",
           "ano": "",
-          "enunciado": "Assinale a alternativa em que o uso do acento grave indicativo de crase é OBRIGATÓRIO.",
+          "enunciado": "Assinale a alternativa em que o uso da crase é OBRIGATÓRIO.",
           "alternativas": {
             "A": "O relatório foi encaminhado à diretoria executiva logo após a reunião.",
             "B": "Os pesquisadores viajaram à Brasília para participar do congresso.",
@@ -1480,7 +1480,7 @@
             "E": "O motorista dirigia à cem quilômetros por hora na rodovia."
           },
           "gabarito": "A",
-          "comentario": "Em A, o verbo 'encaminhar' exige preposição 'a' e o substantivo feminino 'diretoria executiva' admite artigo definido 'a', tornando a crase obrigatória. Em B, D e E a crase é proibida; em C, é facultativa (antes de pronome possessivo feminino singular).",
+          "comentario": "Em A, quem encaminha, encaminha \"a\" algum lugar, e \"diretoria executiva\" aceita o artigo \"a\". Por isso, a crase é obrigatória. Em B, D e E, a crase é proibida. Em C, a crase é opcional (antes de \"sua\").",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -2017,16 +2017,16 @@
           "assunto": "Produtores sem área",
           "banca": "",
           "ano": "",
-          "enunciado": "Quando um produtor rural explora um estabelecimento agropecuário que lhe foi cedido gratuitamente por um familiar ou terceiro, sem pagamento de aluguel nem divisão de colheita, sua condição legal em relação às terras é classificada pelo IBGE como:",
+          "enunciado": "Um produtor rural usa um estabelecimento agropecuário emprestado de graça por um parente ou outra pessoa. Ele não paga aluguel e nem divide a colheita. Para o IBGE, qual é a condição dele em relação às terras?",
           "alternativas": {
-            "A": "Comodatário (cessionário gratuito).",
+            "A": "Comodatário (quem usa por comodato).",
             "B": "Arrendatário de terras de terceiros.",
             "C": "Ocupante sem título de propriedade.",
             "D": "Parceiro meeiro ou produtor parceiro.",
-            "E": "Assentado sem titulação definitiva."
+            "E": "Assentado sem título definitivo."
           },
           "gabarito": "A",
-          "comentario": "Comodatário é o produtor que recebe a terra por empréstimo gratuito (comodato), mediante consentimento do proprietário ou detentor, sem ônus de pagamento de arrendamento ou partilha de produção.",
+          "comentario": "Comodatário é o produtor que recebe a terra emprestada de graça (comodato), com a permissão do dono. Ele não paga aluguel (arrendamento) e nem divide a produção.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -2038,16 +2038,16 @@
           "assunto": "Estabelecimento agropecuário",
           "banca": "",
           "ano": "",
-          "enunciado": "Na investigação da 'utilização das terras' no Censo Agropecuário, como se classificam as áreas plantadas com culturas de ciclo vegetativo longo que permitem colheitas sucessivas durante vários anos sem necessidade de novo plantio após cada safra (como café, laranja e cacau)?",
+          "enunciado": "No Censo Agropecuário, existem plantações de longa duração, como café, laranja e cacau. Elas dão várias colheitas por muitos anos sem precisar plantar de novo após cada safra. Na \"utilização das terras\", como essas áreas são chamadas?",
           "alternativas": {
-            "A": "Lavouras temporárias de ciclo curto.",
-            "B": "Pastagens naturais manejadas.",
-            "C": "Silvicultura e florestas plantadas.",
+            "A": "Lavouras temporárias.",
+            "B": "Pastagens naturais.",
+            "C": "Silvicultura (florestas).",
             "D": "Lavouras permanentes.",
-            "E": "Terras inaproveitáveis para agricultura."
+            "E": "Terras inaproveitáveis."
           },
           "gabarito": "D",
-          "comentario": "Lavouras permanentes compreendem as culturas de longa duração que, após o plantio, produzem por vários anos sucessivos sem precisar ser replantadas a cada colheita (ex: frutíferas arbóreas, café, cacau, seringueira).",
+          "comentario": "Lavouras permanentes são plantações que duram muito tempo. Depois de plantadas, elas produzem por vários anos seguidos sem precisar plantar de novo a cada colheita (como café, cacau, laranja e seringueira).",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -2101,16 +2101,16 @@
           "assunto": "Navegação em campo",
           "banca": "",
           "ano": "",
-          "enunciado": "Ao utilizar o mapa digital no DMC em áreas periféricas ou rurais com baixa densidade de arruamento, qual recurso cartográfico permite ao recenseador identificar telhados e construções ocultas antes mesmo de chegar perto delas?",
+          "enunciado": "O recenseador usa o mapa digital no DMC em áreas rurais ou afastadas com poucas ruas. Qual recurso do mapa ajuda a ver telhados e construções escondidas antes mesmo de chegar perto?",
           "alternativas": {
-            "A": "A tabela de logradouros rurais organizada em ordem alfabética simples no aplicativo.",
-            "B": "O gráfico estatístico de barras com o rendimento médio dos moradores daquele setor.",
-            "C": "A lista de contatos telefônicos das secretarias e órgãos da prefeitura municipal.",
-            "D": "A camada de imagem de satélite (ortofoto) sobreposta aos limites vetoriais do setor.",
-            "E": "O histórico consolidado de mensagens de texto recebidas pelo chip do equipamento."
+            "A": "A lista de ruas rurais em ordem alfabética dentro do aplicativo.",
+            "B": "O gráfico de barras com a renda média dos moradores desse setor.",
+            "C": "A lista de telefones das secretarias e órgãos da prefeitura local.",
+            "D": "A imagem de satélite (ortofoto) junto com os limites do setor.",
+            "E": "O histórico de mensagens de texto recebidas pelo chip do aparelho."
           },
           "gabarito": "D",
-          "comentario": "A sobreposição da base vetorial (polígono do setor e ruas) sobre imagens de satélite/ortofotos de alta resolução permite visualizar edificações isoladas, trilhas e acessos em campo.",
+          "comentario": "Mostrar as linhas dos limites do setor e das ruas sobre imagens de satélite (ortofotos) ajuda a ver construções isoladas, trilhas e acessos em campo.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -2225,16 +2225,16 @@
           "assunto": "O IBGE e o Censo Agropecuário",
           "banca": "Cesgranrio (simulada)",
           "ano": "2026",
-          "enunciado": "Para cobrir todo o território brasileiro e executar o planejamento, a coordenação, a execução e o monitoramento de suas atividades técnicas e administrativas, o IBGE dispõe de uma rede nacional de pesquisa e disseminação vinculada à sua Presidência. Essa rede é composta por",
+          "enunciado": "Para atuar em todo o Brasil e organizar suas atividades, o IBGE tem uma rede nacional ligada à sua Presidência. Essa rede é formada por",
           "alternativas": {
-            "A": "26 Superintendências Estaduais, distribuídas apenas nos estados, e 566 Agências municipais.",
-            "B": "27 Superintendências Estaduais, sendo 26 nas capitais e 1 no Distrito Federal, além de 566 Agências municipais.",
-            "C": "27 Superintendências Estaduais e 5.569 Agências municipais, correspondendo a uma agência por município brasileiro.",
-            "D": "5 Superintendências Regionais, 27 Escritórios Estaduais e 566 Postos de Coleta permanentes.",
-            "E": "27 Superintendências Estaduais, subordinadas ao Ministério do Planejamento, e 645 Agências distritais."
+            "A": "26 Superintendências Estaduais, instaladas somente nos estados brasileiros, e 566 Agências municipais.",
+            "B": "27 Superintendências Estaduais, sendo 26 nas capitais e 1 no Distrito Federal, e 566 Agências municipais.",
+            "C": "27 Superintendências Estaduais e 5.569 Agências municipais, sendo uma agência em cada município do país.",
+            "D": "5 Superintendências Regionais, 27 Escritórios Estaduais e 566 Postos de Coleta fixos em todo o território.",
+            "E": "27 Superintendências Estaduais, ligadas ao Ministério do Planejamento, e 645 Agências em vários distritos."
           },
           "gabarito": "B",
-          "comentario": "A alternativa B está correta: a rede nacional do IBGE é composta por 27 Superintendências Estaduais (SES), sendo 26 nas capitais e 1 no Distrito Federal, e 566 Agências municipais, todas vinculadas à Presidência do Instituto. A omite a SES do Distrito Federal. C confunde o número de Agências (566) com o total de municípios brasileiros (5.569). D inventa Superintendências Regionais e Postos de Coleta permanentes. E traz subordinação e quantidade de agências incorretas (645 é o número aproximado de subdistritos). Apostila, cap. O Instituto Brasileiro de Geografia Estatística, p. 5.",
+          "comentario": "A letra B está correta. A rede nacional do IBGE tem 27 Superintendências Estaduais (SES), sendo 26 nas capitais e 1 no Distrito Federal, e 566 Agências municipais, todas ligadas à Presidência. A esquece o Distrito Federal. C troca o número de Agências (566) pelo total de municípios do Brasil (5.569). D inventa Superintendências Regionais e Postos de Coleta permanentes. E traz a ligação e o total de agências errados (645 é o número de subdistritos). Apostila, cap. O Instituto Brasileiro de Geografia Estatística, p. 5.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
