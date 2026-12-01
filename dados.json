@@ -4045,6 +4045,586 @@
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-072c00cd44",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Divisão político-administrativa e setor censitário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Sobre a organização dos municípios brasileiros na divisão político-administrativa apresentada pelo IBGE para o 12º Censo Agropecuário, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "São unidades subordinadas administrativamente aos distritos, sendo criados por decretos federais do Poder Executivo.",
+            "B": "Totalizam 5.569 unidades federativas autônomas de caráter local que dividem integralmente os estados, criados, incorporados, fundidos ou desmembrados por lei estadual.",
+            "C": "Totalizam 10.744 unidades territoriais sem autonomia administrativa, utilizadas apenas para fins de planejamento estatístico.",
+            "D": "Dividem apenas a área urbana dos estados, ficando as áreas rurais diretamente sob gestão da União.",
+            "E": "São criados exclusivamente por lei municipal, sendo atualmente 645 em todo o território nacional."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: os municípios são unidades federativas autônomas de caráter local que dividem integralmente os estados em áreas menores, criados, incorporados, fundidos ou desmembrados por lei estadual, totalizando 5.569 municípios brasileiros. A inverte a relação com os distritos e erra o instrumento legal. C confunde o número de municípios com o de distritos (10.744) e atribui ausência de autonomia. D erra porque os municípios dividem integralmente os estados (áreas urbanas e rurais). E confunde com subdistritos (645) e com a lei de criação dos distritos. Apostila, cap. Divisão político-administrativa do Brasil, p. 32-33.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-8127250173",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Divisão político-administrativa e setor censitário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Ao estudar a divisão político-administrativa do Brasil para orientar a coleta censitária, um Recenseador precisa diferenciar corretamente Estados, Distrito Federal e Distritos. Com base na apostila, é correto afirmar que os distritos",
+          "alternativas": {
+            "A": "possuem autonomia administrativa própria e são criados por lei federal.",
+            "B": "existem apenas nos municípios das capitais estaduais, não ocorrendo em cidades do interior.",
+            "C": "dividem integralmente os municípios em áreas menores, são criados por legislação municipal e não possuem autonomia administrativa.",
+            "D": "correspondem às unidades federativas autônomas de maior abrangência territorial no país.",
+            "E": "são sempre em número mínimo de dois por município, não existindo municípios de distrito único."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: os distritos dividem integralmente os municípios em áreas menores, são criados por legislação municipal para organizar a administração e o planejamento do território e não possuem autonomia administrativa, pois estão subordinados ao governo municipal. A erra sobre autonomia e lei criadora. B confunde distritos com a regra geral de subdistritos. D descreve os Estados. E está errada porque há municípios que possuem apenas um distrito (distrito único). Apostila, cap. Divisão político-administrativa do Brasil, p. 32.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-08c3acaada",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Divisão político-administrativa e setor censitário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Em relação aos subdistritos na divisão político-administrativa do Brasil, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "Todos os 5.569 municípios brasileiros são obrigatoriamente subdivididos em pelo menos dois subdistritos.",
+            "B": "São unidades criadas exclusivamente em áreas rurais de baixa densidade para facilitar a coleta do Censo Agropecuário.",
+            "C": "Existem aproximadamente 10.744 subdistritos no país, todos dotados de autonomia política.",
+            "D": "Geralmente são estabelecidos apenas nas grandes cidades para subdividir distritos de grande população ou extensão, existindo aproximadamente 645 subdistritos no Brasil.",
+            "E": "Substituem os setores censitários nos municípios com mais de um milhão de habitantes."
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta: os subdistritos geralmente são estabelecidos apenas nas grandes cidades para subdividir distritos de grande população ou extensão, existindo aproximadamente 645 subdistritos no Brasil, e a maior parte dos municípios brasileiros não possui subdistritos. A erra ao dizer que todos os municípios possuem subdistritos. B erra ao associá-los a áreas rurais de baixa densidade. C confunde a quantidade com a de distritos (10.744). E erra porque os subdistritos não substituem os setores censitários. Apostila, cap. Divisão político-administrativa do Brasil, p. 33.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-dd681e14b3",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Divisão político-administrativa e setor censitário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Conforme o panorama da divisão político-administrativa do Brasil em 2025 apresentado na apostila, além dos 26 Estados e do Distrito Federal, o país registra uma unidade singular destacada na representação cartográfica oficial. Trata-se de",
+          "alternativas": {
+            "A": "1 Distrito Estadual (Fernando de Noronha).",
+            "B": "2 Territórios Federais na Região Norte.",
+            "C": "1 Município Federal vinculado diretamente à Presidência.",
+            "D": "3 Regiões Metropolitanas com status de Unidade da Federação.",
+            "E": "1 Subdistrito Autônomo localizado no Distrito Federal."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: a figura da divisão político-administrativa do Brasil em 2025 destaca 26 Estados, 1 Distrito Federal, 1 Distrito Estadual (Fernando de Noronha), 5.569 Municípios, 10.744 Distritos e 645 Subdistritos. B, C, D e E citam unidades inexistentes no material oficial. Apostila, cap. Divisão político-administrativa do Brasil, p. 33.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-860d545b60",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Divisão político-administrativa e setor censitário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "No planejamento das pesquisas do IBGE, os setores censitários são definidos de modo a possuir dimensões adequadas ao trabalho de campo e respeitar a divisão político-administrativa brasileira. Segundo a apostila, quais fatores influenciam na carga de trabalho do Recenseador em um setor censitário?",
+          "alternativas": {
+            "A": "Exclusivamente o número de escolas e hospitais existentes no distrito.",
+            "B": "A extensão territorial e o número de estabelecimentos agropecuários do setor censitário.",
+            "C": "Apenas a distância entre o setor censitário e a Superintendência Estadual do IBGE.",
+            "D": "A quantidade de subdistritos do estado e o número de agências bancárias do município.",
+            "E": "O valor total da produção industrial do município e o número de rodovias federais do estado."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: a apostila afirma expressamente que a extensão territorial e o número de estabelecimentos agropecuários do setor censitário influenciam na carga de trabalho do Recenseador, razão pela qual os setores são planejados com dimensões adequadas. A, C, D e E apresentam critérios que não correspondem ao planejamento da carga de trabalho no Censo Agropecuário. Apostila, cap. Divisão político-administrativa do Brasil, p. 33.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-b3595c13ab",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Divisão político-administrativa e setor censitário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um Recenseador recebe o material de seu setor censitário identificado pelo geocódigo 510410405000016. Considerando a estrutura do geocódigo adotada pelo IBGE, os conjuntos de dígitos \"51\", \"05\" e \"0016\" identificam, respectivamente:",
+          "alternativas": {
+            "A": "Município, Subdistrito e Distrito.",
+            "B": "Estado, Município e Subdistrito.",
+            "C": "Distrito, Estado e Setor.",
+            "D": "Estado, Subdistrito e Município.",
+            "E": "Estado, Distrito e Setor."
+          },
+          "gabarito": "E",
+          "comentario": "A alternativa E está correta. No exemplo da apostila (51 04104 05 00 0016), o geocódigo é estruturado na seguinte ordem: Estado (2 dígitos: 51), Município (5 dígitos: 04104), Distrito (2 dígitos: 05), Subdistrito (2 dígitos: 00) e Setor (4 dígitos: 0016). Portanto, 51 = Estado, 05 = Distrito e 0016 = Setor. As demais alternativas trocam a ordem dos componentes. Apostila, cap. Divisão político-administrativa do Brasil, p. 34.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-349ac990fa",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Divisão político-administrativa e setor censitário",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Durante a conferência dos materiais de trabalho antes de iniciar a coleta, um Recenseador deseja verificar o geocódigo de seu setor censitário para garantir que mapa e descritivo correspondam à mesma área. De acordo com a apostila, onde essa numeração aparece registrada?",
+          "alternativas": {
+            "A": "Apenas no verso do crachá de identificação do Recenseador.",
+            "B": "No título e no rodapé dos mapas, bem como no canto superior direito do Descritivo do Setor.",
+            "C": "Exclusivamente no Mapa Municipal Estatístico fixado na Superintendência Estadual.",
+            "D": "Somente no manual impresso do Recenseador, sem constar nos mapas setoriais.",
+            "E": "Apenas no rodapé do questionário, após a finalização da última entrevista do setor."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: segundo a apostila, além de constar no título e rodapé dos mapas, o geocódigo do setor censitário também aparece no canto superior direito do Descritivo do Setor. As demais alternativas indicam locais incorretos ou restritivos. Apostila, cap. Divisão político-administrativa do Brasil, p. 34.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-a6d696776a",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estruturas territoriais e tipos de setor",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Para fins de classificação dos setores censitários, o IBGE utiliza dois códigos distintos: \"situação\" e \"tipo\". Sobre a diferença entre esses dois códigos, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "A situação indica o número de estabelecimentos agropecuários do setor, enquanto o tipo indica o nome do distrito.",
+            "B": "A situação está associada à classificação entre urbanos e rurais segundo as formas de ocupação do espaço geográfico, enquanto o tipo refere-se a características específicas do território, como restrições de acesso ou procedimentos diferenciados em campo.",
+            "C": "A situação aplica-se somente a áreas urbanas, enquanto o tipo aplica-se exclusivamente a áreas rurais de ocupação dispersa.",
+            "D": "O tipo define se o setor é urbano ou rural, enquanto a situação indica se há presença de povos tradicionais.",
+            "E": "Ambos os códigos são utilizados apenas para classificar grandes porções de água interiores ou costeiras."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: a situação associa-se à classificação dos setores entre urbanos e rurais, segundo suas formas de ocupação do espaço geográfico; o tipo associa-se a características específicas do território, considerando eventuais restrições de acesso e/ou procedimentos diferenciados em campo. A, C, D e E invertem ou distorcem os conceitos. Apostila, cap. Estruturas Territoriais, p. 35.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-35175e3c32",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estruturas territoriais e tipos de setor",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um Recenseador atua em uma localidade rural onde os domicílios estão concentrados a distâncias normalmente não superiores a 50 metros entre si, estando essa localidade separada da franja da cidade mais próxima por 4 quilômetros e sem características de loteamento ou condomínio urbano. Na classificação de situação dos setores censitários do IBGE, essa área enquadra-se como",
+          "alternativas": {
+            "A": "Aglomerado rural.",
+            "B": "Núcleo urbano.",
+            "C": "Área rural (excluindo aglomerados).",
+            "D": "Área urbana de alta densidade de edificações.",
+            "E": "Área urbana de baixa densidade de edificações."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: o Aglomerado rural caracteriza-se pelo caráter aglomerado de domicílios, normalmente distantes entre si não mais que 50 m, e separados da franja das cidades e vilas por mais de 1 km, com exceção dos núcleos urbanos. B está errada porque núcleos urbanos estão a menos de 1 km ou, superando essa distância, apresentam características urbanas (loteamentos, conjuntos habitacionais, condomínios). C refere-se a áreas com dispersão de domicílios. D e E são classificações de área urbana. Apostila, cap. Estruturas Territoriais, p. 36.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-a993d029bf",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estruturas territoriais e tipos de setor",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Considere uma aglomeração composta por conjuntos habitacionais e condomínios residenciais que se encontra localizada a 2,5 quilômetros de distância da franja da cidade. De acordo com o quadro de classificações de situações dos setores censitários da apostila, essa aglomeração deve ser classificada como",
+          "alternativas": {
+            "A": "Aglomerado rural, pois está distante mais de 1 km da cidade.",
+            "B": "Área rural (excluindo aglomerados), em razão do afastamento do centro urbano.",
+            "C": "Núcleo urbano, pois, mesmo superando 1 km de distância das cidades e vilas, apresenta características urbanas como conjuntos habitacionais e condomínios.",
+            "D": "Setor com Baixo Patamar Domiciliar, por se tratar de expansão recente fora da franja urbana.",
+            "E": "Agrovila, por reunir concentração de domicílios fora da sede municipal."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: o Núcleo urbano abrange aglomerações urbanas separadas das cidades e vilas por menos de 1 km ou que, superando essa distância, apresentem características urbanas (loteamentos, conjuntos habitacionais e condomínios). A ignora a exceção expressa dos núcleos urbanos. B refere-se à área rural dispersa. D e E referem-se a tipos de setores, não à situação de núcleo urbano (além de agrovila exigir vínculo a Projeto de Assentamento). Apostila, cap. Estruturas Territoriais, p. 36 e 38.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-6081584d59",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estruturas territoriais e tipos de setor",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Em relação às áreas urbanas de baixa densidade de edificações e aos setores classificados como massa d'água no contexto do 12º Censo Agropecuário, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "Áreas urbanas de baixa densidade nunca são trabalhadas no Censo Agropecuário, pois a coleta ocorre exclusivamente em áreas rurais.",
+            "B": "Massas d'água são áreas prioritárias de coleta para o levantamento de toda a pesca marítima do país.",
+            "C": "Setores de área urbana de alta densidade são automaticamente excluídos, mesmo que contenham estabelecimentos agropecuários.",
+            "D": "Áreas urbanas de baixa densidade estão entre os setores mais trabalhados por poderem conter estabelecimentos agropecuários, enquanto massas d'água são grandes porções de água que não são áreas de coleta, mas podem interferir na operação.",
+            "E": "Massas d'água correspondem apenas a açudes artificiais construídos dentro de fazendas de criação de gado."
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta: a apostila aponta áreas urbanas de baixa densidade de edificações entre os setores mais trabalhados (pois podem conter estabelecimentos agropecuários) e define massa d'água como grandes porções de água interiores ou costeiras que, embora não sejam áreas de coleta, podem interferir na operação. A e C estão erradas porque estabelecimentos agropecuários podem existir tanto em áreas urbanas de baixa quanto de alta densidade. B e E definem incorretamente massa d'água. Apostila, cap. Estruturas Territoriais, p. 35-36.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-9347dcb3b4",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estruturas territoriais e tipos de setor",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Os tipos especiais de setores censitários exigem, em geral, uma pré-abordagem específica com um informante ou responsável pelo local. No 12º Censo Agropecuário, Florestal e Aquícola, qual é a condição determinante para que um setor classificado em um tipo especial seja visitado?",
+          "alternativas": {
+            "A": "Somente se tiver produção agropecuária, florestal ou aquícola.",
+            "B": "Sempre que possuir mais de 50 moradores permanentes, independentemente da atividade exercida.",
+            "C": "Apenas quando estiver localizado em área rural de ocupação dispersa.",
+            "D": "Somente se constar previamente no cadastro municipal de propriedades urbanas.",
+            "E": "Apenas quando autorizado por decreto específico da prefeitura local."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: a apostila estabelece de forma explícita que os setores classificados nos tipos especiais só serão visitados no Censo Agropecuário se tiverem produção agropecuária, florestal ou aquícola. B, C, D e E criam condições que não correspondem à regra do Censo Agropecuário. Apostila, cap. Estruturas Territoriais, p. 36.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-8ffeb9ec9d",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estruturas territoriais e tipos de setor",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Considere as definições e os limites numéricos dos tipos de setores censitários adotados pelo IBGE. É correto classificar como setor do tipo \"Quartel e Base Militar\" ou \"Alojamento/Acampamento\" a instalação que possuir, respectivamente:",
+          "alternativas": {
+            "A": "mais de 15 habitantes permanentes há mais de seis meses; e mais de 15 habitantes há mais de um ano.",
+            "B": "pelo menos 50 habitantes permanentes residindo há mais de um ano; e no mínimo 50 habitantes residindo há mais de um ano.",
+            "C": "mais de 100 militares em serviço temporário; e pelo menos 30 domicílios improvisados.",
+            "D": "pelo menos 20 habitantes permanentes há mais de dois anos; e no mínimo 50 domicílios rurais.",
+            "E": "qualquer número de militares em atividade; e qualquer acampamento com mais de 10 barracas."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: conforme a apostila, Quartel e Base Militar é considerado como tal caso possua pelo menos 50 habitantes permanentes residindo há mais de um ano no local; Alojamento/Acampamento também deve possuir no mínimo 50 habitantes residindo há mais de um ano. A, C, D e E trazem quantitativos ou prazos incorretos. Apostila, cap. Estruturas Territoriais, p. 37.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-94d5f2c3cf",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estruturas territoriais e tipos de setor",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Sobre o tipo de setor censitário \"Convento / Hospital / ILPI / IACA\" e a terminologia atualizada adotada pelas instituições e políticas públicas mencionada na apostila, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "Abrange domicílios coletivos com pelo menos 15 habitantes temporários, mantendo oficialmente os termos \"asilo\" e \"orfanato\".",
+            "B": "Inclui estabelecimentos com mais de 30 leitos, sendo ILPI a sigla para Instituto de Lavoura e Pecuária Integrada.",
+            "C": "Compreende conventos, hospitais e instituições de acolhimento com mais de 50 habitantes permanentes residindo há mais de um ano, sendo ILPI (Instituição de Longa Permanência para Idosos) e IACA (Instituição de Acolhimento de Crianças e Adolescentes) os termos que substituíram asilo e orfanato.",
+            "D": "Aplica-se exclusivamente a hospitais públicos rurais com mais de 50 funcionários efetivos.",
+            "E": "Reúne apenas instituições religiosas voltadas à produção agrícola em áreas de assentamento."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: o tipo Convento / Hospital / ILPI / IACA refere-se aos domicílios coletivos relacionados ao acolhimento de crianças ou idosos, conventos e hospitais que contenham, cada um, mais de 50 habitantes permanentes residindo há mais de um ano no local; a apostila ressalta que os termos asilo e orfanato foram substituídos por Instituição de Longa Permanência para Idosos (ILPI) e Instituição de Acolhimento de Crianças e Adolescentes (IACA). A, B, D e E erram nos números, nas siglas ou nas definições. Apostila, cap. Estruturas Territoriais, p. 37-38.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-c8f21a0013",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estruturas territoriais e tipos de setor",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Entre os tipos de setores censitários especiais, há um considerado muito importante para o Censo Agropecuário por apresentar concentração de estabelecimentos agropecuários, sendo formado por mais de 50 domicílios associados a Projetos de Assentamento. Esse tipo de setor denomina-se",
+          "alternativas": {
+            "A": "Setor com Baixo Patamar Domiciliar.",
+            "B": "Alojamento/Acampamento.",
+            "C": "Aglomerado rural disperso.",
+            "D": "Agrovila.",
+            "E": "Unidade prisional."
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta: a Agrovila é o setor censitário com mais de 50 domicílios associados a Projetos de Assentamento, caracterizada pelo adensamento e concentração de domicílios de famílias de determinado assentamento rural, sendo muito importante para o Censo Agro. A refere-se a setores com baixa quantidade ou ausência de domicílios. B trata de moradia temporária ou instalação improvisada (barracas/tendas). C não é um tipo de setor. E refere-se a unidades prisionais com mais de 50 presos permanentes. Apostila, cap. Estruturas Territoriais, p. 37-38.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-adf974e031",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Estruturas territoriais e tipos de setor",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Ao comparar os critérios de definição de \"Agrupamento Indígena\", \"Agrupamento Quilombola\", \"Unidade prisional\" e \"Setor com Baixo Patamar Domiciliar\", assinale a alternativa correta.",
+          "alternativas": {
+            "A": "Agrupamento Indígena e Agrupamento Quilombola exigem 15 ou mais indivíduos residentes em uma ou mais moradias contíguas espacialmente e por vínculos familiares ou comunitários.",
+            "B": "Unidade prisional exige no mínimo 15 presos temporários ou permanentes em qualquer estabelecimento penal.",
+            "C": "Setor com Baixo Patamar Domiciliar é aquele que possui exatamente entre 50 e 100 domicílios concentrados.",
+            "D": "Agrupamento Quilombola exige no mínimo 50 domicílios, enquanto Agrupamento Indígena exige no mínimo 15 domicílios.",
+            "E": "Agrupamento Indígena só é reconhecido quando houver mais de 50 habitantes permanentes residindo há mais de um ano."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: tanto o Agrupamento Indígena quanto o Agrupamento Quilombola são compostos por 15 ou mais indivíduos (indígenas ou autodeclarados quilombolas, respectivamente) residentes em uma ou mais moradias contíguas espacialmente e por vínculos familiares ou comunitários. B erra porque Unidade prisional exige mais de 50 presos permanentes. C erra porque Baixo Patamar Domiciliar abrange baixa quantidade de domicílios ou ausência de domicílios identificados. D e E atribuem limites numéricos incorretos. Apostila, cap. Estruturas Territoriais, p. 37-38.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-50f512ec4e",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Povos e Comunidades Tradicionais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "De acordo com a definição apresentada na apostila para o 12º Censo Agropecuário, os Povos e Comunidades Tradicionais (PCTs) são caracterizados como grupos",
+          "alternativas": {
+            "A": "formados exclusivamente por indígenas e quilombolas que residem em áreas urbanas de baixa densidade.",
+            "B": "culturalmente diferenciados que se reconhecem como tais, com formas próprias de organização social, que ocupam e usam territórios e recursos naturais como condição para sua reprodução cultural, social, religiosa, ancestral e econômica, utilizando conhecimentos e práticas transmitidos pela tradição.",
+            "C": "constituídos apenas por agricultores patronais que utilizam técnicas tradicionais de plantio sem mecanização.",
+            "D": "definidos exclusivamente por ato administrativo das prefeituras municipais, sem relação com o uso de recursos naturais.",
+            "E": "restritos aos extrativistas da Região Norte do Brasil que desenvolvem atividades de coleta vegetal."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B reproduz fielmente o conceito de Povos e Comunidades Tradicionais apresentado na apostila. A e E restringem indevidamente a diversidade de PCTs (que inclui povos ciganos, pescadores artesanais, caiçaras, caatingueiros, vazanteiros, pantaneiros, retireiros, morroquianos, fundos e fechos de pasto, entre outros, em todo o país). C e D distorcem completamente o conceito. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 39-40.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-446520f8c7",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Povos e Comunidades Tradicionais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Durante uma entrevista em um estabelecimento agropecuário localizado próximo a uma região de várzea, o produtor declara ao Recenseador que se reconhece simultaneamente como pescador artesanal e vazanteiro. Considerando a orientação da apostila sobre multiplicidade de identidades e autodeclaração, o Recenseador deve",
+          "alternativas": {
+            "A": "solicitar que o informante escolha apenas uma identidade, pois o sistema não admite pertencimento a mais de uma comunidade tradicional.",
+            "B": "exigir documento oficial de associação comunitária para comprovar qual das duas identidades é juridicamente válida.",
+            "C": "corrigir a resposta do informante com base na atividade econômica que lhe gera maior renda anual.",
+            "D": "registrar a identificação com base na declaração do próprio informante, reconhecendo a multiplicidade de identidades, sem questionamentos, julgamentos ou tentativas de correção.",
+            "E": "deixar o quesito em branco e encaminhar a decisão de enquadramento étnico ao Agente Censitário Regional."
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta: a apostila destaca que uma mesma pessoa pode se reconhecer como pertencente a mais de uma comunidade tradicional (multiplicidade de identidades) e que o pertencimento étnico é autodeclaratório, devendo ser registrado com base na declaração do próprio informante, sem questionamentos, julgamentos ou tentativas de correção. A, B, C e E violam diretamente o princípio da autodeclaração. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 40.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-25f816cabf",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Povos e Comunidades Tradicionais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Para fins de organização do trabalho censitário, as áreas de Povos e Comunidades Tradicionais são divididas em três categorias. Assinale a alternativa que associa corretamente cada categoria ao que ela inclui.",
+          "alternativas": {
+            "A": "Territórios oficialmente reconhecidos pelo Estado Brasileiro incluem Terras Indígenas e Territórios Quilombolas oficialmente delimitados, Unidades de Conservação e parte dos Projetos de Assentamento.",
+            "B": "Agrupamentos identificados pelo IBGE incluem apenas Unidades de Conservação e Projetos de Assentamento.",
+            "C": "Áreas delimitadas para fins da operação censitária incluem exclusivamente Terras Indígenas homologadas pela União.",
+            "D": "Agrupamentos identificados pelo IBGE correspondem às Áreas de Interesse Operacional (AIO) criadas pelas prefeituras.",
+            "E": "Territórios oficialmente reconhecidos pelo Estado Brasileiro englobam apenas as Áreas de Interesse Operacional (AIO) de PCTs."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: conforme o quadro da p. 40, as três categorias são: (1) Territórios oficialmente reconhecidos pelo Estado Brasileiro (Terras Indígenas oficialmente delimitadas, Territórios Quilombolas oficialmente delimitados, Unidades de Conservação e Parte dos Projetos de Assentamento); (2) Agrupamentos identificados pelo IBGE (Agrupamentos Indígenas e Agrupamentos Quilombolas); e (3) Áreas delimitadas para fins da operação censitária (Áreas de Interesse Operacional - AIO de PCTs). B, C, D e E trocam os conteúdos das categorias. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 40.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-e22975f0b6",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Povos e Comunidades Tradicionais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Sobre as Áreas de Interesse Operacional (AIOs) utilizadas no 12º Censo Agropecuário, Florestal e Aquícola, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "Seguem rigorosamente os mesmos limites geográficos dos setores censitários, nunca podendo ultrapassar o perímetro de um setor.",
+            "B": "São recortes diferenciados, independentes dos setores censitários, que indicam presença efetiva ou potencial de PCTs, podendo ser menores ou maiores que um setor e cobrir até um município inteiro.",
+            "C": "Exigem que o Recenseador ative manualmente no DMC as perguntas específicas de PCTs, pois o aplicativo não carrega essas áreas automaticamente.",
+            "D": "Servem exclusivamente para excluir do Censo Agropecuário os setores habitados por povos e comunidades tradicionais.",
+            "E": "São utilizadas apenas em Terras Indígenas oficialmente delimitadas, não se aplicando a outros grupos tradicionais."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: as AIOs são recortes diferenciados, independentes dos setores censitários, que indicam a presença efetiva ou potencial de PCTs no setor; elas não seguem a setorização do IBGE, podendo ser menores ou maiores que um setor e cobrir até mesmo um município inteiro. A erra ao restringir aos limites do setor. C erra porque, quando o setor pertence total ou parcialmente a uma AIO, a área é automaticamente carregada no mapa digital e as perguntas específicas são automaticamente apresentadas no DMC. D e E distorcem a finalidade das AIOs. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 41.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-02c432fa8f",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Povos e Comunidades Tradicionais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Ao iniciar a coleta em um setor rural que pertence parcialmente a uma Área de Interesse Operacional (AIO) de uma comunidade tradicional, o que ocorre no Dispositivo Móvel de Coleta (DMC) do Recenseador?",
+          "alternativas": {
+            "A": "O DMC bloqueia a coleta na parte do setor abrangida pela AIO até que o Recenseador transfira o setor para o CNQ.",
+            "B": "A AIO é automaticamente carregada no mapa do setor digital e as entrevistas passam a contar com perguntas específicas automaticamente apresentadas no DMC.",
+            "C": "O questionário padrão é substituído por um formulário em papel, desativando o uso do mapa digital.",
+            "D": "O aplicativo oculta os limites do setor censitário para que o Recenseador percorra toda a extensão do município.",
+            "E": "As coordenadas geográficas dos estabelecimentos dentro da AIO deixam de ser capturadas por razões operacionais."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: segundo a apostila, caso o setor censitário pertença total ou parcialmente a uma AIO de algum povo ou comunidade tradicional, essa área será automaticamente carregada no mapa do setor digital e as entrevistas contarão com perguntas específicas que também serão automaticamente apresentadas no DMC. A, C, D e E descrevem comportamentos incorretos. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 41.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-01f2173522",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Povos e Comunidades Tradicionais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Para realizar a coleta em áreas habitadas por Povos e Comunidades Tradicionais, as condições de acesso e deslocamento são previamente negociadas com lideranças comunitárias, associações e órgãos parceiros. No âmbito do direito internacional, essa obrigatoriedade de consulta mediante procedimentos apropriados, por meio de suas instituições representativas, é assegurada pela",
+          "alternativas": {
+            "A": "Convenção nº 169 da Organização Internacional do Trabalho (OIT).",
+            "B": "Estratégia Global da FAO para o Comércio de Grãos.",
+            "C": "Carta de Navegação Cartográfica das Nações Unidas.",
+            "D": "Convenção de Genebra sobre Censos Demográficos.",
+            "E": "Resolução nº 169 do Programa Nacional de Fortalecimento da Agricultura Familiar."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta: a negociação prévia das condições de acesso e deslocamento é assegurada pelo direito internacional conforme estabelecido na Convenção nº 169 da Organização Internacional do Trabalho (OIT), que determina a obrigatoriedade de consulta aos PCTs mediante procedimentos apropriados e através de suas instituições representativas sempre que houver ações que possam afetá-los diretamente. B, C, D e E citam normas inexistentes ou não relacionadas ao tema na apostila. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 41-42.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-73bd4d2c60",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Povos e Comunidades Tradicionais",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Segundo dados do Censo Demográfico 2022 citados na apostila, apenas 67,1% dos indígenas residentes em terras indígenas falam português no domicílio. Em razão dessa realidade linguística e cultural, o Recenseador muitas vezes precisa estar acompanhado por um guia institucional e/ou guia-intérprete, cuja indicação é feita com apoio",
+          "alternativas": {
+            "A": "da Empresa Brasileira de Correios e Telégrafos (ECT) e das prefeituras municipais.",
+            "B": "do Centro Nacional de Qualidade (CNQ) e da Diretoria de Geociências (DGC).",
+            "C": "da Fundação Nacional dos Povos Indígenas (FUNAI) e da Secretaria Especial de Saúde Indígena (SESAI).",
+            "D": "da Organização das Nações Unidas para Alimentação e Agricultura (FAO) e do Pronaf.",
+            "E": "exclusivamente dos Agentes Censitários Administrativos (ACA) do Posto Censitário."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: a apostila informa que a indicação do guia institucional e/ou guia-intérprete para acompanhar o Recenseador em terras indígenas é feita com apoio da Fundação Nacional dos Povos Indígenas (FUNAI) e da Secretaria Especial de Saúde Indígena (SESAI). A, B, D e E indicam órgãos ou unidades que não exercem esse papel. Apostila, cap. Estruturas territoriais de Povos e Comunidades Tradicionais (PCTs), p. 42.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-87239e63f8",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Endereço",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "No IBGE, o registro dos endereços deve seguir o padrão do Cadastro Nacional de Endereços para Fins Estatísticos (CNEFE), optando prioritariamente pelo endereço formal e, na sua ausência, por referências localmente reconhecidas. Assinale a alternativa que apresenta corretamente os componentes que formam o registro de um endereço segundo esse padrão.",
+          "alternativas": {
+            "A": "Logradouro, Localidade, CEP, Número e modificador, Complemento, Ponto de referência e Coordenadas geográficas.",
+            "B": "Nome do produtor, CPF, Logradouro, Município, CEP e Área total do estabelecimento.",
+            "C": "Geocódigo do setor, Logradouro, Bairro, Telefone do informante e Ponto de referência.",
+            "D": "Logradouro, Distrito, Subdistrito, Número do lote, Nome da fazenda e Tipo de cultura.",
+            "E": "Localidade, CEP, Nome da família residente, Complemento e Escala do mapa."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta e lista exatamente os componentes do padrão CNEFE apresentados na apostila: Logradouro, Localidade, CEP, Número e modificador, Complemento, Ponto de referência e Coordenadas geográficas. B, C, D e E incluem dados estranhos ao padrão de endereçamento ou que violam o sigilo (como nome do produtor/família ou CPF). Apostila, cap. Endereço, p. 43.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-5e5f9e559b",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Endereço",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Em áreas rurais, o registro correto do componente \"logradouro\" exige atenção às particularidades locais. De acordo com a apostila, sobre o logradouro e sua forma de registro no CNEFE, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "Apenas vias pavimentadas com placas oficiais podem ser registradas como logradouro, excluindo estradas de terra e rios.",
+            "B": "Para economizar espaço no DMC, o Recenseador deve sempre abreviar os tipos e termos dos nomes oficiais dos logradouros.",
+            "C": "Pode ser uma estrada, rodovia, travessa, acesso ou até mesmo um rio, devendo ser registrado preferencialmente na forma oficial reconhecida pela prefeitura, sem omissão de termos e sem abreviações, ou pelo nome localmente reconhecido na ausência do oficial.",
+            "D": "Quando o logradouro não tiver nome oficial da prefeitura, o Recenseador deve criar um nome próprio com base no sobrenome do proprietário da fazenda mais próxima.",
+            "E": "Em setores rurais, o campo logradouro deve permanecer sempre em branco, sendo substituído pelo CEP da agência dos Correios."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: o logradouro (área pública de circulação de pessoas, veículos e mercadorias reconhecida pela comunidade) pode ser estrada, rodovia, travessa, acesso ou até mesmo um rio; deve ser registrado preferencialmente segundo a forma oficial reconhecida pela prefeitura, sem omissão de termos e sem abreviações, e, na ausência ou impossibilidade de identificar o nome oficial, utiliza-se prioritariamente o nome localmente reconhecido. A exclui rios e estradas de terra. B recomenda o oposto (proíbe abreviações). D viola o sigilo estatístico e a regra do nome localmente reconhecido. E está incorreta. Apostila, cap. Endereço, p. 43-44.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-b2cd94fff1",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Endereço",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "No cadastramento de endereços no CNEFE, o componente \"Localidade\" e o componente \"CEP\" possuem regras específicas. Sobre ambos, assinale a alternativa correta.",
+          "alternativas": {
+            "A": "A localidade deve ser registrada com expressões genéricas como \"zona rural\" ou \"interior\", e o CEP é um código de seis dígitos mantido pelo IBGE.",
+            "B": "A localidade corresponde nas áreas urbanas ao bairro e nas rurais a povoados, lugarejos, assentamentos ou comunidades quilombolas, evitando-se expressões genéricas; já o CEP é um conjunto numérico de oito dígitos mantido pela ECT.",
+            "C": "O CEP está sempre associado exclusivamente a um município inteiro, nunca podendo corresponder a um único logradouro ou edificação.",
+            "D": "A localidade só deve ser preenchida em áreas urbanas de alta densidade, sendo dispensada em assentamentos e quilombos.",
+            "E": "O Recenseador não deve perguntar o nome da localidade à população local, baseando-se apenas na placa da rodovia mais próxima."
+          },
+          "gabarito": "B",
+          "comentario": "A alternativa B está correta: a localidade indica o nome pelo qual é conhecido o local ou região (nas áreas rurais: povoados, lugarejos, assentamentos, comunidades quilombolas etc.; nas urbanas assemelha-se ao bairro), não se devendo usar expressões genéricas e recomendando-se perguntar à população local; o CEP é mantido pela Empresa Brasileira de Correios e Telégrafos (ECT) e possui oito dígitos. A erra sobre expressões genéricas, quantidade de dígitos e órgão mantenedor. C erra porque em áreas de alta demanda postal o CEP pode estar associado a uma localidade, logradouro, trecho de logradouro ou até a uma única edificação. D e E contrariam as orientações da apostila. Apostila, cap. Endereço, p. 44-45.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-b7a64188a1",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Endereço",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Um Recenseador registra o endereço de um estabelecimento agropecuário localizado na \"Rodovia BR-230, 58 KM, lote 9\". Considerando a estrutura de componentes de endereço apresentada na apostila, os elementos \"58\", \"KM\" e \"lote 9\" correspondem, respectivamente, a:",
+          "alternativas": {
+            "A": "Número, Modificador e Complemento.",
+            "B": "Modificador, Número e Ponto de referência.",
+            "C": "Número, Complemento e Localidade.",
+            "D": "CEP, Modificador e Complemento.",
+            "E": "Complemento, Número e Modificador."
+          },
+          "gabarito": "A",
+          "comentario": "A alternativa A está correta e corresponde diretamente ao exemplo da apostila (p. 46): em \"Rodovia BR-230, 58 KM, lote 9\", \"Rodovia BR-230\" é o Logradouro, \"58\" é o Número, \"KM\" é o Modificador (alfanumérico associado ao número) e \"lote 9\" é o Complemento. As demais alternativas invertem a classificação dos componentes. Apostila, cap. Endereço, p. 46.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-2659ee5b83",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Endereço",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Em uma estrada rural, o Recenseador chega a um terreno identificado pelo número 19, no qual há várias unidades independentes cujo acesso se dá por esse mesmo número (como diferentes lotes e galpões). Para diferenciar cada uma dessas unidades que compartilham a mesma posição no logradouro, qual componente do endereço deve ser utilizado?",
+          "alternativas": {
+            "A": "CEP.",
+            "B": "Localidade.",
+            "C": "Complemento.",
+            "D": "Geocódigo.",
+            "E": "Escala gráfica."
+          },
+          "gabarito": "C",
+          "comentario": "A alternativa C está correta: o Complemento é o componente que complementa a informação de número e modificador, permitindo diferenciar unidades com a mesma posição no logradouro cujo acesso se dá pelo mesmo número (exemplos: lote, gleba, casa, frente, fundos, sobrado, sala, andar, galpão). A e B identificam áreas mais amplas, não unidades com o mesmo número. D e E não são componentes de endereço do CNEFE. Apostila, cap. Endereço, p. 46-47.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
+        },
+        {
+          "id": "id-gem-51cefab55a",
+          "materia": "Conhecimentos Técnicos - IBGE",
+          "assunto": "Endereço",
+          "banca": "Cesgranrio (simulada)",
+          "ano": "2026",
+          "enunciado": "Ao preencher o campo \"Ponto de referência\" de um estabelecimento rural que não possui numeração nem complemento, um Recenseador cogita escrever \"Ao lado da casa do Sr. João da Silva\". De acordo com as normas do IBGE sobre pontos de referência e sigilo estatístico, essa conduta está",
+          "alternativas": {
+            "A": "correta, pois identificar o vizinho pelo nome completo facilita a localização em áreas rurais sem numeração.",
+            "B": "correta, desde que o Sr. João da Silva autorize verbalmente o uso de seu nome no ponto de referência.",
+            "C": "incorreta apenas porque o ponto de referência é facultativo em endereços sem número ou complemento.",
+            "D": "incorreta, pois não é permitido identificar pessoas nos componentes dos endereços, uma vez que isso fere o sigilo estatístico que o IBGE tem obrigação legal de preservar; deve-se usar pontos fixos e estáveis de fácil visualização.",
+            "E": "incorreta apenas porque pontos de referência não devem ser precedidos por expressões como \"ao lado de\" ou \"em frente a\"."
+          },
+          "gabarito": "D",
+          "comentario": "A alternativa D está correta: a apostila determina de forma categórica que não é permitido identificar pessoas nos componentes dos endereços, pois isso fere o sigilo estatístico que o IBGE tem a obrigação legal de preservar. O ponto de referência deve descrever pontos fixos e estáveis de fácil visualização (como caixa d'água, ponte, igreja, açude), sendo obrigatório quando o endereço não possui número ou complemento. A e B violam o sigilo estatístico. C erra porque o ponto de referência é obrigatório nesses casos. E erra porque expressões de posição relativa (\"ao lado do...\", \"em frente a...\") são normalmente usadas. Apostila, cap. Endereço, p. 46-47.",
+          "tentativas": 0,
+          "acertos": 0,
+          "minhaAnotacao": ""
         }
       ],
       "simulados": [],
