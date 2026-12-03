@@ -895,25 +895,31 @@ function renderMain(){
   `;
 }
 
+function renderNovaMissaoStatusHtml(){
+  let html = '';
+  if(ui.novaMissaoErro){
+    html += `<div class="msg erro" style="margin-top:8px;">${escapeHtml(ui.novaMissaoErro)}</div>`;
+  }
+  if(ui.novaMissaoPreview && Array.isArray(ui.novaMissaoPreview.itens)){
+    html += `
+      <div style="margin-top:10px;padding:10px 12px;border-radius:var(--radius);background:var(--paper);border:1px solid var(--line);">
+        <div style="font-size:13px;font-weight:600;margin-bottom:6px;">Pré-visualização (${ui.novaMissaoPreview.itens.length} aula(s)):</div>
+        <div class="muted" style="margin-bottom:6px;">Recado: ${escapeHtml(ui.novaMissaoPreview.recado_mentor || '(sem recado)')}</div>
+        <ul style="margin:0 0 0 18px;padding:0;font-size:13px;">
+          ${ui.novaMissaoPreview.itens.map(it => `<li><strong>#${it.ordem !== undefined ? it.ordem : '?'}</strong> ${escapeHtml(it.titulo)} (${escapeHtml(it.materia || '')})</li>`).join('')}
+        </ul>
+      </div>`;
+  }
+  return html;
+}
+
 function renderModais(p){
   if(ui.modalNovaMissao){
     const alunos = Object.keys(PERFIS).filter(n => !PERFIS[n].admin);
-    let previewHtml = '';
-    if(ui.novaMissaoPreview && Array.isArray(ui.novaMissaoPreview.itens)){
-      previewHtml = `
-        <div style="margin-top:10px;padding:10px 12px;border-radius:var(--radius);background:var(--paper);border:1px solid var(--line);">
-          <div style="font-size:13px;font-weight:600;margin-bottom:6px;">Pré-visualização (${ui.novaMissaoPreview.itens.length} aula(s)):</div>
-          <div class="muted" style="margin-bottom:6px;">Recado: ${escapeHtml(ui.novaMissaoPreview.recado_mentor || '(sem recado)')}</div>
-          <ul style="margin:0 0 0 18px;padding:0;font-size:13px;">
-            ${ui.novaMissaoPreview.itens.map(it => `<li><strong>#${it.ordem}</strong> ${escapeHtml(it.titulo)} (${escapeHtml(it.materia || '')})</li>`).join('')}
-          </ul>
-        </div>`;
-    }
     return `
       <div class="modal-overlay" data-acao="fechar-modal">
         <div class="modal modal-lg" onclick="event.stopPropagation()">
           <h3>Nova Missão Personalizada</h3>
-          ${ui.novaMissaoErro ? `<div class="msg erro">${escapeHtml(ui.novaMissaoErro)}</div>` : ''}
           <div class="field">
             <label>Aluno</label>
             <select id="select-nova-missao-aluno">
@@ -924,7 +930,7 @@ function renderModais(p){
             <label>JSON da Missão</label>
             <textarea id="input-nova-missao-json" style="min-height:200px;" placeholder="Cole aqui o JSON gerado pelo Gemini...">${escapeHtml(ui.novaMissaoJson)}</textarea>
           </div>
-          ${previewHtml}
+          <div id="nova-missao-status">${renderNovaMissaoStatusHtml()}</div>
           <div class="modal-acoes">
             <button class="btn secundario" data-acao="fechar-modal">Cancelar</button>
             <button class="btn" data-acao="publicar-nova-missao" ${!ui.novaMissaoPreview ? 'disabled' : ''}>Publicar Missão</button>
@@ -2340,9 +2346,13 @@ function parseJsonMissaoPreview(txt){
 }
 
 async function publicarNovaMissao(){
-  const aluno = ui.novaMissaoAluno;
+  const selEl = document.getElementById('select-nova-missao-aluno');
+  const aluno = (selEl ? selEl.value : ui.novaMissaoAluno) || '';
   const dados = ui.novaMissaoPreview;
   if(!aluno || !dados) return;
+
+  const btn = document.querySelector('[data-acao="publicar-nova-missao"]');
+  if(btn){ btn.disabled = true; btn.textContent = 'Publicando...'; }
 
   const itensFormatados = dados.itens.map((it, idx) => ({
     ...it,
@@ -2357,11 +2367,14 @@ async function publicarNovaMissao(){
 
   try{
     // Arquiva qualquer missão ativa anterior daquele aluno
-    await fetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?usuario=eq.${encodeURIComponent(aluno)}&status=eq.ativa`, {
+    const respArch = await fetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?usuario=eq.${encodeURIComponent(aluno)}&status=eq.ativa`, {
       method: 'PATCH',
       headers: sbHeaders(),
       body: JSON.stringify({ status: 'arquivada' })
     });
+    if(respArch.status === 401 || respArch.status === 403){
+      throw new Error('Permissão negada no Supabase (401). Rode no SQL Editor: alter table public.missoes_estudo disable row level security; grant all on table public.missoes_estudo to anon, authenticated;');
+    }
 
     const nova = {
       id: uid(),
@@ -2378,7 +2391,10 @@ async function publicarNovaMissao(){
       headers: sbHeaders(),
       body: JSON.stringify(nova)
     });
-    if(!resp.ok) throw new Error('Erro HTTP ' + resp.status);
+    if(!resp.ok){
+      const errTxt = await resp.text().catch(() => '');
+      throw new Error(`Erro HTTP ${resp.status}${errTxt ? ': ' + errTxt : ''}`);
+    }
 
     ui.modalNovaMissao = false;
     ui.novaMissaoJson = '';
@@ -2386,7 +2402,7 @@ async function publicarNovaMissao(){
     ui.novaMissaoPreview = null;
     await carregarAcompanhamentoNuvem();
   }catch(e){
-    ui.novaMissaoErro = 'Falha ao publicar missão no Supabase: ' + e.message;
+    ui.novaMissaoErro = 'Falha ao publicar missão: ' + e.message;
     render();
   }
 }
@@ -3129,13 +3145,8 @@ function ligarEventosGlobais(){
       ui.novaMissaoPreview = p.dados;
       const btn = document.querySelector('[data-acao="publicar-nova-missao"]');
       if(btn) btn.disabled = !ui.novaMissaoPreview;
-      // Re-render modal on blur/change or update preview cleanly via render when valid
-      if(p.ok || !ui.novaMissaoJson.trim()){
-        const selPos = e.target.selectionStart;
-        render();
-        const ta = document.getElementById('input-nova-missao-json');
-        if(ta){ ta.focus(); ta.setSelectionRange(selPos, selPos); }
-      }
+      const statusEl = document.getElementById('nova-missao-status');
+      if(statusEl) statusEl.innerHTML = renderNovaMissaoStatusHtml();
     } else if(e.target.id === 'busca-texto-input'){
       ui.buscaTexto = e.target.value;
       const p = projetoAtual();
