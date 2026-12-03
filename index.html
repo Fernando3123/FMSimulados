@@ -1480,6 +1480,11 @@ function gerenciarCronometro(){
   cronometroInterval = setInterval(() => {
     if(!ui.simuladoTemp) return;
     ui.simuladoTemp.tempoDecorrido = Math.floor((Date.now() - ui.simuladoTemp.tempoInicio) / 1000);
+    const qAtual = ui.simuladoTemp.questoes && ui.simuladoTemp.questoes[ui.simuladoTemp.questaoAtualIdx || 0];
+    if(qAtual){
+      if(!ui.simuladoTemp.tempoPorQuestao) ui.simuladoTemp.tempoPorQuestao = {};
+      ui.simuladoTemp.tempoPorQuestao[qAtual.id] = (ui.simuladoTemp.tempoPorQuestao[qAtual.id] || 0) + 1;
+    }
     const display = document.getElementById('cronometro-display');
     if(display){
       const segs = ui.simuladoTemp.tempoDecorrido;
@@ -1506,7 +1511,15 @@ function finalizarSimulado(){
       if(acertou) q.acertos = (q.acertos || 0) + 1;
     }
 
-    return { questaoId: qObj.id, materia: q.materia, respostaDada: dada, correta: acertou, anotacao: q.minhaAnotacao || '' };
+    return {
+      questaoId: qObj.id,
+      materia: q.materia,
+      respostaDada: dada,
+      correta: acertou,
+      anotacao: q.minhaAnotacao || '',
+      tempoSegundos: (st.tempoPorQuestao && st.tempoPorQuestao[qObj.id]) || 0,
+      descartadas: ui.descartadasTemp[qObj.id] ? Array.from(ui.descartadasTemp[qObj.id]) : []
+    };
   });
 
   const totalCorretas = respostasDetalhadas.filter(r => r.correta).length;
@@ -1764,6 +1777,92 @@ function treinarAssunto(materia, assunto){
   render();
 }
 
+function gerarRelatorioGeminiAluno(nome, p){
+  const lista = (Array.isArray(ui.acompDados) ? ui.acompDados : []).filter(x => x.usuario === nome);
+  if(lista.length === 0) return '';
+
+  const porId = {};
+  (p.questoes || []).forEach(q => { porId[q.id] = q; });
+
+  const ordenados = lista.slice().sort((a,b) => new Date(a.data) - new Date(b.data));
+  const porMateria = {};
+  const porAssunto = {};
+  const ultimaPorQuestao = {};
+  const itensDiagnostico = [];
+
+  ordenados.forEach(envio => {
+    const reg = envio.payload || {};
+    const marcadas = new Set(reg.marcadas || []);
+    const dataCurta = new Date(envio.data).toLocaleDateString('pt-BR');
+    (reg.respostas || []).forEach(r => {
+      const q = porId[r.questaoId];
+      if(!q) return;
+      const mat = q.materia;
+      const ass = q.assunto || 'Sem assunto';
+      if(!porMateria[mat]) porMateria[mat] = { tent: 0, acert: 0 };
+      porMateria[mat].tent++;
+      if(r.correta) porMateria[mat].acert++;
+
+      const k = mat + ' :: ' + ass;
+      if(!porAssunto[k]) porAssunto[k] = { tent: 0, acert: 0 };
+      porAssunto[k].tent++;
+      if(r.correta) porAssunto[k].acert++;
+
+      ultimaPorQuestao[q.id] = !!r.correta;
+
+      const foiDuvida = marcadas.has(r.questaoId);
+      if(!r.correta || foiDuvida){
+        const desc = Array.isArray(r.descartadas) ? r.descartadas : [];
+        itensDiagnostico.push({
+          data: dataCurta,
+          tipo: r.correta ? 'ACERTO_COM_DUVIDA' : (foiDuvida ? 'ERRO_COM_DUVIDA' : 'ERRO'),
+          materia: mat,
+          assunto: ass,
+          tempoSegundos: r.tempoSegundos || null,
+          descartouCorreta: desc.includes(q.gabarito),
+          enunciado: q.enunciado,
+          marcou: r.respostaDada ? (q.alternativas[r.respostaDada] || r.respostaDada) : '(em branco)',
+          correta: q.alternativas[q.gabarito] || q.gabarito,
+          anotacaoAluno: r.anotacao || ''
+        });
+      }
+    });
+  });
+
+  const totalBanco = (p.questoes || []).length;
+  const dominadas = Object.values(ultimaPorQuestao).filter(Boolean).length;
+  const resumo = {
+    aluno: nome,
+    concurso: 'IBGE Recenseador (Nível Fundamental - 12º Censo Agropecuário)',
+    metaAprovacao: '80% de acertos sobre o banco de ' + totalBanco + ' questões',
+    dominioAtualBanco: `${dominadas}/${totalBanco} (${Math.round((dominadas/Math.max(1,totalBanco))*100)}%)`,
+    evolucaoProvas: ordenados.map(x => ({
+      data: new Date(x.data).toLocaleDateString('pt-BR'),
+      nota: `${x.total_corretas}/${x.total_questoes} (${Math.round((x.total_corretas/Math.max(1,x.total_questoes))*100)}%)`,
+      modo: x.modo_prova ? 'Prova Real' : 'Feedback Imediato',
+      tempoTotal: formatarDuracaoCurta(x.tempo_segundos || 0)
+    })),
+    porMateria: Object.fromEntries(Object.entries(porMateria).map(([m,d]) => [m, `${Math.round((d.acert/d.tent)*100)}% (${d.acert}/${d.tent})`])),
+    pioresAssuntos: Object.entries(porAssunto)
+      .map(([k,d]) => ({ assunto: k, pct: Math.round((d.acert/d.tent)*100), acertos: `${d.acert}/${d.tent}` }))
+      .filter(x => x.pct < 80)
+      .sort((a,b) => a.pct - b.pct)
+      .slice(0, 10),
+    errosEDuvidasRecentes: itensDiagnostico.slice(-35)
+  };
+
+  return `Você é um mentor pedagógico especialista em concursos de nível fundamental (IBGE Recenseador). Estou acompanhando os estudos de ${nome} (pessoa leiga) e vou te enviar o histórico real das provas feitas na nossa plataforma.
+
+TAREFA — me entregue um diagnóstico prático e direto com 4 partes:
+1. **Como ${nome} está raciocinando:** analise os distratores marcados, o tempo por questão (quando disponível), se está errando por leitura apressada/chute, por confusão conceitual específica ou por insegurança (acertos com dúvida / riscar a correta).
+2. **Os 3 maiores gargalos agora:** quais assuntos estão derrubando mais a nota considerando o peso da prova (30 Conhecimentos Técnicos, 15 Português, 15 Matemática).
+3. **Plano prático para os próximos 7 dias:** exatamente quais aulas da aba "Estudar" ler e em que ordem treinar.
+4. **Mensagem pronta para WhatsApp:** um texto curto, encorajador e simples (sem jargão) que eu possa copiar e mandar diretamente para ${nome} com o foco da semana.
+
+DADOS DO ALUNO:
+` + JSON.stringify(resumo, null, 1);
+}
+
 function renderAcompanhamento(p){
   const alunos = Object.keys(PERFIS).filter(n => !PERFIS[n].admin);
   const lista = Array.isArray(ui.acompDados) ? ui.acompDados : [];
@@ -1786,6 +1885,7 @@ function renderAcompanhamento(p){
           ${total > 0 ? `Média: ${media}%` : 'Sem envios'}
         </div>
         <div class="muted">${ultimo ? `Último: ${ultimo.total_corretas}/${ultimo.total_questoes} (${ultPct}%) · ${ultData}` : ultData}</div>
+        ${total > 0 ? `<div style="margin-top:10px;"><button class="btn secundario" style="width:100%;font-size:13px;" data-acao="copiar-relatorio-gemini" data-usuario="${escapeAttr(nome)}">Copiar relatório p/ Gemini</button></div>` : ''}
       </div>`;
   }).join('');
 
@@ -2228,6 +2328,18 @@ function ligarEventosGlobais(){
       case 'fazer-login': fazerLogin(); break;
       case 'fazer-logout': fazerLogout(); break;
       case 'atualizar-acompanhamento': carregarAcompanhamentoNuvem(); break;
+      case 'copiar-relatorio-gemini': {
+        const nome = el.getAttribute('data-usuario');
+        const p = projetoAtual();
+        const txt = gerarRelatorioGeminiAluno(nome, p);
+        if(!txt){ alert('Nenhum simulado disponível para gerar relatório.'); break; }
+        navigator.clipboard.writeText(txt).then(() => {
+          alert(`Relatório de ${nome} copiado! Agora é só colar (Ctrl+V) no Gemini Chat.`);
+        }).catch(() => {
+          prompt('Copie o relatório abaixo:', txt);
+        });
+        break;
+      }
       case 'voltar-acompanhamento': ui.subtela = 'acompanhamento'; render(); break;
       case 'ver-acomp-item': {
         const id = el.getAttribute('data-id');
