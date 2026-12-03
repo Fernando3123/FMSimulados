@@ -1824,10 +1824,21 @@ function renderMarkdownSeguro(md){
   const lines = escapeHtml(md || '').split('\n');
   let html = '';
   let inList = false;
+  const resolverMeme = (grande, nomeRaw) => {
+    const nome = String(nomeRaw || '').trim();
+    if(!/^[A-Za-z0-9_-]+(?:\.(?:webp|png|jpg|gif))?$/i.test(nome)) return `[meme${grande ? '-g' : ''}:${nome}]`;
+    const arq = /\.(?:webp|png|jpg|gif)$/i.test(nome) ? nome : `${nome}.webp`;
+    const st = grande
+      ? 'height:96px;width:auto;display:block;margin:10px auto;'
+      : 'height:36px;width:auto;vertical-align:middle;margin:0 4px;';
+    return `<img src="./memes/${arq}" alt="${escapeAttr(nome)}" style="${st}" loading="lazy">`;
+  };
   const inlineFmt = (s) => s
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\[meme-g:([^\]]+)\]/gi, (_, n) => resolverMeme(true, n))
+    .replace(/\[meme:([^\]]+)\]/gi, (_, n) => resolverMeme(false, n));
 
   lines.forEach(raw => {
     const line = raw.trim();
