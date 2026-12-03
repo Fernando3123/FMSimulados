@@ -918,7 +918,7 @@ function renderModais(p){
     const alunos = Object.keys(PERFIS).filter(n => !PERFIS[n].admin);
     return `
       <div class="modal-overlay" data-acao="fechar-modal">
-        <div class="modal modal-lg" onclick="event.stopPropagation()">
+        <div class="modal modal-lg">
           <h3>Nova Missão Personalizada</h3>
           <div class="field">
             <label>Aluno</label>
@@ -941,7 +941,7 @@ function renderModais(p){
   if(ui.modalNovoProjeto){
     return `
       <div class="modal-overlay" data-acao="fechar-modal">
-        <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal">
           <h3>Novo projeto de estudo</h3>
           <div class="field"><label>Nome do Projeto</label><input type="text" id="input-nome-projeto" placeholder="ex: Banco do Brasil, IBGE"></div>
           <div class="modal-acoes">
@@ -957,7 +957,7 @@ function renderModais(p){
       .map(q => ({ id: q.id, materia: q.materia, assunto: q.assunto, enunciado: q.enunciado }));
     return `
       <div class="modal-overlay" data-acao="fechar-modal">
-        <div class="modal modal-lg" onclick="event.stopPropagation()">
+        <div class="modal modal-lg">
           <h3>Exportar para revisão com IA (Gemini/Claude)</h3>
           <p class="muted">1. Copie o JSON abaixo.<br>2. Peça à IA para analisar duplicatas e retornar no formato: <code class="mono">{ "excluir_ids": ["id-1", "id-2"] }</code></p>
           <div class="field"><textarea id="texto-export-ai" readonly style="min-height:200px;">${escapeHtml(JSON.stringify(questoesExport, null, 2))}</textarea></div>
@@ -982,7 +982,7 @@ function renderModais(p){
     }
     return `
       <div class="modal-overlay" data-acao="fechar-modal">
-        <div class="modal modal-lg" onclick="event.stopPropagation()">
+        <div class="modal modal-lg">
           <h3>Excluir em Lote por Comando da IA</h3>
           <div class="field"><textarea id="input-comando-ai" placeholder='Cole o JSON ex: { "excluir_ids": ["id-1"] }'></textarea></div>
           ${previewHtml}
@@ -1037,7 +1037,7 @@ ${JSON.stringify(questoesDaMateria, null, 2)}`;
 
     return `
       <div class="modal-overlay" data-acao="fechar-modal">
-        <div class="modal modal-lg" onclick="event.stopPropagation()">
+        <div class="modal modal-lg">
           <h3>💡 Expandir Banco via Alternativas (IA)</h3>
           <p class="muted">Escolha a matéria para exportar as questões junto com um prompt otimizado para o Gemini/Claude transformar distratores em novas questões inéditas.</p>
           <div class="field">
@@ -1115,7 +1115,7 @@ ${JSON.stringify(payloadQuestoes, null, 2)}`;
 
     return `
       <div class="modal-overlay" data-acao="fechar-modal">
-        <div class="modal modal-lg" onclick="event.stopPropagation()">
+        <div class="modal modal-lg">
           <h3>🤖 Tutoria Didática com IA</h3>
           <p class="muted">Exportando <strong>${exportarTodas ? 'todas as questões do simulado' : 'somente erros e dúvidas'}</strong>. Copie o prompt e cole no Gemini/Claude.</p>
           <div class="field">
@@ -2935,6 +2935,7 @@ function ligarEventosGlobais(){
         ui.subtela = 'banco'; ui.menuAberto = false; saveDB(); render(); break;
       case 'abrir-novo-projeto': ui.modalNovoProjeto = true; ui.menuAberto = false; render(); break;
       case 'fechar-modal':
+        if(el.classList.contains('modal-overlay') && e.target !== el) break;
         ui.modalNovoProjeto = false; ui.modalExportarAI = false; ui.modalComandoAI = false; ui.modalExpandirAI = false; ui.modalTutoriaAI = false; ui.modalNovaMissao = false; render(); break;
       case 'abrir-nova-missao':
         ui.modalNovaMissao = true; ui.novaMissaoErro = ''; render(); break;
