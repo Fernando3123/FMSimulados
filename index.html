@@ -357,10 +357,16 @@ let aulas = {};
 async function carregarAulas(){
   try{
     const resp = await fetch('./aulas.json', { cache: 'no-store' });
-    if(!resp.ok) return;
-    aulas = await resp.json();
-    if(ui.subtela === 'estudar') render();
+    if(resp.ok) aulas = await resp.json();
   }catch(e){ console.warn('Não foi possível carregar aulas.json:', e); }
+  try{
+    const custom = JSON.parse(localStorage.getItem('aulas_custom_v1') || '{}');
+    Object.keys(custom).forEach(m => {
+      if(!aulas[m]) aulas[m] = {};
+      Object.assign(aulas[m], custom[m]);
+    });
+  }catch(e){}
+  if(ui.subtela === 'estudar') render();
 }
 
 async function carregarBancoCompartilhado(){
@@ -656,6 +662,8 @@ let ui = {
   novaMissaoJson: '',
   novaMissaoErro: '',
   novaMissaoPreview: null,
+  modalEditarMissaoItem: null, // { mid, ordem, titulo, conteudo, recado }
+  modalEditarAulaPadrao: null, // { materia, assunto, conceito, exemplo, errosTxt, dica }
   qtdsPersonalizadas: (() => { try { return JSON.parse(localStorage.getItem('simulados_qtd_custom') || '{}'); } catch(e){ return {}; } })()
 };
 
@@ -914,6 +922,50 @@ function renderNovaMissaoStatusHtml(){
 }
 
 function renderModais(p){
+  if(ui.modalEditarMissaoItem){
+    const ed = ui.modalEditarMissaoItem;
+    return `
+      <div class="modal-overlay" data-acao="fechar-modal">
+        <div class="modal modal-lg">
+          <h3>Editar Aula da Missão (#${ed.ordem})</h3>
+          <div class="field">
+            <label>Recado de Fernando (da missão)</label>
+            <input type="text" id="edit-missao-recado" value="${escapeAttr(ed.recado || '')}">
+          </div>
+          <div class="field">
+            <label>Título da Aula</label>
+            <input type="text" id="edit-missao-titulo" value="${escapeAttr(ed.titulo || '')}">
+          </div>
+          <div class="field">
+            <label>Texto da Mini-Aula (Markdown)</label>
+            <textarea id="edit-missao-conteudo" style="min-height:240px;">${escapeHtml(ed.conteudo || '')}</textarea>
+          </div>
+          <div class="modal-acoes">
+            <button class="btn secundario" data-acao="fechar-modal">Cancelar</button>
+            <button class="btn" data-acao="salvar-edicao-missao-item">Salvar no Supabase</button>
+          </div>
+        </div>
+      </div>`;
+  }
+  if(ui.modalEditarAulaPadrao){
+    const ea = ui.modalEditarAulaPadrao;
+    return `
+      <div class="modal-overlay" data-acao="fechar-modal">
+        <div class="modal modal-lg">
+          <h3>Editar Aula — ${escapeHtml(ea.assunto)}</h3>
+          <p class="muted" style="margin-top:0;">Salva localmente neste navegador. Para enviar para todos, clique em "Baixar aulas.json" após salvar.</p>
+          <div class="field"><label>Conceito</label><textarea id="edit-aula-conceito" style="min-height:110px;">${escapeHtml(ea.conceito || '')}</textarea></div>
+          <div class="field"><label>Exemplo resolvido</label><textarea id="edit-aula-exemplo" style="min-height:90px;">${escapeHtml(ea.exemplo || '')}</textarea></div>
+          <div class="field"><label>Erros comuns (1 por linha)</label><textarea id="edit-aula-erros" style="min-height:80px;">${escapeHtml(ea.errosTxt || '')}</textarea></div>
+          <div class="field"><label>Dica de prova</label><textarea id="edit-aula-dica" style="min-height:60px;">${escapeHtml(ea.dica || '')}</textarea></div>
+          <div class="modal-acoes">
+            <button class="btn secundario" data-acao="baixar-aulas-json">Baixar aulas.json</button>
+            <button class="btn secundario" data-acao="fechar-modal">Cancelar</button>
+            <button class="btn" data-acao="salvar-edicao-aula-padrao">Salvar Aula</button>
+          </div>
+        </div>
+      </div>`;
+  }
   if(ui.modalNovaMissao){
     const alunos = Object.keys(PERFIS).filter(n => !PERFIS[n].admin);
     return `
@@ -1977,7 +2029,7 @@ function renderMissao(p){
   return `${bannerPreview}
     <div class="card">
       <h3 style="margin-top:0;">Missão de Estudo</h3>
-      ${m.recado_mentor ? `<div class="aula-bloco" style="margin:10px 0 14px;"><h4>Recado do Mentor</h4><p style="margin:0;">${escapeHtml(m.recado_mentor)}</p></div>` : ''}
+      ${m.recado_mentor ? `<div class="aula-bloco" style="margin:10px 0 14px;"><h4>Recado de Fernando</h4><p style="margin:0;">${escapeHtml(m.recado_mentor)}</p></div>` : ''}
       <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px;">
         <span>Progresso da missão</span>
         <strong>${concluidas} de ${total} concluídas (${pct}%)</strong>
@@ -2013,7 +2065,7 @@ function renderMissaoItem(p, m, item){
       ? `<div class="aula-bloco erros"><h4>Erros comuns</h4><ul>${aulaAvulsa.errosComuns.map(e => `<li>${formatarTextoAula(e)}</li>`).join('')}</ul></div>` : '';
     zonaBConteudo = `
       <div class="aula-bloco" style="margin-top:0;">
-        <h4>Lente do Mentor</h4>
+        <h4>Lente de Fernando</h4>
         ${mdHtml}
       </div>
       <div style="margin-top:12px;">
@@ -2069,7 +2121,7 @@ function renderMissaoItem(p, m, item){
     <h2 style="margin-bottom:4px;">#${item.ordem} — ${escapeHtml(item.titulo)}</h2>
     <div class="muted" style="margin-bottom:14px;">${escapeHtml(item.materia || '')}${item.assunto ? ` · ${escapeHtml(item.assunto)}` : ''}</div>
 
-    ${item.status === 'revisar' && item.feedback_mentor ? `<div class="missao-aviso-revisar"><strong>Ajuste pedido pelo mentor:</strong> ${escapeHtml(item.feedback_mentor)}</div>` : ''}
+    ${item.status === 'revisar' && item.feedback_mentor ? `<div class="missao-aviso-revisar"><strong>Ajuste pedido por Fernando:</strong> ${escapeHtml(item.feedback_mentor)}</div>` : ''}
 
     <div class="missao-zona">
       <div class="missao-zona-titulo">Zona A — Caça ao Erro</div>
@@ -2198,9 +2250,13 @@ function renderAulaAssunto(p, item){
   } else {
     corpo = `<p class="muted">A aula deste assunto ainda não foi publicada. Enquanto isso, você pode treinar com as questões abaixo.</p>`;
   }
+  const ehAdmin = !!(PERFIS[usuarioAtual] && PERFIS[usuarioAtual].admin);
   return `
     <div class="card">
-      <button class="btn secundario" data-acao="estudar-voltar">← Voltar</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="btn secundario" data-acao="estudar-voltar">← Voltar</button>
+        ${ehAdmin ? `<button class="btn secundario" data-acao="abrir-editar-aula-padrao" data-materia="${escapeAttr(item.materia)}" data-assunto="${escapeAttr(item.assunto)}">Editar aula</button>` : ''}
+      </div>
       <h3 style="margin-top:14px;">${escapeHtml(item.assunto)}</h3>
       <div class="muted">${escapeHtml(item.materia)}${item.erros > 0 ? ` · você errou ${item.erros} vez(es) neste assunto` : ''}</div>
       <div style="line-height:1.6;margin-top:10px;">${corpo}</div>
@@ -2407,6 +2463,49 @@ async function publicarNovaMissao(){
   }
 }
 
+async function salvarEdicaoMissaoItem(){
+  const ed = ui.modalEditarMissaoItem;
+  if(!ed) return;
+  const m = (ui.acompMissoes || []).find(x => x.id === ed.mid);
+  if(!m) return;
+  const recado = (document.getElementById('edit-missao-recado') || {}).value ?? '';
+  const titulo = ((document.getElementById('edit-missao-titulo') || {}).value || '').trim();
+  const conteudo = (document.getElementById('edit-missao-conteudo') || {}).value ?? '';
+  if(!titulo){ alert('O título não pode ficar vazio.'); return; }
+
+  const itens = (m.itens || []).map(it => it.ordem === ed.ordem ? { ...it, titulo, conteudo_personalizado: conteudo } : it);
+  const ok = await atualizarMissaoSupabase(m.id, { recado_mentor: recado.trim(), itens });
+  if(ok){
+    ui.modalEditarMissaoItem = null;
+    await carregarAcompanhamentoNuvem();
+  } else {
+    alert('Não foi possível salvar no Supabase.');
+  }
+}
+
+function salvarEdicaoAulaPadrao(){
+  const ea = ui.modalEditarAulaPadrao;
+  if(!ea) return;
+  const conceito = (document.getElementById('edit-aula-conceito') || {}).value || '';
+  const exemplo = (document.getElementById('edit-aula-exemplo') || {}).value || '';
+  const errosTxt = (document.getElementById('edit-aula-erros') || {}).value || '';
+  const dica = (document.getElementById('edit-aula-dica') || {}).value || '';
+  const errosComuns = errosTxt.split('\n').map(s => s.trim()).filter(Boolean);
+
+  if(!aulas[ea.materia]) aulas[ea.materia] = {};
+  aulas[ea.materia][ea.assunto] = { conceito, exemplo, errosComuns, dica };
+
+  try{
+    const custom = JSON.parse(localStorage.getItem('aulas_custom_v1') || '{}');
+    if(!custom[ea.materia]) custom[ea.materia] = {};
+    custom[ea.materia][ea.assunto] = aulas[ea.materia][ea.assunto];
+    localStorage.setItem('aulas_custom_v1', JSON.stringify(custom));
+  }catch(e){}
+
+  ui.modalEditarAulaPadrao = null;
+  render();
+}
+
 async function devolverItemMissao(missaoId, ordem){
   const m = (ui.acompMissoes || []).find(x => x.id === missaoId);
   if(!m) return;
@@ -2515,7 +2614,10 @@ function renderAcompanhamento(p){
                     <strong>#${it.ordem} ${escapeHtml(it.titulo)}</strong>
                     <span class="badge-status ${icls}" style="margin-left:6px;">${itxt}</span>
                   </div>
-                  ${it.status === 'concluida' ? `<button class="btn secundario" style="font-size:12px;padding:4px 10px;" data-acao="devolver-item-missao" data-mid="${escapeAttr(m.id)}" data-ordem="${it.ordem}">Devolver para Revisão</button>` : ''}
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button class="btn secundario" style="font-size:12px;padding:4px 10px;" data-acao="abrir-editar-missao-item" data-mid="${escapeAttr(m.id)}" data-ordem="${it.ordem}">Editar texto</button>
+                    ${it.status === 'concluida' ? `<button class="btn secundario" style="font-size:12px;padding:4px 10px;" data-acao="devolver-item-missao" data-mid="${escapeAttr(m.id)}" data-ordem="${it.ordem}">Devolver para Revisão</button>` : ''}
+                  </div>
                 </div>
                 <div class="muted" style="margin-top:4px;">Leitura ativa: ${formatarDuracaoCurta(it.tempo_leitura_segundos || 0)} · Revanche: ${it.tentativas_revanche || 0} tent. · Erros inéditas: ${it.tentativas_ineditas || 0}</div>
                 ${it.resumo_aluno ? `<div style="margin-top:6px;padding:8px 10px;background:var(--card);border-left:3px solid var(--gold);border-radius:4px;font-size:13.5px;"><strong>Resumo do aluno:</strong> ${escapeHtml(it.resumo_aluno)}</div>` : ''}
@@ -2936,7 +3038,44 @@ function ligarEventosGlobais(){
       case 'abrir-novo-projeto': ui.modalNovoProjeto = true; ui.menuAberto = false; render(); break;
       case 'fechar-modal':
         if(el.classList.contains('modal-overlay') && e.target !== el) break;
-        ui.modalNovoProjeto = false; ui.modalExportarAI = false; ui.modalComandoAI = false; ui.modalExpandirAI = false; ui.modalTutoriaAI = false; ui.modalNovaMissao = false; render(); break;
+        ui.modalNovoProjeto = false; ui.modalExportarAI = false; ui.modalComandoAI = false; ui.modalExpandirAI = false; ui.modalTutoriaAI = false; ui.modalNovaMissao = false; ui.modalEditarMissaoItem = null; ui.modalEditarAulaPadrao = null; render(); break;
+      case 'abrir-editar-missao-item': {
+        const mid = el.getAttribute('data-mid');
+        const ordem = parseInt(el.getAttribute('data-ordem'), 10);
+        const m = (ui.acompMissoes || []).find(x => x.id === mid);
+        const it = m && (m.itens || []).find(x => x.ordem === ordem);
+        if(m && it){
+          ui.modalEditarMissaoItem = { mid, ordem, titulo: it.titulo || '', conteudo: it.conteudo_personalizado || '', recado: m.recado_mentor || '' };
+          render();
+        }
+        break;
+      }
+      case 'salvar-edicao-missao-item':
+        salvarEdicaoMissaoItem(); break;
+      case 'abrir-editar-aula-padrao': {
+        const materia = el.getAttribute('data-materia');
+        const assunto = el.getAttribute('data-assunto');
+        const a = obterAula(materia, assunto) || { conceito: '', exemplo: '', errosComuns: [], dica: '' };
+        ui.modalEditarAulaPadrao = {
+          materia, assunto,
+          conceito: a.conceito || '',
+          exemplo: a.exemplo || '',
+          errosTxt: Array.isArray(a.errosComuns) ? a.errosComuns.join('\n') : '',
+          dica: a.dica || ''
+        };
+        render();
+        break;
+      }
+      case 'salvar-edicao-aula-padrao':
+        salvarEdicaoAulaPadrao(); break;
+      case 'baixar-aulas-json': {
+        const blob = new Blob([JSON.stringify(aulas, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'aulas.json';
+        a.click();
+        break;
+      }
       case 'abrir-nova-missao':
         ui.modalNovaMissao = true; ui.novaMissaoErro = ''; render(); break;
       case 'publicar-nova-missao':
