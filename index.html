@@ -1149,6 +1149,26 @@ function iniciarSimulado(){
 }
 
 
+function adaptarComentarioOrdem(txt, ordemAlts){
+  if(!txt || !Array.isArray(ordemAlts) || ordemAlts.length === 0) return txt;
+  const mapa = {};
+  ordemAlts.forEach((orig, idx) => { mapa[orig] = String.fromCharCode(65 + idx); });
+  const tok = (l) => `__OPT_${mapa[l] || l}__`;
+
+  let res = String(txt);
+  res = res.replace(/(\b(?:alternativa|alternativas|opção|opções|letra|letras|item|itens|em|na|no|da|de|já|Já|entre|Entre)\s+)([A-E])\b/g,
+    (_, p, l) => p + tok(l));
+  res = res.replace(/\(([A-E])\)/g, (_, l) => '(' + tok(l) + ')');
+  res = res.replace(/\b([A-E])\)/g, (_, l) => tok(l) + ')');
+  res = res.replace(/\b([A-E])(?=\s*(?:,| e [A-E]\b| ou [A-E]\b| está\b| é\b| são\b| estão\b| trata| refere| erra| afirma| indica| reproduz| descreve| esquece| traz| apresenta| mostra| confunde| inverte| troca| diz| mistura| cita| restringe| limita| amplia| exclui| inclui| atribui| reduz| aumenta| omite| altera| fala| coloca| usa| pede| exige| tem\b| possui| falha| peca| acerta| corresponde| representa| ignora| transforma| aplica| considera| classifica| define| adota| sugere| permite| proíbe| impede| obriga| viola| fere| contradiz| substitui| aponta))/g,
+    (_, l) => tok(l));
+  for(let k = 0; k < 4; k++){
+    res = res.replace(/(__OPT_[A-E]__(?:\s*,\s*|\s+e\s+|\s+ou\s+))([A-E])\b/g,
+      (_, p, l) => p + tok(l));
+  }
+  return res.replace(/__OPT_([A-E])__/g, '$1');
+}
+
 /* ===================== ABA: PROVA ===================== */
 function renderProva(p){
   const st = ui.simuladoTemp;
@@ -1227,7 +1247,7 @@ function renderProva(p){
       </div>
       <div class="enunciado">${escapeHtml(q.enunciado)}</div>
       ${opcoesHtml}
-      ${!st.modoProva && jaRespondida && q.comentario ? `<div class="comentario-box"><strong>Comentário:</strong> ${escapeHtml(q.comentario)}</div>` : ''}
+      ${!st.modoProva && jaRespondida && q.comentario ? `<div class="comentario-box"><strong>Comentário:</strong> ${escapeHtml(adaptarComentarioOrdem(q.comentario, qData.ordemAlts))}</div>` : ''}
       
       <!-- Campo de Anotação/Rascunho de Dúvida durante a Prova -->
       <div class="anotacao-box">
