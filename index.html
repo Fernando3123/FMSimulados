@@ -500,12 +500,21 @@ async function carregarSimuladosUsuarioNuvem(user){
     const p = projetoAtual();
     if(!p) return;
     if(!Array.isArray(p.simulados)) p.simulados = [];
+    const existentesNuvem = new Set(rows.map(r => r.payload && r.payload.id).filter(Boolean));
     const existentes = new Set(p.simulados.map(s => s.id));
     let mudou = false;
     rows.forEach(r => {
       if(r.payload && r.payload.id && !existentes.has(r.payload.id)){
         p.simulados.push(r.payload);
         existentes.add(r.payload.id);
+        mudou = true;
+      }
+    });
+    // Migra automaticamente simulados antigos feitos localmente antes do login para a nuvem
+    p.simulados.forEach(s => {
+      if(s && s.id && !existentesNuvem.has(s.id)){
+        if(!s.usuario) s.usuario = user;
+        enviarSimuladoNuvem(s);
         mudou = true;
       }
     });
@@ -677,7 +686,7 @@ function fazerLogin(){
   localStorage.setItem(USUARIO_KEY, user);
   carregarHistoricoLocalUsuario(user);
   saveDB();
-  ui.subtela = 'montar';
+  ui.subtela = ui.simuladoTemp ? 'prova' : 'montar';
   render();
   carregarSimuladosUsuarioNuvem(user);
 }
