@@ -196,6 +196,21 @@
   .aula-bloco.erros ul{ margin:6px 0 0 18px; padding:0; }
   .aula-bloco.dica{ border-left-color:#D97706; background:var(--amber-bg); color:var(--amber); }
   .aula-bloco.dica h4{ color:var(--amber); }
+
+  .missao-aviso-revisar{ padding:12px 14px; border-radius:var(--radius); border-left:4px solid #D97706; background:var(--amber-bg); color:var(--amber); margin-bottom:14px; }
+  .missao-zona{ border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin-bottom:14px; background:var(--card); }
+  .missao-zona-titulo{ font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); margin-bottom:8px; }
+  .missao-erro-box{ padding:10px 12px; border-radius:var(--radius); border:1px solid var(--red); background:var(--red-bg); color:var(--red); margin-top:8px; }
+  .missao-trava-locked{ opacity:0.55; pointer-events:none; background:var(--paper); }
+  .badge-status{ display:inline-block; padding:3px 9px; border-radius:99px; font-size:12px; font-weight:600; }
+  .badge-pendente{ background:var(--paper-alt); color:var(--ink-soft); }
+  .badge-revisar{ background:var(--amber-bg); color:var(--amber); }
+  .badge-concluida{ background:var(--green-bg); color:var(--green); }
+  .md-render h3, .md-render h4{ margin:10px 0 6px; font-size:16px; }
+  .md-render p{ margin:6px 0; }
+  .md-render ul{ margin:6px 0 6px 20px; padding:0; }
+  .md-render blockquote{ margin:8px 0; padding:8px 12px; border-left:3px solid var(--gold); background:var(--paper); color:var(--ink-soft); border-radius:4px; }
+  .md-render code{ font-family:ui-monospace,monospace; background:var(--paper-alt); padding:1px 5px; border-radius:4px; font-size:13px; }
   
   /* PAINEL DE NAVEGAÇÃO DE QUESTÕES */
   .grid-navegacao{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; background:var(--paper-alt); padding:10px; border-radius:var(--radius); }
@@ -531,16 +546,48 @@ async function carregarAcompanhamentoNuvem(){
   ui.acompErro = '';
   render();
   try{
-    const resp = await fetch(`${SUPABASE_URL}/rest/v1/simulados_envios?select=id,usuario,data,total_corretas,total_questoes,tempo_segundos,modo_prova,payload&order=data.desc`, {
-      headers: sbHeaders()
-    });
-    if(!resp.ok) throw new Error('Falha ao consultar Supabase (' + resp.status + ')');
-    ui.acompDados = await resp.json();
+    const [respSim, respMis] = await Promise.all([
+      fetch(`${SUPABASE_URL}/rest/v1/simulados_envios?select=id,usuario,data,total_corretas,total_questoes,tempo_segundos,modo_prova,payload&order=data.desc`, { headers: sbHeaders() }),
+      fetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?select=id,usuario,recado_mentor,status,itens,criada_em,concluida_em&order=criada_em.desc`, { headers: sbHeaders() })
+    ]);
+    if(!respSim.ok) throw new Error('Falha ao consultar Supabase (' + respSim.status + ')');
+    ui.acompDados = await respSim.json();
+    if(respMis.ok) ui.acompMissoes = await respMis.json();
   }catch(e){
     ui.acompErro = 'Não foi possível carregar os resultados agora.';
   }
   ui.acompCarregando = false;
   render();
+}
+
+async function carregarMissaoAtivaAluno(user){
+  if(!user || (PERFIS[user] && PERFIS[user].admin)){
+    ui.missaoAtiva = null;
+    return;
+  }
+  try{
+    const resp = await fetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?usuario=eq.${encodeURIComponent(user)}&status=eq.ativa&order=criada_em.desc&limit=1`, {
+      headers: sbHeaders()
+    });
+    if(!resp.ok) return;
+    const rows = await resp.json();
+    ui.missaoAtiva = rows && rows[0] ? rows[0] : null;
+    if(ui.missaoAtiva && !ui.simuladoTemp && ui.subtela !== 'prova' && ui.subtela !== 'resultado'){
+      ui.subtela = 'missao';
+    }
+    render();
+  }catch(e){ console.warn('Erro ao buscar missão ativa:', e); }
+}
+
+async function atualizarMissaoSupabase(missaoId, patch){
+  try{
+    const resp = await fetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?id=eq.${encodeURIComponent(missaoId)}`, {
+      method: 'PATCH',
+      headers: sbHeaders(),
+      body: JSON.stringify(patch)
+    });
+    return resp.ok;
+  }catch(e){ console.warn('Erro ao atualizar missão:', e); return false; }
 }
 
 function saveDB(){ localStorage.setItem(DB_KEY, JSON.stringify(db)); }
@@ -592,6 +639,21 @@ let ui = {
   acompErro: '',
   acompFiltroUsuario: 'todos',
   resultadoOrigem: '',
+  missaoAtiva: null,
+  missaoItemOrdem: null,
+  missaoConcluidaTela: false,
+  missaoOrdemAlts: { revanche: null, ineditas: {} },
+  missaoRevancheOk: false,
+  missaoRevancheFeedback: '',
+  missaoIneditasOk: {},
+  missaoIneditasFeedback: {},
+  missaoPasteAviso: false,
+  acompMissoes: [],
+  modalNovaMissao: false,
+  novaMissaoAluno: Object.keys(PERFIS).find(n => !PERFIS[n].admin) || 'Patricia',
+  novaMissaoJson: '',
+  novaMissaoErro: '',
+  novaMissaoPreview: null,
   qtdsPersonalizadas: (() => { try { return JSON.parse(localStorage.getItem('simulados_qtd_custom') || '{}'); } catch(e){ return {}; } })()
 };
 
@@ -685,6 +747,7 @@ function fazerLogin(){
   ui.subtela = ui.simuladoTemp ? 'prova' : 'montar';
   render();
   carregarSimuladosUsuarioNuvem(user);
+  carregarMissaoAtivaAluno(user);
 }
 
 function fazerLogout(){
@@ -693,6 +756,10 @@ function fazerLogout(){
   localStorage.removeItem(USUARIO_KEY);
   ui.menuAberto = false;
   ui.acompDados = [];
+  ui.acompMissoes = [];
+  ui.missaoAtiva = null;
+  ui.missaoItemOrdem = null;
+  ui.missaoConcluidaTela = false;
   ui.resultadoTemp = null;
   ui.estudoAssunto = null;
   render();
@@ -706,6 +773,7 @@ function render(){
   if(!usuarioAtual){
     app.innerHTML = renderLogin();
     ligarEventosGlobais();
+    gerenciarCronometroMissao();
     return;
   }
   app.innerHTML = renderSidebar() + renderMain();
@@ -713,6 +781,7 @@ function render(){
   ligarEventosGlobais();
   inicializarCanvasRascunhos();
   gerenciarCronometro();
+  gerenciarCronometroMissao();
 }
 
 function alternarTema(){
@@ -791,13 +860,15 @@ function renderMain(){
     ['estudar','Estudar'],
     ['estatisticas','Estatísticas']
   ];
+  if(!ehAdmin && (ui.missaoAtiva || ui.missaoConcluidaTela)) tabs.unshift(['missao','Missão']);
   if(ehAdmin) tabs.push(['acompanhamento','Acompanhamento']);
   let tabsHtml = tabs.map(([id,label]) => `
     <div class="tab ${ui.subtela === id ? 'active' : ''}" data-acao="ir-para" data-subtela="${id}">${label}</div>
   `).join('');
 
   let conteudo = '';
-  if(ui.subtela === 'banco') conteudo = renderBanco(p);
+  if(ui.subtela === 'missao' && !ehAdmin) conteudo = renderMissao(p);
+  else if(ui.subtela === 'banco') conteudo = renderBanco(p);
   else if(ui.subtela === 'montar') conteudo = renderMontar(p);
   else if(ui.subtela === 'prova') conteudo = renderProva(p);
   else if(ui.subtela === 'resultado') conteudo = renderResultado(p);
@@ -822,6 +893,42 @@ function renderMain(){
 }
 
 function renderModais(p){
+  if(ui.modalNovaMissao){
+    const alunos = Object.keys(PERFIS).filter(n => !PERFIS[n].admin);
+    let previewHtml = '';
+    if(ui.novaMissaoPreview && Array.isArray(ui.novaMissaoPreview.itens)){
+      previewHtml = `
+        <div style="margin-top:10px;padding:10px 12px;border-radius:var(--radius);background:var(--paper);border:1px solid var(--line);">
+          <div style="font-size:13px;font-weight:600;margin-bottom:6px;">Pré-visualização (${ui.novaMissaoPreview.itens.length} aula(s)):</div>
+          <div class="muted" style="margin-bottom:6px;">Recado: ${escapeHtml(ui.novaMissaoPreview.recado_mentor || '(sem recado)')}</div>
+          <ul style="margin:0 0 0 18px;padding:0;font-size:13px;">
+            ${ui.novaMissaoPreview.itens.map(it => `<li><strong>#${it.ordem}</strong> ${escapeHtml(it.titulo)} (${escapeHtml(it.materia || '')})</li>`).join('')}
+          </ul>
+        </div>`;
+    }
+    return `
+      <div class="modal-overlay" data-acao="fechar-modal">
+        <div class="modal modal-lg" onclick="event.stopPropagation()">
+          <h3>Nova Missão Personalizada</h3>
+          ${ui.novaMissaoErro ? `<div class="msg erro">${escapeHtml(ui.novaMissaoErro)}</div>` : ''}
+          <div class="field">
+            <label>Aluno</label>
+            <select id="select-nova-missao-aluno">
+              ${alunos.map(n => `<option value="${escapeAttr(n)}" ${ui.novaMissaoAluno === n ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label>JSON da Missão</label>
+            <textarea id="input-nova-missao-json" style="min-height:200px;" placeholder="Cole aqui o JSON gerado pelo Gemini...">${escapeHtml(ui.novaMissaoJson)}</textarea>
+          </div>
+          ${previewHtml}
+          <div class="modal-acoes">
+            <button class="btn secundario" data-acao="fechar-modal">Cancelar</button>
+            <button class="btn" data-acao="publicar-nova-missao" ${!ui.novaMissaoPreview ? 'disabled' : ''}>Publicar Missão</button>
+          </div>
+        </div>
+      </div>`;
+  }
   if(ui.modalNovoProjeto){
     return `
       <div class="modal-overlay" data-acao="fechar-modal">
@@ -1649,6 +1756,345 @@ function renderHistorico(p){
 }
 
 
+/* ===================== ABA: MISSÃO ===================== */
+let missaoTimerInterval = null;
+
+function renderMarkdownSeguro(md){
+  const lines = escapeHtml(md || '').split('\n');
+  let html = '';
+  let inList = false;
+  const inlineFmt = (s) => s
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+  lines.forEach(raw => {
+    const line = raw.trim();
+    if(line.startsWith('- ') || line.startsWith('* ')){
+      if(!inList){ html += '<ul>'; inList = true; }
+      html += `<li>${inlineFmt(line.slice(2))}</li>`;
+      return;
+    }
+    if(inList){ html += '</ul>'; inList = false; }
+    if(!line) return;
+    if(line.startsWith('### ')) html += `<h4>${inlineFmt(line.slice(4))}</h4>`;
+    else if(line.startsWith('## ')) html += `<h3>${inlineFmt(line.slice(3))}</h3>`;
+    else if(line.startsWith('# ')) html += `<h3>${inlineFmt(line.slice(2))}</h3>`;
+    else if(line.startsWith('&gt; ')) html += `<blockquote>${inlineFmt(line.slice(5))}</blockquote>`;
+    else html += `<p>${inlineFmt(line)}</p>`;
+  });
+  if(inList) html += '</ul>';
+  return `<div class="md-render">${html}</div>`;
+}
+
+function rascunhoMissaoKey(missaoId, ordem){
+  return `missao_rascunho_${missaoId}_${ordem}`;
+}
+
+function gerenciarCronometroMissao(){
+  if(missaoTimerInterval){ clearInterval(missaoTimerInterval); missaoTimerInterval = null; }
+  if(ui.subtela !== 'missao' || !ui.missaoAtiva || ui.missaoItemOrdem === null) return;
+  missaoTimerInterval = setInterval(() => {
+    if(document.visibilityState !== 'visible') return;
+    if(ui.subtela !== 'missao' || !ui.missaoAtiva || ui.missaoItemOrdem === null) return;
+    const item = (ui.missaoAtiva.itens || []).find(it => it.ordem === ui.missaoItemOrdem);
+    if(item){
+      item.tempo_leitura_segundos = (item.tempo_leitura_segundos || 0) + 1;
+      const el = document.getElementById('missao-tempo-leitura');
+      if(el) el.textContent = formatarDuracaoCurta(item.tempo_leitura_segundos);
+    }
+  }, 1000);
+}
+
+function abrirItemMissao(ordem){
+  const m = ui.missaoAtiva;
+  if(!m) return;
+  const item = (m.itens || []).find(it => it.ordem === ordem);
+  if(!item) return;
+  ui.missaoItemOrdem = ordem;
+  ui.missaoPasteAviso = false;
+
+  const revAlts = item.questao_erro_snapshot && Array.isArray(item.questao_erro_snapshot.alternativas)
+    ? embaralharArray(item.questao_erro_snapshot.alternativas.slice()) : [];
+  const inedOrdem = {};
+  (item.questoes_ineditas || []).forEach((qi, idx) => {
+    inedOrdem[idx] = embaralharArray((qi.alternativas || []).slice());
+  });
+  ui.missaoOrdemAlts = { revanche: revAlts, ineditas: inedOrdem };
+
+  const jaConcluida = item.status === 'concluida';
+  ui.missaoRevancheOk = jaConcluida;
+  ui.missaoRevancheFeedback = '';
+  ui.missaoIneditasOk = {};
+  ui.missaoIneditasFeedback = {};
+  if(jaConcluida){
+    (item.questoes_ineditas || []).forEach((_, idx) => { ui.missaoIneditasOk[idx] = true; });
+  }
+  render();
+  window.scrollTo(0, 0);
+}
+
+function responderRevancheMissao(idxExibido){
+  const m = ui.missaoAtiva;
+  if(!m || ui.missaoRevancheOk) return;
+  const item = (m.itens || []).find(it => it.ordem === ui.missaoItemOrdem);
+  if(!item || !item.questao_erro_snapshot) return;
+  const snap = item.questao_erro_snapshot;
+  const corretaTxt = snap.alternativas[snap.corretaIndex];
+  const escolhidaTxt = (ui.missaoOrdemAlts.revanche || [])[idxExibido];
+
+  item.tentativas_revanche = (item.tentativas_revanche || 0) + 1;
+  if(escolhidaTxt === corretaTxt){
+    ui.missaoRevancheOk = true;
+    ui.missaoRevancheFeedback = 'ok';
+  } else {
+    ui.missaoRevancheFeedback = 'erro';
+  }
+  atualizarMissaoSupabase(m.id, { itens: m.itens });
+  render();
+}
+
+function responderIneditaMissao(qIdx, idxExibido){
+  const m = ui.missaoAtiva;
+  if(!m || ui.missaoIneditasOk[qIdx]) return;
+  const item = (m.itens || []).find(it => it.ordem === ui.missaoItemOrdem);
+  if(!item || !item.questoes_ineditas || !item.questoes_ineditas[qIdx]) return;
+  const q = item.questoes_ineditas[qIdx];
+  const corretaTxt = q.alternativas[q.corretaIndex];
+  const escolhidaTxt = ((ui.missaoOrdemAlts.ineditas || {})[qIdx] || [])[idxExibido];
+
+  if(escolhidaTxt === corretaTxt){
+    ui.missaoIneditasOk[qIdx] = true;
+    ui.missaoIneditasFeedback[qIdx] = 'ok';
+  } else {
+    item.tentativas_ineditas = (item.tentativas_ineditas || 0) + 1;
+    ui.missaoIneditasFeedback[qIdx] = 'erro';
+    atualizarMissaoSupabase(m.id, { itens: m.itens });
+  }
+  render();
+}
+
+function validarResumoMissao(txt){
+  const limpo = String(txt || '').trim();
+  if(limpo.length < 25) return { ok: false, msg: `Escreva pelo menos 25 caracteres (${limpo.length}/25).` };
+  if(limpo.length > 280) return { ok: false, msg: `Máximo de 280 caracteres (${limpo.length}/280).` };
+  if(/(.)\1{5,}/i.test(limpo) || new Set(limpo.replace(/\s+/g, '').toLowerCase()).size < 6){
+    return { ok: false, msg: 'Escreva uma frase real explicando a regra com suas palavras.' };
+  }
+  return { ok: true, texto: limpo };
+}
+
+async function concluirItemMissao(){
+  const m = ui.missaoAtiva;
+  if(!m) return;
+  const item = (m.itens || []).find(it => it.ordem === ui.missaoItemOrdem);
+  if(!item) return;
+
+  const ta = document.getElementById('input-resumo-missao');
+  const val = validarResumoMissao(ta ? ta.value : '');
+  if(!val.ok){ alert(val.msg); return; }
+
+  item.status = 'concluida';
+  item.resumo_aluno = val.texto;
+  localStorage.removeItem(rascunhoMissaoKey(m.id, item.ordem));
+
+  const todasConcluidas = (m.itens || []).every(it => it.status === 'concluida');
+  const patch = { itens: m.itens };
+  if(todasConcluidas){
+    m.status = 'concluida';
+    m.concluida_em = new Date().toISOString();
+    patch.status = 'concluida';
+    patch.concluida_em = m.concluida_em;
+  }
+  await atualizarMissaoSupabase(m.id, patch);
+
+  ui.missaoItemOrdem = null;
+  if(todasConcluidas){
+    ui.missaoConcluidaTela = true;
+    ui.missaoAtiva = null;
+  }
+  render();
+  window.scrollTo(0, 0);
+}
+
+function renderMissao(p){
+  if(ui.missaoConcluidaTela){
+    return `
+      <div class="card" style="text-align:center;padding:32px 20px;">
+        <h2>Missão de Hoje concluída e enviada!</h2>
+        <p class="muted">Todas as aulas personalizadas foram finalizadas e enviadas para acompanhamento.</p>
+        <button class="btn" style="margin-top:12px;" data-acao="missao-voltar-inicio">Voltar</button>
+      </div>`;
+  }
+  const m = ui.missaoAtiva;
+  if(!m) return `<div class="empty-state"><h3>Nenhuma missão ativa no momento</h3></div>`;
+
+  if(ui.missaoItemOrdem !== null){
+    const item = (m.itens || []).find(it => it.ordem === ui.missaoItemOrdem);
+    if(item) return renderMissaoItem(p, m, item);
+    ui.missaoItemOrdem = null;
+  }
+
+  const itensOrd = (m.itens || []).slice().sort((a,b) => (a.ordem || 0) - (b.ordem || 0));
+  const concluidas = itensOrd.filter(it => it.status === 'concluida').length;
+  const total = itensOrd.length;
+  const pct = total > 0 ? Math.round((concluidas / total) * 100) : 0;
+
+  const cardsHtml = itensOrd.map(it => {
+    const st = it.status || 'pendente';
+    const badgeCls = st === 'concluida' ? 'badge-concluida' : (st === 'revisar' ? 'badge-revisar' : 'badge-pendente');
+    const badgeTxt = st === 'concluida' ? 'Concluída' : (st === 'revisar' ? 'Precisa revisar' : 'Pendente');
+    const btnTxt = st === 'concluida' ? 'Ver aula' : (st === 'revisar' ? 'Revisar aula' : 'Abrir aula');
+    return `
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+            <span class="qnum">#${it.ordem}</span>
+            <strong>${escapeHtml(it.titulo)}</strong>
+            <span class="badge-status ${badgeCls}">${badgeTxt}</span>
+          </div>
+          <div class="muted">${escapeHtml(it.materia || '')}${it.assunto ? ` · ${escapeHtml(it.assunto)}` : ''}</div>
+        </div>
+        <button class="btn ${st === 'concluida' ? 'secundario' : ''}" data-acao="missao-abrir-item" data-ordem="${it.ordem}">${btnTxt}</button>
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="card">
+      <h3 style="margin-top:0;">Missão de Estudo</h3>
+      ${m.recado_mentor ? `<div class="aula-bloco" style="margin:10px 0 14px;"><h4>Recado do Mentor</h4><p style="margin:0;">${escapeHtml(m.recado_mentor)}</p></div>` : ''}
+      <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px;">
+        <span>Progresso da missão</span>
+        <strong>${concluidas} de ${total} concluídas (${pct}%)</strong>
+      </div>
+      <div class="prova-progresso-bar"><div class="prova-progresso-fill" style="width:${pct}%;"></div></div>
+    </div>
+    ${cardsHtml}`;
+}
+
+function buscarAulaAvulsaPorId(item){
+  if(!item || !item.aula_id || !aulas) return null;
+  const aid = String(item.aula_id);
+  if(aid.includes('::')){
+    const [m, a] = aid.split('::');
+    return aulas[m] && aulas[m][a] ? aulas[m][a] : null;
+  }
+  if(item.materia && aulas[item.materia] && aulas[item.materia][aid]) return aulas[item.materia][aid];
+  if(item.materia && aulas[item.materia] && item.assunto && aulas[item.materia][item.assunto]) return aulas[item.materia][item.assunto];
+  for(const m of Object.keys(aulas)){
+    if(aulas[m] && aulas[m][aid]) return aulas[m][aid];
+  }
+  return null;
+}
+
+function renderMissaoItem(p, m, item){
+  const snap = item.questao_erro_snapshot || {};
+  const aulaAvulsa = buscarAulaAvulsaPorId(item);
+  const mdHtml = renderMarkdownSeguro(item.conteudo_personalizado || '');
+
+  let zonaBConteudo = mdHtml;
+  if(aulaAvulsa){
+    const errosAv = Array.isArray(aulaAvulsa.errosComuns) && aulaAvulsa.errosComuns.length
+      ? `<div class="aula-bloco erros"><h4>Erros comuns</h4><ul>${aulaAvulsa.errosComuns.map(e => `<li>${formatarTextoAula(e)}</li>`).join('')}</ul></div>` : '';
+    zonaBConteudo = `
+      <div class="aula-bloco" style="margin-top:0;">
+        <h4>Lente do Mentor</h4>
+        ${mdHtml}
+      </div>
+      <div style="margin-top:12px;">
+        <h4>Aula completa: ${escapeHtml(item.assunto || '')}</h4>
+        <p>${formatarTextoAula(aulaAvulsa.conceito || '')}</p>
+        ${aulaAvulsa.exemplo ? `<div class="aula-bloco"><h4>Exemplo resolvido</h4><p style="margin:0;">${formatarTextoAula(aulaAvulsa.exemplo)}</p></div>` : ''}
+        ${errosAv}
+        ${aulaAvulsa.dica ? `<div class="aula-bloco dica"><h4>Dica de prova</h4><p style="margin:0;">${formatarTextoAula(aulaAvulsa.dica)}</p></div>` : ''}
+      </div>`;
+  }
+
+  // Trava 1: Revanche
+  const revAlts = ui.missaoOrdemAlts.revanche || [];
+  const revCorretaTxt = Array.isArray(snap.alternativas) ? snap.alternativas[snap.corretaIndex] : '';
+  const revAltsHtml = revAlts.map((txt, idx) => {
+    const letra = String.fromCharCode(65 + idx);
+    const cls = (ui.missaoRevancheOk && txt === revCorretaTxt) ? 'correta' : '';
+    return `<div class="alt-opcao ${cls}" data-acao="missao-resp-revanche" data-idx="${idx}"><span class="alt-letra">${letra}</span><span>${escapeHtml(txt)}</span></div>`;
+  }).join('');
+
+  // Trava 2: Questões inéditas
+  const ineditas = item.questoes_ineditas || [];
+  const todasIneditasOk = ineditas.every((_, qIdx) => !!ui.missaoIneditasOk[qIdx]);
+  const ineditasHtml = ineditas.map((q, qIdx) => {
+    const alts = (ui.missaoOrdemAlts.ineditas && ui.missaoOrdemAlts.ineditas[qIdx]) || [];
+    const corretaTxt = (q.alternativas || [])[q.corretaIndex];
+    const ok = !!ui.missaoIneditasOk[qIdx];
+    const fb = ui.missaoIneditasFeedback[qIdx];
+    const opcoes = alts.map((txt, idx) => {
+      const letra = String.fromCharCode(65 + idx);
+      const cls = (ok && txt === corretaTxt) ? 'correta' : '';
+      return `<div class="alt-opcao ${cls}" data-acao="missao-resp-inedita" data-qidx="${qIdx}" data-idx="${idx}"><span class="alt-letra">${letra}</span><span>${escapeHtml(txt)}</span></div>`;
+    }).join('');
+    return `
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);">
+        <div class="enunciado" style="font-weight:500;">${qIdx + 1}. ${escapeHtml(q.enunciado)}</div>
+        ${opcoes}
+        ${fb === 'erro' && !ok ? `<div class="msg erro" style="margin-top:6px;">Ainda não. Releia a mini-aula acima e tente novamente.</div>` : ''}
+        ${ok && q.explicacao ? `<div class="comentario-box"><strong>Explicação:</strong> ${escapeHtml(q.explicacao)}</div>` : ''}
+      </div>`;
+  }).join('');
+
+  // Trava 3: Resumo
+  const rascunhoSalvo = localStorage.getItem(rascunhoMissaoKey(m.id, item.ordem));
+  const valorResumo = rascunhoSalvo !== null ? rascunhoSalvo : (item.resumo_aluno || '');
+  const trava3Aberta = ui.missaoRevancheOk && todasIneditasOk;
+
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+      <button class="btn secundario" data-acao="missao-fechar-item">← Voltar à Missão</button>
+      <span class="muted">Tempo de leitura: <strong id="missao-tempo-leitura">${formatarDuracaoCurta(item.tempo_leitura_segundos || 0)}</strong></span>
+    </div>
+    <h2 style="margin-bottom:4px;">#${item.ordem} — ${escapeHtml(item.titulo)}</h2>
+    <div class="muted" style="margin-bottom:14px;">${escapeHtml(item.materia || '')}${item.assunto ? ` · ${escapeHtml(item.assunto)}` : ''}</div>
+
+    ${item.status === 'revisar' && item.feedback_mentor ? `<div class="missao-aviso-revisar"><strong>Ajuste pedido pelo mentor:</strong> ${escapeHtml(item.feedback_mentor)}</div>` : ''}
+
+    <div class="missao-zona">
+      <div class="missao-zona-titulo">Zona A — Caça ao Erro</div>
+      <div class="enunciado">${escapeHtml(snap.enunciado || '')}</div>
+      <div class="missao-erro-box"><strong>Sua resposta anterior:</strong> ${escapeHtml(snap.alternativaErradaMarcada || '')}</div>
+    </div>
+
+    <div class="missao-zona">
+      <div class="missao-zona-titulo">Zona B — Mini-Aula Personalizada</div>
+      ${zonaBConteudo}
+    </div>
+
+    <div class="missao-zona">
+      <div class="missao-zona-titulo">Zona C — Trava 1: Revanche</div>
+      <p class="muted" style="margin-top:0;">Responda novamente à questão que você havia errado para destravar o próximo passo.</p>
+      <div class="enunciado">${escapeHtml(snap.enunciado || '')}</div>
+      ${revAltsHtml}
+      ${ui.missaoRevancheFeedback === 'erro' ? `<div class="msg erro" style="margin-top:8px;">Ainda não é essa. Confira a mini-aula e tente de novo!</div>` : ''}
+      ${ui.missaoRevancheOk ? `<div class="msg ok" style="margin-top:8px;">Acertou! Trava 2 liberada.</div>` : ''}
+    </div>
+
+    <div class="missao-zona ${ui.missaoRevancheOk ? '' : 'missao-trava-locked'}">
+      <div class="missao-zona-titulo">Zona C — Trava 2: Teste Rápido (${ineditas.length} questões inéditas)</div>
+      ${ui.missaoRevancheOk ? ineditasHtml : `<p class="muted">Acerte a Revanche acima para liberar estas questões.</p>`}
+    </div>
+
+    <div class="missao-zona ${trava3Aberta ? '' : 'missao-trava-locked'}">
+      <div class="missao-zona-titulo">Zona C — Trava 3: Resumo em 1 frase</div>
+      ${trava3Aberta ? `
+        <p class="muted" style="margin-top:0;">Com as suas palavras, qual regra você vai lembrar na próxima prova para não errar isso de novo?</p>
+        ${ui.missaoPasteAviso ? `<div class="msg erro">Colar texto está bloqueado aqui — escreva a frase com suas próprias palavras.</div>` : ''}
+        <div class="field">
+          <textarea id="input-resumo-missao" maxlength="280" placeholder="Escreva aqui (entre 25 e 280 caracteres)..." onpaste="ui.missaoPasteAviso=true; render(); return false;">${escapeHtml(valorResumo)}</textarea>
+          <div class="muted" id="missao-resumo-contador" style="margin-top:4px;">${valorResumo.trim().length} / 280 caracteres (mínimo 25)</div>
+        </div>
+        <button class="btn" data-acao="missao-concluir-item">Concluir Aula</button>
+      ` : `<p class="muted">Acerte todas as questões do Teste Rápido acima para liberar a conclusão da aula.</p>`}
+    </div>`;
+}
+
 /* ===================== ABA: ESTUDAR ===================== */
 function formatarTextoAula(txt){
   return escapeHtml(txt).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
@@ -1864,6 +2310,111 @@ DADOS DE ${nome}:
 ` + JSON.stringify(resumo, null, 1);
 }
 
+function parseJsonMissaoPreview(txt){
+  const raw = String(txt || '').trim();
+  if(!raw) return { ok: false, erro: '', dados: null };
+  try{
+    const clean = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    const obj = JSON.parse(clean);
+    if(!obj || !Array.isArray(obj.itens) || obj.itens.length === 0){
+      return { ok: false, erro: 'JSON precisa ter "itens" com pelo menos 1 aula.', dados: null };
+    }
+    for(const it of obj.itens){
+      if(!it.titulo || !it.questao_erro_snapshot || !Array.isArray(it.questao_erro_snapshot.alternativas)){
+        return { ok: false, erro: `Item "${it.titulo || '?'}" está incompleto (faltando título ou questao_erro_snapshot).`, dados: null };
+      }
+    }
+    return { ok: true, erro: '', dados: obj };
+  }catch(e){
+    return { ok: false, erro: 'JSON inválido: ' + e.message, dados: null };
+  }
+}
+
+async function publicarNovaMissao(){
+  const aluno = ui.novaMissaoAluno;
+  const dados = ui.novaMissaoPreview;
+  if(!aluno || !dados) return;
+
+  const itensFormatados = dados.itens.map((it, idx) => ({
+    ...it,
+    ordem: it.ordem !== undefined ? it.ordem : (idx + 1),
+    status: 'pendente',
+    tempo_leitura_segundos: 0,
+    tentativas_revanche: 0,
+    tentativas_ineditas: 0,
+    resumo_aluno: '',
+    feedback_mentor: ''
+  }));
+
+  try{
+    // Arquiva qualquer missão ativa anterior daquele aluno
+    await fetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?usuario=eq.${encodeURIComponent(aluno)}&status=eq.ativa`, {
+      method: 'PATCH',
+      headers: sbHeaders(),
+      body: JSON.stringify({ status: 'arquivada' })
+    });
+
+    const nova = {
+      id: uid(),
+      usuario: aluno,
+      recado_mentor: dados.recado_mentor || '',
+      status: 'ativa',
+      itens: itensFormatados,
+      criada_em: new Date().toISOString(),
+      concluida_em: null
+    };
+
+    const resp = await fetch(`${SUPABASE_URL}/rest/v1/missoes_estudo`, {
+      method: 'POST',
+      headers: sbHeaders(),
+      body: JSON.stringify(nova)
+    });
+    if(!resp.ok) throw new Error('Erro HTTP ' + resp.status);
+
+    ui.modalNovaMissao = false;
+    ui.novaMissaoJson = '';
+    ui.novaMissaoErro = '';
+    ui.novaMissaoPreview = null;
+    await carregarAcompanhamentoNuvem();
+  }catch(e){
+    ui.novaMissaoErro = 'Falha ao publicar missão no Supabase: ' + e.message;
+    render();
+  }
+}
+
+async function devolverItemMissao(missaoId, ordem){
+  const m = (ui.acompMissoes || []).find(x => x.id === missaoId);
+  if(!m) return;
+  const feedback = prompt('Escreva um feedback curto do que precisa revisar:');
+  if(!feedback || !feedback.trim()) return;
+
+  const itens = (m.itens || []).map(it => it.ordem === ordem ? { ...it, status: 'revisar', feedback_mentor: feedback.trim() } : it);
+  const ok = await atualizarMissaoSupabase(missaoId, { itens, status: 'ativa', concluida_em: null });
+  if(ok) await carregarAcompanhamentoNuvem();
+  else alert('Não foi possível atualizar a missão.');
+}
+
+function gerarRelatorioMissaoGemini(missaoId){
+  const m = (ui.acompMissoes || []).find(x => x.id === missaoId);
+  if(!m) return '';
+  const linhas = [
+    `RELATÓRIO DE MISSÃO CONCLUÍDA — Aluno: ${m.usuario}`,
+    `Criada em: ${new Date(m.criada_em).toLocaleString('pt-BR')} | Concluída em: ${m.concluida_em ? new Date(m.concluida_em).toLocaleString('pt-BR') : '-'}`,
+    m.recado_mentor ? `Recado inicial do mentor: ${m.recado_mentor}` : '',
+    '',
+    'ITENS CONCLUÍDOS:'
+  ];
+  (m.itens || []).slice().sort((a,b) => (a.ordem||0)-(b.ordem||0)).forEach(it => {
+    linhas.push(`#${it.ordem} ${it.titulo} (${it.materia || ''} - ${it.assunto || ''})`);
+    linhas.push(`- Tempo de leitura ativo: ${formatarDuracaoCurta(it.tempo_leitura_segundos || 0)}`);
+    linhas.push(`- Tentativas na Revanche: ${it.tentativas_revanche || 0} | Erros nas Inéditas: ${it.tentativas_ineditas || 0}`);
+    linhas.push(`- Resumo do aluno: "${it.resumo_aluno || ''}"`);
+    linhas.push('');
+  });
+  linhas.push('Com base nesses resumos, tempos de leitura e tentativas, avalie se o aluno realmente entendeu os conceitos ou se ainda precisa de revisão em algum item.');
+  return linhas.join('\n');
+}
+
 function renderAcompanhamento(p){
   const alunos = Object.keys(PERFIS).filter(n => !PERFIS[n].admin);
   const lista = Array.isArray(ui.acompDados) ? ui.acompDados : [];
@@ -1916,6 +2467,49 @@ function renderAcompanhamento(p){
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
         ${resumoCards}
       </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <h3 style="margin:0;">Missões Personalizadas</h3>
+        <button class="btn" data-acao="abrir-nova-missao">Nova Missão (Colar JSON)</button>
+      </div>
+      ${(() => {
+        const misList = (Array.isArray(ui.acompMissoes) ? ui.acompMissoes : [])
+          .filter(m => ui.acompFiltroUsuario === 'todos' || m.usuario === ui.acompFiltroUsuario);
+        if(misList.length === 0) return '<p class="muted">Nenhuma missão publicada ainda.</p>';
+        return misList.map(m => {
+          const itensOrd = (m.itens || []).slice().sort((a,b) => (a.ordem||0)-(b.ordem||0));
+          const stCls = m.status === 'concluida' ? 'badge-concluida' : (m.status === 'ativa' ? 'badge-revisar' : 'badge-pendente');
+          const itensHtmlM = itensOrd.map(it => {
+            const icls = it.status === 'concluida' ? 'badge-concluida' : (it.status === 'revisar' ? 'badge-revisar' : 'badge-pendente');
+            const itxt = it.status === 'concluida' ? 'Concluída' : (it.status === 'revisar' ? 'Revisar' : 'Pendente');
+            return `
+              <div style="padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);margin-top:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <div>
+                    <strong>#${it.ordem} ${escapeHtml(it.titulo)}</strong>
+                    <span class="badge-status ${icls}" style="margin-left:6px;">${itxt}</span>
+                  </div>
+                  ${it.status === 'concluida' ? `<button class="btn secundario" style="font-size:12px;padding:4px 10px;" data-acao="devolver-item-missao" data-mid="${escapeAttr(m.id)}" data-ordem="${it.ordem}">Devolver para Revisão</button>` : ''}
+                </div>
+                <div class="muted" style="margin-top:4px;">Leitura ativa: ${formatarDuracaoCurta(it.tempo_leitura_segundos || 0)} · Revanche: ${it.tentativas_revanche || 0} tent. · Erros inéditas: ${it.tentativas_ineditas || 0}</div>
+                ${it.resumo_aluno ? `<div style="margin-top:6px;padding:8px 10px;background:var(--card);border-left:3px solid var(--gold);border-radius:4px;font-size:13.5px;"><strong>Resumo do aluno:</strong> ${escapeHtml(it.resumo_aluno)}</div>` : ''}
+              </div>`;
+          }).join('');
+          return `
+            <div style="border-top:1px solid var(--line);padding:12px 0;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div>
+                  <strong>${escapeHtml(m.usuario)}</strong> · <span class="muted">${new Date(m.criada_em).toLocaleString('pt-BR')}</span>
+                  <span class="badge-status ${stCls}" style="margin-left:6px;">${escapeHtml(m.status)}</span>
+                </div>
+                ${m.status === 'concluida' ? `<button class="btn secundario" style="font-size:12.5px;" data-acao="copiar-relatorio-missao" data-mid="${escapeAttr(m.id)}">Copiar Relatório da Missão p/ Gemini</button>` : ''}
+              </div>
+              ${m.recado_mentor ? `<div class="muted" style="margin-top:4px;">Recado: ${escapeHtml(m.recado_mentor)}</div>` : ''}
+              ${itensHtmlM}
+            </div>`;
+        }).join('');
+      })()}
     </div>
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
@@ -2313,7 +2907,31 @@ function ligarEventosGlobais(){
         ui.subtela = 'banco'; ui.menuAberto = false; saveDB(); render(); break;
       case 'abrir-novo-projeto': ui.modalNovoProjeto = true; ui.menuAberto = false; render(); break;
       case 'fechar-modal':
-        ui.modalNovoProjeto = false; ui.modalExportarAI = false; ui.modalComandoAI = false; ui.modalExpandirAI = false; ui.modalTutoriaAI = false; render(); break;
+        ui.modalNovoProjeto = false; ui.modalExportarAI = false; ui.modalComandoAI = false; ui.modalExpandirAI = false; ui.modalTutoriaAI = false; ui.modalNovaMissao = false; render(); break;
+      case 'abrir-nova-missao':
+        ui.modalNovaMissao = true; ui.novaMissaoErro = ''; render(); break;
+      case 'publicar-nova-missao':
+        publicarNovaMissao(); break;
+      case 'devolver-item-missao':
+        devolverItemMissao(el.getAttribute('data-mid'), parseInt(el.getAttribute('data-ordem'), 10)); break;
+      case 'copiar-relatorio-missao': {
+        const txt = gerarRelatorioMissaoGemini(el.getAttribute('data-mid'));
+        if(!txt) break;
+        navigator.clipboard.writeText(txt).then(() => alert('Relatório da missão copiado! Cole no Gemini Chat.')).catch(() => prompt('Copie abaixo:', txt));
+        break;
+      }
+      case 'missao-abrir-item':
+        abrirItemMissao(parseInt(el.getAttribute('data-ordem'), 10)); break;
+      case 'missao-fechar-item':
+        ui.missaoItemOrdem = null; render(); window.scrollTo(0, 0); break;
+      case 'missao-resp-revanche':
+        responderRevancheMissao(parseInt(el.getAttribute('data-idx'), 10)); break;
+      case 'missao-resp-inedita':
+        responderIneditaMissao(parseInt(el.getAttribute('data-qidx'), 10), parseInt(el.getAttribute('data-idx'), 10)); break;
+      case 'missao-concluir-item':
+        concluirItemMissao(); break;
+      case 'missao-voltar-inicio':
+        ui.missaoConcluidaTela = false; ui.subtela = 'montar'; render(); break;
       case 'criar-projeto': {
         const nome = document.getElementById('input-nome-projeto').value.trim();
         if(!nome) return;
@@ -2447,7 +3065,28 @@ function ligarEventosGlobais(){
   });
 
   document.addEventListener('input', (e) => {
-    if(e.target.id === 'busca-texto-input'){
+    if(e.target.id === 'input-resumo-missao'){
+      const val = e.target.value;
+      if(ui.missaoAtiva && ui.missaoItemOrdem !== null){
+        localStorage.setItem(rascunhoMissaoKey(ui.missaoAtiva.id, ui.missaoItemOrdem), val);
+      }
+      const cont = document.getElementById('missao-resumo-contador');
+      if(cont) cont.textContent = `${val.trim().length} / 280 caracteres (mínimo 25)`;
+    } else if(e.target.id === 'input-nova-missao-json'){
+      ui.novaMissaoJson = e.target.value;
+      const p = parseJsonMissaoPreview(ui.novaMissaoJson);
+      ui.novaMissaoErro = p.erro;
+      ui.novaMissaoPreview = p.dados;
+      const btn = document.querySelector('[data-acao="publicar-nova-missao"]');
+      if(btn) btn.disabled = !ui.novaMissaoPreview;
+      // Re-render modal on blur/change or update preview cleanly via render when valid
+      if(p.ok || !ui.novaMissaoJson.trim()){
+        const selPos = e.target.selectionStart;
+        render();
+        const ta = document.getElementById('input-nova-missao-json');
+        if(ta){ ta.focus(); ta.setSelectionRange(selPos, selPos); }
+      }
+    } else if(e.target.id === 'busca-texto-input'){
       ui.buscaTexto = e.target.value;
       const p = projetoAtual();
       const container = document.getElementById('container-lista-questoes');
@@ -2480,6 +3119,8 @@ function ligarEventosGlobais(){
       ui.filtroMateria = e.target.value; render();
     } else if(e.target.id === 'filtro-assunto'){
       ui.filtroAssunto = e.target.value; render();
+    } else if(e.target.id === 'select-nova-missao-aluno'){
+      ui.novaMissaoAluno = e.target.value;
     } else if(e.target.id === 'filtro-acomp-usuario'){
       ui.acompFiltroUsuario = e.target.value; render();
     } else if(e.target.id === 'input-importar-backup'){
@@ -2503,6 +3144,7 @@ render();
 carregarBancoCompartilhado();
 carregarAulas();
 if(usuarioAtual) carregarSimuladosUsuarioNuvem(usuarioAtual);
+if(usuarioAtual) carregarMissaoAtivaAluno(usuarioAtual);
 </script>
 </body>
 </html>
