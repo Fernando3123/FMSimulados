@@ -580,6 +580,7 @@ async function carregarMissaoAtivaAluno(user){
 }
 
 async function atualizarMissaoSupabase(missaoId, patch){
+  if(ui.missaoPreviewModo) return true;
   try{
     const resp = await fetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?id=eq.${encodeURIComponent(missaoId)}`, {
       method: 'PATCH',
@@ -648,6 +649,7 @@ let ui = {
   missaoIneditasOk: {},
   missaoIneditasFeedback: {},
   missaoPasteAviso: false,
+  missaoPreviewModo: false,
   acompMissoes: [],
   modalNovaMissao: false,
   novaMissaoAluno: Object.keys(PERFIS).find(n => !PERFIS[n].admin) || 'Patricia',
@@ -861,13 +863,14 @@ function renderMain(){
     ['estatisticas','Estatísticas']
   ];
   if(!ehAdmin && (ui.missaoAtiva || ui.missaoConcluidaTela)) tabs.unshift(['missao','Missão']);
+  if(ehAdmin && ui.missaoPreviewModo) tabs.unshift(['missao','Missão (Preview)']);
   if(ehAdmin) tabs.push(['acompanhamento','Acompanhamento']);
   let tabsHtml = tabs.map(([id,label]) => `
     <div class="tab ${ui.subtela === id ? 'active' : ''}" data-acao="ir-para" data-subtela="${id}">${label}</div>
   `).join('');
 
   let conteudo = '';
-  if(ui.subtela === 'missao' && !ehAdmin) conteudo = renderMissao(p);
+  if(ui.subtela === 'missao' && (!ehAdmin || ui.missaoPreviewModo)) conteudo = renderMissao(p);
   else if(ui.subtela === 'banco') conteudo = renderBanco(p);
   else if(ui.subtela === 'montar') conteudo = renderMontar(p);
   else if(ui.subtela === 'prova') conteudo = renderProva(p);
@@ -1896,7 +1899,7 @@ async function concluirItemMissao(){
 
   item.status = 'concluida';
   item.resumo_aluno = val.texto;
-  localStorage.removeItem(rascunhoMissaoKey(m.id, item.ordem));
+  if(!ui.missaoPreviewModo) localStorage.removeItem(rascunhoMissaoKey(m.id, item.ordem));
 
   const todasConcluidas = (m.itens || []).every(it => it.status === 'concluida');
   const patch = { itens: m.itens };
@@ -1918,20 +1921,26 @@ async function concluirItemMissao(){
 }
 
 function renderMissao(p){
+  const bannerPreview = ui.missaoPreviewModo ? `
+    <div class="missao-aviso-revisar" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span><strong>Modo Preview (Admin):</strong> você está testando exatamente como o aluno vê. Nada aqui gera histórico nem altera o banco.</span>
+      <button class="btn secundario" style="font-size:12.5px;padding:5px 10px;" data-acao="sair-preview-missao">Sair do Preview</button>
+    </div>` : '';
+
   if(ui.missaoConcluidaTela){
-    return `
+    return `${bannerPreview}
       <div class="card" style="text-align:center;padding:32px 20px;">
         <h2>Missão de Hoje concluída e enviada!</h2>
-        <p class="muted">Todas as aulas personalizadas foram finalizadas e enviadas para acompanhamento.</p>
+        <p class="muted">${ui.missaoPreviewModo ? 'Simulação de preview finalizada — nenhum dado foi gravado.' : 'Todas as aulas personalizadas foram finalizadas e enviadas para acompanhamento.'}</p>
         <button class="btn" style="margin-top:12px;" data-acao="missao-voltar-inicio">Voltar</button>
       </div>`;
   }
   const m = ui.missaoAtiva;
-  if(!m) return `<div class="empty-state"><h3>Nenhuma missão ativa no momento</h3></div>`;
+  if(!m) return `${bannerPreview}<div class="empty-state"><h3>Nenhuma missão ativa no momento</h3></div>`;
 
   if(ui.missaoItemOrdem !== null){
     const item = (m.itens || []).find(it => it.ordem === ui.missaoItemOrdem);
-    if(item) return renderMissaoItem(p, m, item);
+    if(item) return bannerPreview + renderMissaoItem(p, m, item);
     ui.missaoItemOrdem = null;
   }
 
@@ -1959,7 +1968,7 @@ function renderMissao(p){
       </div>`;
   }).join('');
 
-  return `
+  return `${bannerPreview}
     <div class="card">
       <h3 style="margin-top:0;">Missão de Estudo</h3>
       ${m.recado_mentor ? `<div class="aula-bloco" style="margin:10px 0 14px;"><h4>Recado do Mentor</h4><p style="margin:0;">${escapeHtml(m.recado_mentor)}</p></div>` : ''}
@@ -2042,7 +2051,7 @@ function renderMissaoItem(p, m, item){
   }).join('');
 
   // Trava 3: Resumo
-  const rascunhoSalvo = localStorage.getItem(rascunhoMissaoKey(m.id, item.ordem));
+  const rascunhoSalvo = ui.missaoPreviewModo ? null : localStorage.getItem(rascunhoMissaoKey(m.id, item.ordem));
   const valorResumo = rascunhoSalvo !== null ? rascunhoSalvo : (item.resumo_aluno || '');
   const trava3Aberta = ui.missaoRevancheOk && todasIneditasOk;
 
@@ -2503,7 +2512,10 @@ function renderAcompanhamento(p){
                   <strong>${escapeHtml(m.usuario)}</strong> · <span class="muted">${new Date(m.criada_em).toLocaleString('pt-BR')}</span>
                   <span class="badge-status ${stCls}" style="margin-left:6px;">${escapeHtml(m.status)}</span>
                 </div>
-                ${m.status === 'concluida' ? `<button class="btn secundario" style="font-size:12.5px;" data-acao="copiar-relatorio-missao" data-mid="${escapeAttr(m.id)}">Copiar Relatório da Missão p/ Gemini</button>` : ''}
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn secundario" style="font-size:12.5px;" data-acao="preview-missao" data-mid="${escapeAttr(m.id)}">Testar como Aluno (Preview)</button>
+                  ${m.status === 'concluida' ? `<button class="btn secundario" style="font-size:12.5px;" data-acao="copiar-relatorio-missao" data-mid="${escapeAttr(m.id)}">Copiar Relatório da Missão p/ Gemini</button>` : ''}
+                </div>
               </div>
               ${m.recado_mentor ? `<div class="muted" style="margin-top:4px;">Recado: ${escapeHtml(m.recado_mentor)}</div>` : ''}
               ${itensHtmlM}
@@ -2931,7 +2943,45 @@ function ligarEventosGlobais(){
       case 'missao-concluir-item':
         concluirItemMissao(); break;
       case 'missao-voltar-inicio':
-        ui.missaoConcluidaTela = false; ui.subtela = 'montar'; render(); break;
+        ui.missaoConcluidaTela = false;
+        if(ui.missaoPreviewModo){
+          ui.missaoPreviewModo = false;
+          ui.missaoAtiva = null;
+          ui.missaoItemOrdem = null;
+          ui.subtela = 'acompanhamento';
+        } else {
+          ui.subtela = 'montar';
+        }
+        render(); break;
+      case 'preview-missao': {
+        const mid = el.getAttribute('data-mid');
+        const orig = (ui.acompMissoes || []).find(x => x.id === mid);
+        if(!orig) break;
+        const copia = JSON.parse(JSON.stringify(orig));
+        copia.itens = (copia.itens || []).map(it => ({
+          ...it,
+          status: it.status === 'revisar' ? 'revisar' : 'pendente',
+          tempo_leitura_segundos: 0,
+          tentativas_revanche: 0,
+          tentativas_ineditas: 0,
+          resumo_aluno: ''
+        }));
+        ui.missaoPreviewModo = true;
+        ui.missaoAtiva = copia;
+        ui.missaoItemOrdem = null;
+        ui.missaoConcluidaTela = false;
+        ui.subtela = 'missao';
+        render();
+        window.scrollTo(0, 0);
+        break;
+      }
+      case 'sair-preview-missao':
+        ui.missaoPreviewModo = false;
+        ui.missaoAtiva = null;
+        ui.missaoItemOrdem = null;
+        ui.missaoConcluidaTela = false;
+        ui.subtela = 'acompanhamento';
+        render(); break;
       case 'criar-projeto': {
         const nome = document.getElementById('input-nome-projeto').value.trim();
         if(!nome) return;
@@ -3067,7 +3117,7 @@ function ligarEventosGlobais(){
   document.addEventListener('input', (e) => {
     if(e.target.id === 'input-resumo-missao'){
       const val = e.target.value;
-      if(ui.missaoAtiva && ui.missaoItemOrdem !== null){
+      if(ui.missaoAtiva && ui.missaoItemOrdem !== null && !ui.missaoPreviewModo){
         localStorage.setItem(rascunhoMissaoKey(ui.missaoAtiva.id, ui.missaoItemOrdem), val);
       }
       const cont = document.getElementById('missao-resumo-contador');
