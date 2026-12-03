@@ -432,6 +432,111 @@ async function carregarBancoCompartilhado(){
   }
 }
 
+const SUPABASE_URL = 'https://qftlkppdlinmxihfqvjm.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_AeHvwcUQFQGdCHlgD8OU1g_gOGxiQk5';
+const PERFIS = {
+  'Patricia': { pin: '1122', admin: false },
+  'Rick': { pin: '1746', admin: false },
+  'Fernando': { pin: '0810', admin: true }
+};
+const USUARIO_KEY = 'simulados_usuario_v1';
+let usuarioAtual = localStorage.getItem(USUARIO_KEY) || '';
+if(!PERFIS[usuarioAtual]) usuarioAtual = '';
+
+function sbHeaders(){
+  return {
+    'apikey': SUPABASE_KEY,
+    'Authorization': 'Bearer ' + SUPABASE_KEY,
+    'Content-Type': 'application/json'
+  };
+}
+
+function histUserKey(user){ return 'simulados_hist_' + user; }
+
+function carregarHistoricoLocalUsuario(user){
+  const p = projetoAtual();
+  if(!p || !user) return;
+  try{
+    const raw = localStorage.getItem(histUserKey(user));
+    p.simulados = raw ? JSON.parse(raw) : (Array.isArray(p.simulados) ? p.simulados.filter(s => !s.usuario || s.usuario === user) : []);
+  }catch(e){ p.simulados = []; }
+  recalcularEstatisticas(db);
+}
+
+function salvarHistoricoLocalUsuario(user){
+  const p = projetoAtual();
+  if(!p || !user) return;
+  localStorage.setItem(histUserKey(user), JSON.stringify(p.simulados || []));
+}
+
+async function enviarSimuladoNuvem(registro){
+  if(!registro || !registro.usuario) return;
+  try{
+    await fetch(`${SUPABASE_URL}/rest/v1/simulados_envios`, {
+      method: 'POST',
+      headers: { ...sbHeaders(), 'Prefer': 'resolution=merge-duplicates' },
+      body: JSON.stringify({
+        id: registro.id,
+        usuario: registro.usuario,
+        data: registro.data,
+        total_corretas: registro.totalCorretas,
+        total_questoes: registro.totalQuestoes,
+        tempo_segundos: registro.tempoTotalSegundos || 0,
+        modo_prova: !!registro.modoProva,
+        payload: registro
+      })
+    });
+  }catch(e){ console.warn('Erro ao enviar simulado para nuvem:', e); }
+}
+
+async function carregarSimuladosUsuarioNuvem(user){
+  if(!user) return;
+  try{
+    const resp = await fetch(`${SUPABASE_URL}/rest/v1/simulados_envios?usuario=eq.${encodeURIComponent(user)}&select=payload&order=data.asc`, {
+      headers: sbHeaders()
+    });
+    if(!resp.ok) return;
+    const rows = await resp.json();
+    const p = projetoAtual();
+    if(!p) return;
+    if(!Array.isArray(p.simulados)) p.simulados = [];
+    const existentes = new Set(p.simulados.map(s => s.id));
+    let mudou = false;
+    rows.forEach(r => {
+      if(r.payload && r.payload.id && !existentes.has(r.payload.id)){
+        p.simulados.push(r.payload);
+        existentes.add(r.payload.id);
+        mudou = true;
+      }
+    });
+    if(mudou){
+      p.simulados.sort((a,b) => new Date(a.data) - new Date(b.data));
+      salvarHistoricoLocalUsuario(user);
+      recalcularEstatisticas(db);
+      saveDB();
+      render();
+    }
+  }catch(e){ console.warn('Erro ao sincronizar histórico:', e); }
+}
+
+async function carregarAcompanhamentoNuvem(){
+  if(!PERFIS[usuarioAtual] || !PERFIS[usuarioAtual].admin) return;
+  ui.acompCarregando = true;
+  ui.acompErro = '';
+  render();
+  try{
+    const resp = await fetch(`${SUPABASE_URL}/rest/v1/simulados_envios?select=id,usuario,data,total_corretas,total_questoes,tempo_segundos,modo_prova,payload&order=data.desc`, {
+      headers: sbHeaders()
+    });
+    if(!resp.ok) throw new Error('Falha ao consultar Supabase (' + resp.status + ')');
+    ui.acompDados = await resp.json();
+  }catch(e){
+    ui.acompErro = 'Não foi possível carregar os resultados agora.';
+  }
+  ui.acompCarregando = false;
+  render();
+}
+
 function saveDB(){ localStorage.setItem(DB_KEY, JSON.stringify(db)); }
 
 function loadSimuladoTemp(){
@@ -476,6 +581,12 @@ let ui = {
   presetMontar: 'padrao',
   estudoAssunto: null,
   menuAberto: false,
+  loginErro: '',
+  acompDados: [],
+  acompCarregando: false,
+  acompErro: '',
+  acompFiltroUsuario: 'todos',
+  resultadoOrigem: '',
   qtdsPersonalizadas: (() => { try { return JSON.parse(localStorage.getItem('simulados_qtd_custom') || '{}'); } catch(e){ return {}; } })()
 };
 
@@ -530,12 +641,69 @@ function executarDetectarDuplicatas(){
 }
 
 /* ===================== RENDERIZAÇÃO ===================== */
+function renderLogin(){
+  const nomes = Object.keys(PERFIS);
+  return `
+    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;">
+      <div class="card" style="width:100%;max-width:380px;">
+        <h2 style="margin-bottom:4px;">Simulados IBGE</h2>
+        <p class="muted" style="margin-top:0;margin-bottom:16px;">Selecione seu nome e digite sua senha de acesso.</p>
+        ${ui.loginErro ? `<div class="msg erro">${escapeHtml(ui.loginErro)}</div>` : ''}
+        <div class="field">
+          <label>Quem está estudando?</label>
+          <select id="login-usuario">
+            ${nomes.map(n => `<option value="${escapeAttr(n)}">${escapeHtml(n)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field">
+          <label>Senha (PIN)</label>
+          <input type="password" id="login-pin" inputmode="numeric" maxlength="10" placeholder="Digite sua senha..." onkeydown="if(event.key==='Enter') fazerLogin();">
+        </div>
+        <button class="btn" style="width:100%;" data-acao="fazer-login">Entrar</button>
+      </div>
+    </div>`;
+}
+
+function fazerLogin(){
+  const user = (document.getElementById('login-usuario') || {}).value || '';
+  const pin = ((document.getElementById('login-pin') || {}).value || '').trim();
+  if(!PERFIS[user] || PERFIS[user].pin !== pin){
+    ui.loginErro = 'Senha incorreta. Tente novamente.';
+    render();
+    return;
+  }
+  ui.loginErro = '';
+  usuarioAtual = user;
+  localStorage.setItem(USUARIO_KEY, user);
+  carregarHistoricoLocalUsuario(user);
+  saveDB();
+  ui.subtela = 'montar';
+  render();
+  carregarSimuladosUsuarioNuvem(user);
+}
+
+function fazerLogout(){
+  if(usuarioAtual) salvarHistoricoLocalUsuario(usuarioAtual);
+  usuarioAtual = '';
+  localStorage.removeItem(USUARIO_KEY);
+  ui.menuAberto = false;
+  ui.acompDados = [];
+  ui.resultadoTemp = null;
+  ui.estudoAssunto = null;
+  render();
+}
+
 function render(){
   document.body.classList.toggle('tema-escuro', tema === 'escuro');
   document.body.classList.toggle('modo-zen', ui.modoZen && ui.subtela === 'prova');
   document.body.classList.toggle('menu-aberto', !!ui.menuAberto);
   
   const app = document.getElementById('app');
+  if(!usuarioAtual){
+    app.innerHTML = renderLogin();
+    ligarEventosGlobais();
+    return;
+  }
   app.innerHTML = renderSidebar() + renderMain();
   
   ligarEventosGlobais();
@@ -567,9 +735,13 @@ function renderSidebar(){
     <div class="sidebar-backdrop" data-acao="fechar-menu-mobile"></div>
     <div id="sidebar">
       <div class="brand" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <div><strong>Simulados</strong><br>banco de questões local</div>
+        <div><strong>Simulados</strong><br>Usuário: <strong>${escapeHtml(usuarioAtual)}</strong></div>
         <button class="btn-fechar-menu" data-acao="fechar-menu-mobile" aria-label="Fechar menu">✕</button>
       </div>
+      <button class="toggle-tema" data-acao="fazer-logout">
+        <span>Trocar usuário</span>
+        <span>Sair</span>
+      </button>
       <div class="proj-list">${itens}</div>
       <button class="btn-novo-projeto" data-acao="abrir-novo-projeto">+ Novo projeto</button>
       <button class="toggle-tema" data-acao="alternar-tema">
@@ -600,6 +772,7 @@ function renderMain(){
     `;
   }
 
+  const ehAdmin = !!(PERFIS[usuarioAtual] && PERFIS[usuarioAtual].admin);
   const tabs = [
     ['banco','Banco de questões'],
     ['montar','Montar simulado'],
@@ -607,6 +780,7 @@ function renderMain(){
     ['estudar','Estudar'],
     ['estatisticas','Estatísticas']
   ];
+  if(ehAdmin) tabs.push(['acompanhamento','Acompanhamento']);
   let tabsHtml = tabs.map(([id,label]) => `
     <div class="tab ${ui.subtela === id ? 'active' : ''}" data-acao="ir-para" data-subtela="${id}">${label}</div>
   `).join('');
@@ -619,6 +793,7 @@ function renderMain(){
   else if(ui.subtela === 'historico') conteudo = renderHistorico(p);
   else if(ui.subtela === 'estatisticas') conteudo = renderEstatisticas(p);
   else if(ui.subtela === 'estudar') conteudo = renderEstudar(p);
+  else if(ui.subtela === 'acompanhamento' && ehAdmin) conteudo = renderAcompanhamento(p);
 
   return `
     <div id="main">
@@ -1320,12 +1495,13 @@ function finalizarSimulado(){
       if(acertou) q.acertos = (q.acertos || 0) + 1;
     }
 
-    return { questaoId: qObj.id, materia: q.materia, respostaDada: dada, correta: acertou };
+    return { questaoId: qObj.id, materia: q.materia, respostaDada: dada, correta: acertou, anotacao: q.minhaAnotacao || '' };
   });
 
   const totalCorretas = respostasDetalhadas.filter(r => r.correta).length;
   const registro = {
     id: uid(),
+    usuario: usuarioAtual || 'Desconhecido',
     data: new Date().toISOString(),
     respostas: respostasDetalhadas,
     totalCorretas,
@@ -1336,9 +1512,12 @@ function finalizarSimulado(){
   };
 
   p.simulados.push(registro);
+  salvarHistoricoLocalUsuario(usuarioAtual);
   saveDB();
   saveSimuladoTemp(null);
+  enviarSimuladoNuvem(registro);
 
+  ui.resultadoOrigem = '';
   ui.resultadoTemp = registro;
   ui.simuladoTemp = null;
   ui.subtela = 'resultado';
@@ -1391,7 +1570,7 @@ function renderResultado(p){
           </div>
         `).join('')}
         ${q.comentario ? `<div class="comentario-box"><strong>Comentário:</strong> ${escapeHtml(q.comentario)}</div>` : ''}
-        ${q.minhaAnotacao ? `<div style="font-size:12.5px;color:var(--gold-dark);margin-top:8px;"><strong>Sua Anotação feita na prova:</strong> <i>${escapeHtml(q.minhaAnotacao)}</i></div>` : ''}
+        ${(r.anotacao || q.minhaAnotacao) ? `<div style="font-size:12.5px;color:var(--gold-dark);margin-top:8px;"><strong>Anotação feita na prova:</strong> <i>${escapeHtml(r.anotacao || q.minhaAnotacao)}</i></div>` : ''}
       </div>`;
   }).join('');
 
@@ -1401,9 +1580,10 @@ function renderResultado(p){
 
   return `
     <div class="card">
+      ${ui.resultadoOrigem === 'acompanhamento' ? `<div style="margin-bottom:12px;"><button class="btn secundario" data-acao="voltar-acompanhamento">← Voltar ao Acompanhamento</button></div>` : ''}
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <h2>Desempenho: ${reg.totalCorretas} / ${reg.totalQuestoes} (${pct}%)</h2>
+          <h2>${reg.usuario ? `${escapeHtml(reg.usuario)} — ` : ''}Desempenho: ${reg.totalCorretas} / ${reg.totalQuestoes} (${pct}%)</h2>
           <p class="muted" style="margin:0;">Tempo Total: ${tempoFmt} · ${erros.length} erro(s) · ${marcadas.length} dúvida(s)</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1571,6 +1751,70 @@ function treinarAssunto(materia, assunto){
   saveSimuladoTemp(ui.simuladoTemp);
   ui.subtela = 'prova';
   render();
+}
+
+function renderAcompanhamento(p){
+  const alunos = Object.keys(PERFIS).filter(n => !PERFIS[n].admin);
+  const lista = Array.isArray(ui.acompDados) ? ui.acompDados : [];
+  const filtrada = ui.acompFiltroUsuario === 'todos' ? lista : lista.filter(x => x.usuario === ui.acompFiltroUsuario);
+
+  const resumoCards = alunos.map(nome => {
+    const dele = lista.filter(x => x.usuario === nome);
+    const total = dele.length;
+    const ultimo = dele[0];
+    const media = total > 0 ? Math.round(dele.reduce((s, x) => s + (x.total_questoes > 0 ? (x.total_corretas / x.total_questoes) * 100 : 0), 0) / total) : 0;
+    const ultPct = ultimo && ultimo.total_questoes > 0 ? Math.round((ultimo.total_corretas / ultimo.total_questoes) * 100) : 0;
+    const ultData = ultimo ? new Date(ultimo.data).toLocaleString('pt-BR') : 'Nenhum simulado ainda';
+    return `
+      <div style="border:1px solid var(--line);border-radius:var(--radius);padding:14px;background:var(--paper);">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>${escapeHtml(nome)}</strong>
+          <span class="muted">${total} simulado(s)</span>
+        </div>
+        <div style="font-size:20px;font-weight:700;margin:6px 0;color:${total > 0 ? corMeta(media) : 'var(--ink-soft)'};">
+          ${total > 0 ? `Média: ${media}%` : 'Sem envios'}
+        </div>
+        <div class="muted">${ultimo ? `Último: ${ultimo.total_corretas}/${ultimo.total_questoes} (${ultPct}%) · ${ultData}` : ultData}</div>
+      </div>`;
+  }).join('');
+
+  const itensHtml = filtrada.length > 0
+    ? filtrada.map(x => {
+        const pct = x.total_questoes > 0 ? Math.round((x.total_corretas / x.total_questoes) * 100) : 0;
+        const data = new Date(x.data).toLocaleString('pt-BR');
+        const tempo = formatarDuracaoCurta(x.tempo_segundos || 0);
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;" data-acao="ver-acomp-item" data-id="${escapeAttr(x.id)}">
+            <div>
+              <strong>${escapeHtml(x.usuario)}</strong> · <span class="muted">${data}</span>
+              <div class="muted">${x.modo_prova ? 'Modo prova real' : 'Feedback imediato'} · Tempo: ${tempo}</div>
+            </div>
+            <div class="mono" style="font-weight:700;color:${corMeta(pct)};">${x.total_corretas}/${x.total_questoes} (${pct}%)</div>
+          </div>`;
+      }).join('')
+    : `<p class="muted">${ui.acompCarregando ? 'Carregando resultados da nuvem...' : 'Nenhum simulado encontrado.'}</p>`;
+
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <h3 style="margin:0;">Acompanhamento dos Estudantes</h3>
+        <button class="btn secundario" data-acao="atualizar-acompanhamento" ${ui.acompCarregando ? 'disabled' : ''}>${ui.acompCarregando ? 'Atualizando...' : 'Atualizar'}</button>
+      </div>
+      ${ui.acompErro ? `<div class="msg erro">${escapeHtml(ui.acompErro)}</div>` : ''}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+        ${resumoCards}
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <h3 style="margin:0;">Provas Realizadas (${filtrada.length})</h3>
+        <select id="filtro-acomp-usuario" style="width:auto;min-width:160px;">
+          <option value="todos" ${ui.acompFiltroUsuario === 'todos' ? 'selected' : ''}>Todos</option>
+          ${alunos.map(n => `<option value="${escapeAttr(n)}" ${ui.acompFiltroUsuario === n ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('')}
+        </select>
+      </div>
+      ${itensHtml}
+    </div>`;
 }
 
 function corMeta(pct){
@@ -1964,7 +2208,28 @@ function ligarEventosGlobais(){
         db.projetos[nome] = { questoes: [], simulados: [] };
         db.projetoAtual = nome; ui.modalNovoProjeto = false; saveDB(); render(); break;
       }
-      case 'ir-para': ui.subtela = el.getAttribute('data-subtela'); ui.menuAberto = false; render(); break;
+      case 'ir-para':
+        ui.subtela = el.getAttribute('data-subtela');
+        ui.menuAberto = false;
+        if(ui.subtela === 'acompanhamento') carregarAcompanhamentoNuvem();
+        else render();
+        break;
+      case 'fazer-login': fazerLogin(); break;
+      case 'fazer-logout': fazerLogout(); break;
+      case 'atualizar-acompanhamento': carregarAcompanhamentoNuvem(); break;
+      case 'voltar-acompanhamento': ui.subtela = 'acompanhamento'; render(); break;
+      case 'ver-acomp-item': {
+        const id = el.getAttribute('data-id');
+        const item = (ui.acompDados || []).find(x => x.id === id);
+        if(item && item.payload){
+          ui.resultadoOrigem = 'acompanhamento';
+          ui.resultadoTemp = item.payload;
+          ui.subtela = 'resultado';
+          render();
+          window.scrollTo(0, 0);
+        }
+        break;
+      }
       case 'abrir-menu-mobile': ui.menuAberto = true; render(); break;
       case 'fechar-menu-mobile': ui.menuAberto = false; render(); break;
       case 'voltar-banco': ui.subtela = 'banco'; render(); break;
@@ -2091,6 +2356,8 @@ function ligarEventosGlobais(){
       ui.filtroMateria = e.target.value; render();
     } else if(e.target.id === 'filtro-assunto'){
       ui.filtroAssunto = e.target.value; render();
+    } else if(e.target.id === 'filtro-acomp-usuario'){
+      ui.acompFiltroUsuario = e.target.value; render();
     } else if(e.target.id === 'input-importar-backup'){
       const file = e.target.files[0];
       if(!file) return;
@@ -2104,9 +2371,11 @@ function ligarEventosGlobais(){
   });
 }
 
+if(usuarioAtual) carregarHistoricoLocalUsuario(usuarioAtual);
 render();
 carregarBancoCompartilhado();
 carregarAulas();
+if(usuarioAtual) carregarSimuladosUsuarioNuvem(usuarioAtual);
 </script>
 </body>
 </html>
