@@ -1851,15 +1851,16 @@ function gerarRelatorioGeminiAluno(nome, p){
     errosEDuvidasRecentes: itensDiagnostico.slice(-35)
   };
 
-  return `Você é um mentor pedagógico especialista em concursos de nível fundamental (IBGE Recenseador). Estou acompanhando os estudos de ${nome} (pessoa leiga) e vou te enviar o histórico real das provas feitas na nossa plataforma.
+  return `Você é um especialista em didática e diagnóstico de aprendizagem para concursos de nível fundamental (IBGE Recenseador). Estou acompanhando pessoalmente os estudos de ${nome} (pessoa leiga) e quero entender COMO ${nome} está pensando ao errar, para poder ensinar do jeito certo e montar explicações/aulas personalizadas.
 
-TAREFA — me entregue um diagnóstico prático e direto com 4 partes:
-1. **Como ${nome} está raciocinando:** analise os distratores marcados, o tempo por questão (quando disponível), se está errando por leitura apressada/chute, por confusão conceitual específica ou por insegurança (acertos com dúvida / riscar a correta).
-2. **Os 3 maiores gargalos agora:** quais assuntos estão derrubando mais a nota considerando o peso da prova (30 Conhecimentos Técnicos, 15 Português, 15 Matemática).
-3. **Plano prático para os próximos 7 dias:** exatamente quais aulas da aba "Estudar" ler e em que ordem treinar.
-4. **Mensagem pronta para WhatsApp:** um texto curto, encorajador e simples (sem jargão) que eu possa copiar e mandar diretamente para ${nome} com o foco da semana.
+Analise os dados abaixo (incluindo o texto exato da alternativa errada que ${nome} escolheu, a alternativa correta, o tempo gasto em cada questão, se chegou a riscar a correta e as anotações) e me entregue 4 blocos práticos:
 
-DADOS DO ALUNO:
+1. **Mapa do raciocínio de ${nome}:** agrupe os erros por *padrão de pensamento* (não apenas por matéria/assunto). Mostre qual lógica interna provavelmente levou ${nome} a escolher aqueles distratores (ex.: confusão entre dois conceitos parecidos, leitura apressada/chute olhando o tempo, dificuldade em montar a conta, cair em palavra-chave do enunciado, insegurança nos acertos com dúvida).
+2. **Raio-X dos pontos mais críticos:** identifique os 3 erros de raciocínio que mais estão custando pontos (considerando o peso da prova: 30 Conhecimentos Técnicos, 15 Português, 15 Matemática).
+3. **Aulas personalizadas para quebrar esses erros:** para cada um dos 3 pontos acima, escreva uma mini-aula sob medida voltada especificamente para corrigir a confusão que ${nome} teve — usando linguagem simples de 9º ano, analogia do dia a dia, contraste direto ("o erro natural é pensar X, mas o certo é Y porque...") e 1 exemplo comentado passo a passo.
+4. **Como abordar estudando junto:** sugira 2 ou 3 perguntas rápidas que eu posso fazer para ${nome} ou exercícios simples para testar se o conceito realmente destravou.
+
+DADOS DE ${nome}:
 ` + JSON.stringify(resumo, null, 1);
 }
 
