@@ -1924,7 +1924,8 @@ function responderRevancheMissao(idxExibido){
     ui.missaoRevancheOk = true;
     ui.missaoRevancheFeedback = 'ok';
   } else {
-    ui.missaoRevancheFeedback = 'erro';
+    const customMsg = snap.reacoes_erro && snap.reacoes_erro[escolhidaTxt];
+    ui.missaoRevancheFeedback = customMsg || 'erro';
   }
   atualizarMissaoSupabase(m.id, { itens: m.itens });
   render();
@@ -1944,7 +1945,8 @@ function responderIneditaMissao(qIdx, idxExibido){
     ui.missaoIneditasFeedback[qIdx] = 'ok';
   } else {
     item.tentativas_ineditas = (item.tentativas_ineditas || 0) + 1;
-    ui.missaoIneditasFeedback[qIdx] = 'erro';
+    const customMsg = q.reacoes_erro && q.reacoes_erro[escolhidaTxt];
+    ui.missaoIneditasFeedback[qIdx] = customMsg || 'erro';
     atualizarMissaoSupabase(m.id, { itens: m.itens });
   }
   render();
@@ -2118,7 +2120,7 @@ function renderMissaoItem(p, m, item){
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);">
         <div class="enunciado" style="font-weight:500;">${qIdx + 1}. ${escapeHtml(q.enunciado)}</div>
         ${opcoes}
-        ${fb === 'erro' && !ok ? `<div class="msg erro" style="margin-top:6px;">Ainda não. Releia a mini-aula acima e tente novamente.</div>` : ''}
+        ${fb && fb !== 'ok' && !ok ? `<div class="msg erro" style="margin-top:6px;">${escapeHtml(fb === 'erro' ? 'Ainda não. Releia a mini-aula acima e tente novamente.' : fb)}</div>` : ''}
         ${ok && q.explicacao ? `<div class="comentario-box"><strong>Explicação:</strong> ${escapeHtml(q.explicacao)}</div>` : ''}
       </div>`;
   }).join('');
@@ -2154,7 +2156,7 @@ function renderMissaoItem(p, m, item){
       <p class="muted" style="margin-top:0;">Responda novamente à questão que você havia errado para destravar o próximo passo.</p>
       <div class="enunciado">${escapeHtml(snap.enunciado || '')}</div>
       ${revAltsHtml}
-      ${ui.missaoRevancheFeedback === 'erro' ? `<div class="msg erro" style="margin-top:8px;">Ainda não é essa. Confira a mini-aula e tente de novo!</div>` : ''}
+      ${ui.missaoRevancheFeedback && ui.missaoRevancheFeedback !== 'ok' ? `<div class="msg erro" style="margin-top:8px;">${escapeHtml(ui.missaoRevancheFeedback === 'erro' ? 'Ainda não é essa. Confira a mini-aula e tente de novo!' : ui.missaoRevancheFeedback)}</div>` : ''}
       ${ui.missaoRevancheOk ? `<div class="msg ok" style="margin-top:8px;">Acertou! Trava 2 liberada.</div>` : ''}
     </div>
 
