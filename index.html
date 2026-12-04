@@ -546,19 +546,54 @@ async function carregarSimuladosUsuarioNuvem(user){
   }catch(e){ console.warn('Erro ao sincronizar histórico:', e); }
 }
 
+function configPadraoFallback(p){
+  const padrao = (p && p.padraoQuestoes) ? { ...p.padraoQuestoes } : { ...PADRAO_QUESTOES_FALLBACK };
+  return {
+    modo_quantidade: 'padrao',
+    quantidades: padrao,
+    filtro_desempenho: 'nao_100',
+    modo_prova_real: true,
+    embaralhar_alternativas: true
+  };
+}
+
+async function carregarConfigAlunoNuvem(user){
+  if(!user || (PERFIS[user] && PERFIS[user].admin)){
+    ui.configAluno = null;
+    return;
+  }
+  try{
+    const resp = await fetch(`${SUPABASE_URL}/rest/v1/config_simulado_aluno?aluno_id=eq.${encodeURIComponent(user)}&select=config`, {
+      headers: sbHeaders()
+    });
+    if(!resp.ok) return;
+    const rows = await resp.json();
+    ui.configAluno = (rows && rows[0] && rows[0].config) ? rows[0].config : null;
+    if(ui.subtela === 'montar') render();
+  }catch(e){ console.warn('Erro ao carregar config do aluno:', e); }
+}
+
 async function carregarAcompanhamentoNuvem(){
   if(!PERFIS[usuarioAtual] || !PERFIS[usuarioAtual].admin) return;
   ui.acompCarregando = true;
   ui.acompErro = '';
   render();
   try{
-    const [respSim, respMis] = await Promise.all([
+    const [respSim, respMis, respCfg, respQt] = await Promise.all([
       fetch(`${SUPABASE_URL}/rest/v1/simulados_envios?select=id,usuario,data,total_corretas,total_questoes,tempo_segundos,modo_prova,payload&order=data.desc`, { headers: sbHeaders() }),
-      fetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?select=id,usuario,recado_mentor,status,itens,criada_em,concluida_em&order=criada_em.desc`, { headers: sbHeaders() })
+      fetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?select=id,usuario,recado_mentor,status,itens,criada_em,concluida_em&order=criada_em.desc`, { headers: sbHeaders() }),
+      fetch(`${SUPABASE_URL}/rest/v1/config_simulado_aluno?select=aluno_id,config,atualizado_em`, { headers: sbHeaders() }),
+      fetch(`${SUPABASE_URL}/rest/v1/questoes_teste_aluno?select=*&order=criado_em.desc`, { headers: sbHeaders() })
     ]);
     if(!respSim.ok) throw new Error('Falha ao consultar Supabase (' + respSim.status + ')');
     ui.acompDados = await respSim.json();
     if(respMis.ok) ui.acompMissoes = await respMis.json();
+    if(respCfg.ok){
+      const cfgRows = await respCfg.json();
+      ui.acompConfigs = {};
+      cfgRows.forEach(r => { if(r.aluno_id && r.config) ui.acompConfigs[r.aluno_id] = r.config; });
+    }
+    if(respQt.ok) ui.acompQuestoesTeste = await respQt.json();
   }catch(e){
     ui.acompErro = 'Não foi possível carregar os resultados agora.';
   }
@@ -665,6 +700,12 @@ let ui = {
   novaMissaoPreview: null,
   modalEditarMissaoItem: null, // { mid, ordem, titulo, conteudo, recado }
   modalEditarAulaPadrao: null, // { materia, assunto, conceito, exemplo, errosTxt, dica }
+  configAluno: null,
+  acompConfigs: {},
+  acompQuestoesTeste: [],
+  acompMsgConfig: '',
+  acompMsgTeste: '',
+  acompTesteJson: '',
   qtdsPersonalizadas: (() => { try { return JSON.parse(localStorage.getItem('simulados_qtd_custom') || '{}'); } catch(e){ return {}; } })()
 };
 
@@ -759,6 +800,7 @@ function fazerLogin(){
   render();
   carregarSimuladosUsuarioNuvem(user);
   carregarMissaoAtivaAluno(user);
+  carregarConfigAlunoNuvem(user);
 }
 
 function fazerLogout(){
@@ -1380,6 +1422,7 @@ function obterQtdInicialMateria(p, materia, disponivel){
 }
 
 function renderMontar(p){
+  const ehAdmin = !!(PERFIS[usuarioAtual] && PERFIS[usuarioAtual].admin);
   const ordemPadrao = Object.keys((p && p.padraoQuestoes) ? p.padraoQuestoes : PADRAO_QUESTOES_FALLBACK);
   const materias = Array.from(new Set(p.questoes.map(q => q.materia))).sort((a, b) => {
     const ia = ordemPadrao.indexOf(a);
@@ -1390,6 +1433,28 @@ function renderMontar(p){
     return a.localeCompare(b);
   });
   if(materias.length === 0) return `<div class="empty-state"><h3>Nenhuma questão cadastrada</h3></div>`;
+
+  if(!ehAdmin){
+    const cfg = ui.configAluno || configPadraoFallback(p);
+    const qtds = cfg.quantidades || {};
+    let totalCfg = 0;
+    const resumoLinhas = materias.map(m => {
+      const disp = p.questoes.filter(q => q.materia === m).length;
+      const q = Math.min(disp, parseInt(qtds[m] !== undefined ? qtds[m] : (PADRAO_QUESTOES_FALLBACK[m] || 10), 10) || 0);
+      totalCfg += q;
+      return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);"><span>${escapeHtml(m)}</span><strong>${q} questões</strong></div>`;
+    }).join('');
+    return `
+      <div class="card">
+        <h3>Próximo Simulado</h3>
+        <p class="muted" style="margin-top:0;">Configurado para o seu plano de estudos.</p>
+        <div style="margin:12px 0;">${resumoLinhas}</div>
+        <div class="muted" style="margin-bottom:16px;">
+          Total: <strong>${totalCfg} questões</strong> · ${cfg.modo_prova_real !== false ? 'Modo Prova Real (resultado ao finalizar)' : 'Feedback imediato'}
+        </div>
+        <button class="btn" id="btn-iniciar-simulado-aluno" data-acao="iniciar-simulado-aluno">Iniciar Simulado</button>
+      </div>`;
+  }
 
   const bloqueado = ui.presetMontar !== 'personalizado';
   let totalSelecionado = 0;
@@ -1449,6 +1514,107 @@ function renderMontar(p){
         <span class="muted">Total selecionado: <strong id="total-questoes-montar">${totalSelecionado}</strong> questão(ões)</span>
       </div>
     </div>`;
+}
+
+async function iniciarSimuladoAluno(){
+  const p = projetoAtual();
+  if(!p) return;
+  const btn = document.getElementById('btn-iniciar-simulado-aluno');
+  if(btn){ btn.disabled = true; btn.textContent = 'Preparando simulado...'; }
+
+  const cfg = ui.configAluno || configPadraoFallback(p);
+  const modoFiltro = cfg.filtro_desempenho || 'nao_100';
+  const embaralharAlts = cfg.embaralhar_alternativas !== false;
+  const modoProva = cfg.modo_prova_real !== false;
+  const qtds = cfg.quantidades || {};
+
+  // Busca questões de teste pendentes do aluno no Supabase (sem gravar no dados.json/localStorage permanente)
+  let testesPendentes = [];
+  try{
+    const resp = await fetch(`${SUPABASE_URL}/rest/v1/questoes_teste_aluno?aluno_id=eq.${encodeURIComponent(usuarioAtual)}&status=eq.pendente&select=*`, {
+      headers: sbHeaders()
+    });
+    if(resp.ok) testesPendentes = await resp.json();
+  }catch(e){ console.warn('Erro ao buscar questões de teste:', e); }
+
+  const testesPorMateria = {};
+  (testesPendentes || []).forEach(qt => {
+    const altsArr = Array.isArray(qt.alternativas) ? qt.alternativas : [];
+    if(!qt.enunciado || altsArr.length < 2) return;
+    const altsObj = {};
+    altsArr.forEach((txt, idx) => { altsObj[String.fromCharCode(65 + idx)] = String(txt); });
+    const gabLetra = String.fromCharCode(65 + (parseInt(qt.gabarito, 10) || 0));
+    if(!altsObj[gabLetra]) return;
+    const obj = {
+      id: 'qt-' + qt.id,
+      testeId: qt.id,
+      ehQuestaoTeste: true,
+      materia: qt.materia,
+      assunto: qt.assunto_tag || '',
+      assunto_tag: qt.assunto_tag || '',
+      enunciado: qt.enunciado,
+      alternativas: altsObj,
+      gabarito: gabLetra,
+      comentario: qt.comentario || ''
+    };
+    if(!testesPorMateria[qt.materia]) testesPorMateria[qt.materia] = [];
+    testesPorMateria[qt.materia].push(obj);
+  });
+
+  const ordemPadrao = Object.keys((p && p.padraoQuestoes) ? p.padraoQuestoes : PADRAO_QUESTOES_FALLBACK);
+  const materias = Array.from(new Set(p.questoes.map(q => q.materia))).sort((a, b) => {
+    const ia = ordemPadrao.indexOf(a);
+    const ib = ordemPadrao.indexOf(b);
+    if(ia !== -1 && ib !== -1) return ia - ib;
+    if(ia !== -1) return -1;
+    if(ib !== -1) return 1;
+    return a.localeCompare(b);
+  });
+
+  let questoesSelecionadas = [];
+  materias.forEach(materia => {
+    const qtd = parseInt(qtds[materia] !== undefined ? qtds[materia] : (PADRAO_QUESTOES_FALLBACK[materia] || 10), 10) || 0;
+    if(qtd <= 0) return;
+
+    const testesMat = (testesPorMateria[materia] || []).slice(0, qtd);
+    const restante = Math.max(0, qtd - testesMat.length);
+
+    let pool = p.questoes.filter(q => q.materia === materia);
+    if(modoFiltro === 'nao_100') pool = pool.filter(q => q.tentativas === 0 || q.acertos < q.tentativas);
+    else if(modoFiltro === 'nunca_resolvidas') pool = pool.filter(q => q.tentativas === 0);
+    else if(modoFiltro === 'com_erros') pool = pool.filter(q => (q.tentativas - q.acertos) > 0);
+    else if(modoFiltro === 'taxa_baixa') pool = pool.filter(q => q.tentativas > 0 && (q.acertos / q.tentativas) < 0.6);
+
+    const amostra = embaralharArray(pool).slice(0, restante);
+    // Mistura as questões de teste no meio das demais questões da mesma matéria
+    const combinadas = embaralharArray(testesMat.concat(amostra));
+    questoesSelecionadas = questoesSelecionadas.concat(combinadas);
+  });
+
+  if(questoesSelecionadas.length === 0){
+    alert('Nenhuma questão atende aos critérios configurados pelo mentor.');
+    if(btn){ btn.disabled = false; btn.textContent = 'Iniciar Simulado'; }
+    return;
+  }
+
+  ui.simuladoTemp = {
+    questoes: questoesSelecionadas.map(q => {
+      let ordemAlts = Object.keys(q.alternativas).sort();
+      if(embaralharAlts) ordemAlts = embaralharArray(ordemAlts);
+      return q.ehQuestaoTeste ? { id: q.id, ordemAlts, snapshot: q } : { id: q.id, ordemAlts };
+    }),
+    respostas: {},
+    modoProva,
+    questaoAtualIdx: 0,
+    tempoInicio: Date.now(),
+    tempoDecorrido: 0
+  };
+
+  ui.descartadasTemp = {};
+  ui.marcadasTemp = new Set();
+  saveSimuladoTemp(ui.simuladoTemp);
+  ui.subtela = 'prova';
+  render();
 }
 
 function iniciarSimulado(){
@@ -1533,7 +1699,7 @@ function renderProva(p){
   const total = st.questoes.length;
   const currIdx = st.questaoAtualIdx || 0;
   const qData = st.questoes[currIdx];
-  const q = p.questoes.find(x => x.id === qData.id);
+  const q = qData.snapshot || p.questoes.find(x => x.id === qData.id);
 
   if(!q) return `<div class="empty-state">Erro ao carregar questão.</div>`;
 
@@ -1671,17 +1837,18 @@ function finalizarSimulado(){
   const st = ui.simuladoTemp;
   if(!st || !p) return;
 
+  const updatesTeste = [];
   const respostasDetalhadas = st.questoes.map(qObj => {
-    const q = p.questoes.find(x => x.id === qObj.id);
+    const q = qObj.snapshot || p.questoes.find(x => x.id === qObj.id);
     const dada = st.respostas[qObj.id] || null;
     const acertou = dada === q.gabarito;
     
-    if(q){
+    if(q && !qObj.snapshot){
       q.tentativas = (q.tentativas || 0) + 1;
       if(acertou) q.acertos = (q.acertos || 0) + 1;
     }
 
-    return {
+    const respObj = {
       questaoId: qObj.id,
       materia: q.materia,
       respostaDada: dada,
@@ -1690,6 +1857,25 @@ function finalizarSimulado(){
       tempoSegundos: (st.tempoPorQuestao && st.tempoPorQuestao[qObj.id]) || 0,
       descartadas: ui.descartadasTemp[qObj.id] ? Array.from(ui.descartadasTemp[qObj.id]) : []
     };
+    if(qObj.snapshot && qObj.snapshot.ehQuestaoTeste){
+      respObj.snapshot = {
+        enunciado: q.enunciado,
+        alternativas: q.alternativas,
+        gabarito: q.gabarito,
+        comentario: q.comentario || '',
+        materia: q.materia,
+        assunto_tag: q.assunto_tag || '',
+        ehQuestaoTeste: true
+      };
+      if(dada !== null){
+        updatesTeste.push({
+          testeId: qObj.snapshot.testeId,
+          resposta_marcada: dada.charCodeAt(0) - 65,
+          acertou
+        });
+      }
+    }
+    return respObj;
   });
 
   const totalCorretas = respostasDetalhadas.filter(r => r.correta).length;
@@ -1710,6 +1896,21 @@ function finalizarSimulado(){
   saveDB();
   saveSimuladoTemp(null);
   enviarSimuladoNuvem(registro);
+
+  // Atualiza no Supabase apenas as questões de teste que foram efetivamente respondidas
+  updatesTeste.forEach(u => {
+    fetch(`${SUPABASE_URL}/rest/v1/questoes_teste_aluno?id=eq.${encodeURIComponent(u.testeId)}`, {
+      method: 'PATCH',
+      headers: sbHeaders(),
+      body: JSON.stringify({
+        status: 'respondida',
+        resposta_marcada: u.resposta_marcada,
+        acertou: u.acertou,
+        respondida_em: registro.data,
+        simulado_id: registro.id
+      })
+    }).catch(e => console.warn('Erro ao atualizar questão de teste:', e));
+  });
 
   ui.resultadoOrigem = '';
   ui.resultadoTemp = registro;
@@ -1745,7 +1946,7 @@ function renderResultado(p){
   const listaExibida = mostrarTodas ? reg.respostas : listaFocoRevisao;
 
   let detalhes = listaExibida.map((r, i) => {
-    const q = p.questoes.find(x => x.id === r.questaoId);
+    const q = p.questoes.find(x => x.id === r.questaoId) || r.snapshot;
     if(!q) return '';
     const letras = Object.keys(q.alternativas).sort();
     const foiDuvida = marcadas.includes(r.questaoId);
@@ -2556,6 +2757,226 @@ function gerarRelatorioMissaoGemini(missaoId){
   return linhas.join('\n');
 }
 
+async function salvarConfigAluno(aluno){
+  const p = projetoAtual();
+  const modo = (document.getElementById('acomp-cfg-modo') || {}).value || 'padrao';
+  const filtro = (document.getElementById('acomp-cfg-filtro') || {}).value || 'nao_100';
+  const modoProva = !!(document.getElementById('acomp-cfg-prova-real') || {}).checked;
+  const embaralhar = !!(document.getElementById('acomp-cfg-embaralhar') || {}).checked;
+  const quantidades = {};
+  document.querySelectorAll('.acomp-cfg-qtd').forEach(inp => {
+    const m = inp.getAttribute('data-materia');
+    if(m) quantidades[m] = Math.max(0, parseInt(inp.value, 10) || 0);
+  });
+  const config = {
+    modo_quantidade: modo,
+    quantidades: Object.keys(quantidades).length ? quantidades : ((p && p.padraoQuestoes) || PADRAO_QUESTOES_FALLBACK),
+    filtro_desempenho: filtro,
+    modo_prova_real: modoProva,
+    embaralhar_alternativas: embaralhar
+  };
+  ui.acompMsgConfig = 'Salvando...';
+  render();
+  try{
+    const resp = await fetch(`${SUPABASE_URL}/rest/v1/config_simulado_aluno`, {
+      method: 'POST',
+      headers: { ...sbHeaders(), 'Prefer': 'resolution=merge-duplicates' },
+      body: JSON.stringify({ aluno_id: aluno, config, atualizado_em: new Date().toISOString() })
+    });
+    if(!resp.ok) throw new Error('HTTP ' + resp.status);
+    ui.acompConfigs[aluno] = config;
+    ui.acompMsgConfig = `Configuração de ${aluno} salva com sucesso!`;
+  }catch(e){
+    ui.acompMsgConfig = 'Erro ao salvar configuração: ' + e.message;
+  }
+  render();
+}
+
+function normalizarGabaritoTeste(gab){
+  if(typeof gab === 'number' && !isNaN(gab)) return gab;
+  const s = String(gab || '').trim().toUpperCase();
+  if(/^[A-E]$/.test(s)) return s.charCodeAt(0) - 65;
+  const n = parseInt(s, 10);
+  return isNaN(n) ? -1 : n;
+}
+
+async function adicionarQuestoesTeste(aluno){
+  const raw = (ui.acompTesteJson || '').trim();
+  if(!raw){ ui.acompMsgTeste = 'Cole um JSON válido primeiro.'; render(); return; }
+  let arr;
+  try{
+    const clean = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    arr = JSON.parse(clean);
+    if(!Array.isArray(arr)) arr = [arr];
+  }catch(e){
+    ui.acompMsgTeste = 'JSON inválido: ' + e.message;
+    render();
+    return;
+  }
+
+  const registros = [];
+  for(let i = 0; i < arr.length; i++){
+    const q = arr[i];
+    const alts = Array.isArray(q.alternativas) ? q.alternativas : [];
+    const gabIdx = normalizarGabaritoTeste(q.gabarito);
+    if(!q.materia || !q.enunciado || alts.length < 2 || gabIdx < 0 || gabIdx >= alts.length){
+      ui.acompMsgTeste = `Questão #${i+1} inválida (verifique materia, enunciado, alternativas e gabarito).`;
+      render();
+      return;
+    }
+    registros.push({
+      aluno_id: aluno,
+      materia: String(q.materia).trim(),
+      assunto_tag: String(q.assunto_tag || '').trim(),
+      enunciado: String(q.enunciado).trim(),
+      alternativas: alts.map(String),
+      gabarito: gabIdx,
+      comentario: String(q.comentario || '').trim(),
+      status: 'pendente'
+    });
+  }
+
+  try{
+    const resp = await fetch(`${SUPABASE_URL}/rest/v1/questoes_teste_aluno`, {
+      method: 'POST',
+      headers: sbHeaders(),
+      body: JSON.stringify(registros)
+    });
+    if(!resp.ok) throw new Error('HTTP ' + resp.status);
+    ui.acompTesteJson = '';
+    ui.acompMsgTeste = `${registros.length} questão(ões) de teste adicionada(s) para ${aluno}!`;
+    await carregarAcompanhamentoNuvem();
+  }catch(e){
+    ui.acompMsgTeste = 'Erro ao adicionar questões no Supabase: ' + e.message;
+    render();
+  }
+}
+
+async function excluirQuestaoTeste(qtId){
+  try{
+    const resp = await fetch(`${SUPABASE_URL}/rest/v1/questoes_teste_aluno?id=eq.${encodeURIComponent(qtId)}`, {
+      method: 'DELETE',
+      headers: sbHeaders()
+    });
+    if(resp.ok) await carregarAcompanhamentoNuvem();
+  }catch(e){ alert('Erro ao excluir questão de teste.'); }
+}
+
+function renderBlocosAlunoAcomp(p, aluno){
+  const cfg = ui.acompConfigs[aluno] || configPadraoFallback(p);
+  const ordemPadrao = Object.keys((p && p.padraoQuestoes) ? p.padraoQuestoes : PADRAO_QUESTOES_FALLBACK);
+  const materias = Array.from(new Set(p.questoes.map(q => q.materia))).sort((a, b) => {
+    const ia = ordemPadrao.indexOf(a); const ib = ordemPadrao.indexOf(b);
+    if(ia !== -1 && ib !== -1) return ia - ib;
+    if(ia !== -1) return -1; if(ib !== -1) return 1;
+    return a.localeCompare(b);
+  });
+
+  const modoQtd = cfg.modo_quantidade || 'padrao';
+  const bloqueado = modoQtd !== 'personalizado';
+  const qtdLinhas = materias.map(m => {
+    const disp = p.questoes.filter(q => q.materia === m).length;
+    const padraoAlvo = (p.padraoQuestoes && p.padraoQuestoes[m] !== undefined) ? p.padraoQuestoes[m] : (PADRAO_QUESTOES_FALLBACK[m] || 10);
+    const val = modoQtd === 'padrao' ? Math.min(disp, padraoAlvo) : (modoQtd === 'rapido' ? Math.min(disp, 5) : Math.min(disp, parseInt((cfg.quantidades || {})[m] ?? padraoAlvo, 10) || 0));
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);">
+        <span>${escapeHtml(m)} <span class="muted">(${disp} disp.)</span></span>
+        <input type="number" min="0" max="${disp}" value="${val}" ${bloqueado ? 'readonly style="width:76px;opacity:.75;"' : 'style="width:76px;"'} class="acomp-cfg-qtd" data-materia="${escapeAttr(m)}">
+      </div>`;
+  }).join('');
+
+  const pendentes = (ui.acompQuestoesTeste || []).filter(q => q.aluno_id === aluno && q.status === 'pendente');
+  const respondidas = (ui.acompQuestoesTeste || []).filter(q => q.aluno_id === aluno && q.status === 'respondida')
+    .sort((a,b) => new Date(b.respondida_em || b.criado_em) - new Date(a.respondida_em || a.criado_em));
+
+  const pendentesHtml = pendentes.length > 0
+    ? pendentes.map(qt => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);">
+          <div style="min-width:0;">
+            <span class="materia-tag">${escapeHtml(qt.materia)}</span>
+            ${qt.assunto_tag ? `<span class="tag-meta">${escapeHtml(qt.assunto_tag)}</span>` : ''}
+            <div style="font-size:13.5px;margin-top:4px;">${escapeHtml(truncar(qt.enunciado, 95))}</div>
+          </div>
+          <button class="btn perigo" style="font-size:12px;padding:4px 10px;flex-shrink:0;" data-acao="excluir-questao-teste" data-id="${escapeAttr(qt.id)}">Excluir</button>
+        </div>`).join('')
+    : '<p class="muted">Nenhuma questão de teste pendente para este aluno.</p>';
+
+  const respondidasHtml = respondidas.length > 0
+    ? respondidas.map(qt => {
+        const alts = Array.isArray(qt.alternativas) ? qt.alternativas : [];
+        const marcadaTxt = qt.resposta_marcada !== null && qt.resposta_marcada !== undefined ? (alts[qt.resposta_marcada] || '(?)') : '(em branco)';
+        const corretaTxt = alts[qt.gabarito] || '(?)';
+        const dataFmt = qt.respondida_em ? new Date(qt.respondida_em).toLocaleString('pt-BR') : '';
+        return `
+          <div style="padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);margin-top:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div>
+                <span class="badge-status ${qt.acertou ? 'badge-concluida' : 'badge-pendente'}" style="${qt.acertou ? '' : 'background:var(--red-bg);color:var(--red);'}">${qt.acertou ? 'Acertou' : 'Errou'}</span>
+                <span class="materia-tag" style="margin-left:6px;">${escapeHtml(qt.materia)}</span>
+                ${qt.assunto_tag ? `<span class="tag-meta">${escapeHtml(qt.assunto_tag)}</span>` : ''}
+              </div>
+              <span class="muted">${dataFmt}</span>
+            </div>
+            <div style="font-size:13.5px;margin-bottom:6px;">${escapeHtml(qt.enunciado)}</div>
+            <div style="font-size:13px;"><strong>Marcou:</strong> ${escapeHtml(marcadaTxt)}</div>
+            ${!qt.acertou ? `<div style="font-size:13px;color:var(--green);"><strong>Correta:</strong> ${escapeHtml(corretaTxt)}</div>` : ''}
+          </div>`;
+      }).join('')
+    : '<p class="muted">Nenhuma questão de teste respondida ainda.</p>';
+
+  return `
+    <div class="card">
+      <h3>Bloco A — Configuração do Simulado (${escapeHtml(aluno)})</h3>
+      ${ui.acompMsgConfig ? `<div class="msg ok">${escapeHtml(ui.acompMsgConfig)}</div>` : ''}
+      <div class="field">
+        <label>Modo de quantidade</label>
+        <select id="acomp-cfg-modo" data-aluno="${escapeAttr(aluno)}">
+          <option value="padrao" ${modoQtd === 'padrao' ? 'selected' : ''}>Padrão da Prova (15 LP / 15 Mat / 30 CT)</option>
+          <option value="rapido" ${modoQtd === 'rapido' ? 'selected' : ''}>Treino Rápido (5 por matéria)</option>
+          <option value="personalizado" ${modoQtd === 'personalizado' ? 'selected' : ''}>Personalizado</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Quantidades por matéria</label>
+        ${qtdLinhas}
+      </div>
+      <div class="field">
+        <label>Filtro de Desempenho</label>
+        <select id="acomp-cfg-filtro">
+          <option value="todas" ${cfg.filtro_desempenho === 'todas' ? 'selected' : ''}>Todas as questões do banco</option>
+          <option value="nao_100" ${(!cfg.filtro_desempenho || cfg.filtro_desempenho === 'nao_100') ? 'selected' : ''}>Excluir 100% de acerto (padrão)</option>
+          <option value="nunca_resolvidas" ${cfg.filtro_desempenho === 'nunca_resolvidas' ? 'selected' : ''}>Apenas NUNCA resolvidas</option>
+          <option value="com_erros" ${cfg.filtro_desempenho === 'com_erros' ? 'selected' : ''}>Caderno de Erros (Já errou ao menos 1x)</option>
+          <option value="taxa_baixa" ${cfg.filtro_desempenho === 'taxa_baixa' ? 'selected' : ''}>Taxa de Acerto &lt; 60%</option>
+        </select>
+      </div>
+      <div class="field">
+        <label><input type="checkbox" id="acomp-cfg-prova-real" ${cfg.modo_prova_real !== false ? 'checked' : ''}> Modo prova real (feedback apenas ao finalizar)</label><br>
+        <label><input type="checkbox" id="acomp-cfg-embaralhar" ${cfg.embaralhar_alternativas !== false ? 'checked' : ''}> Embaralhar ordem das alternativas</label>
+      </div>
+      <button class="btn" data-acao="salvar-config-aluno" data-usuario="${escapeAttr(aluno)}">Salvar configuração do aluno</button>
+    </div>
+
+    <div class="card">
+      <h3>Bloco B — Injetar Questões de Teste (${escapeHtml(aluno)})</h3>
+      <p class="muted" style="margin-top:0;">Essas questões entram camufladas no próximo simulado sem alterar o dados.json.</p>
+      ${ui.acompMsgTeste ? `<div class="msg ${ui.acompMsgTeste.startsWith('Erro') || ui.acompMsgTeste.includes('inválid') ? 'erro' : 'ok'}">${escapeHtml(ui.acompMsgTeste)}</div>` : ''}
+      <div class="field">
+        <textarea id="acomp-teste-json" style="min-height:130px;" placeholder='[{"materia":"Matemática","assunto_tag":"Escalas","enunciado":"...","alternativas":["...","..."],"gabarito":0,"comentario":"..."}]'>${escapeHtml(ui.acompTesteJson)}</textarea>
+      </div>
+      <button class="btn" data-acao="adicionar-questoes-teste" data-usuario="${escapeAttr(aluno)}">Adicionar Questões de Teste</button>
+      <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);">
+        <strong>Pendentes (${pendentes.length})</strong>
+        ${pendentesHtml}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Bloco C — Retorno dos Testes (${respondidas.length})</h3>
+      ${respondidasHtml}
+    </div>`;
+}
+
 function renderAcompanhamento(p){
   const alunos = Object.keys(PERFIS).filter(n => !PERFIS[n].admin);
   const lista = Array.isArray(ui.acompDados) ? ui.acompDados : [];
@@ -2578,7 +2999,10 @@ function renderAcompanhamento(p){
           ${total > 0 ? `Média: ${media}%` : 'Sem envios'}
         </div>
         <div class="muted">${ultimo ? `Último: ${ultimo.total_corretas}/${ultimo.total_questoes} (${ultPct}%) · ${ultData}` : ultData}</div>
-        ${total > 0 ? `<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;"><button class="btn secundario" style="flex:1;font-size:13px;" data-acao="ver-estatisticas-aluno" data-usuario="${escapeAttr(nome)}">Ver Estatísticas</button><button class="btn secundario" style="flex:1;font-size:13px;" data-acao="copiar-relatorio-gemini" data-usuario="${escapeAttr(nome)}">Copiar p/ Gemini</button></div>` : ''}
+        <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn secundario" style="flex:1;font-size:13px;" data-acao="selecionar-acomp-aluno" data-usuario="${escapeAttr(nome)}">Configurar / Testes</button>
+          ${total > 0 ? `<button class="btn secundario" style="flex:1;font-size:13px;" data-acao="ver-estatisticas-aluno" data-usuario="${escapeAttr(nome)}">Estatísticas</button><button class="btn secundario" style="flex:1;font-size:13px;" data-acao="copiar-relatorio-gemini" data-usuario="${escapeAttr(nome)}">Gemini</button>` : ''}
+        </div>
       </div>`;
   }).join('');
 
@@ -2609,6 +3033,7 @@ function renderAcompanhamento(p){
         ${resumoCards}
       </div>
     </div>
+    ${ui.acompFiltroUsuario !== 'todos' ? renderBlocosAlunoAcomp(p, ui.acompFiltroUsuario) : `<div class="card"><p class="muted" style="margin:0;">Selecione um aluno (botão <strong>Configurar / Testes</strong> acima ou no filtro abaixo) para configurar o próximo simulado e injetar/diagnosticar questões de teste.</p></div>`}
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
         <h3 style="margin:0;">Missões Personalizadas</h3>
@@ -3268,6 +3693,17 @@ function ligarEventosGlobais(){
         saveDB(); render(); break;
       }
       case 'iniciar-simulado': iniciarSimulado(); break;
+      case 'iniciar-simulado-aluno': iniciarSimuladoAluno(); break;
+      case 'selecionar-acomp-aluno':
+        ui.acompFiltroUsuario = el.getAttribute('data-usuario');
+        ui.acompMsgConfig = ''; ui.acompMsgTeste = '';
+        render(); break;
+      case 'salvar-config-aluno':
+        salvarConfigAluno(el.getAttribute('data-usuario')); break;
+      case 'adicionar-questoes-teste':
+        adicionarQuestoesTeste(el.getAttribute('data-usuario')); break;
+      case 'excluir-questao-teste':
+        excluirQuestaoTeste(el.getAttribute('data-id')); break;
       case 'estudar-abrir': ui.estudoAssunto = { materia: el.getAttribute('data-materia'), assunto: el.getAttribute('data-assunto') }; render(); window.scrollTo(0, 0); break;
       case 'ir-estudar-assunto': ui.subtela = 'estudar'; ui.estudoAssunto = { materia: el.getAttribute('data-materia'), assunto: el.getAttribute('data-assunto') }; render(); window.scrollTo(0, 0); break;
       case 'estudar-voltar': ui.estudoAssunto = null; render(); break;
@@ -3312,7 +3748,9 @@ function ligarEventosGlobais(){
   });
 
   document.addEventListener('input', (e) => {
-    if(e.target.id === 'input-resumo-missao'){
+    if(e.target.id === 'acomp-teste-json'){
+      ui.acompTesteJson = e.target.value;
+    } else if(e.target.id === 'input-resumo-missao'){
       const val = e.target.value;
       if(ui.missaoAtiva && ui.missaoItemOrdem !== null && !ui.missaoPreviewModo){
         localStorage.setItem(rascunhoMissaoKey(ui.missaoAtiva.id, ui.missaoItemOrdem), val);
@@ -3363,8 +3801,17 @@ function ligarEventosGlobais(){
       ui.filtroAssunto = e.target.value; render();
     } else if(e.target.id === 'select-nova-missao-aluno'){
       ui.novaMissaoAluno = e.target.value;
+    } else if(e.target.id === 'acomp-cfg-modo'){
+      const aluno = e.target.getAttribute('data-aluno');
+      if(aluno){
+        if(!ui.acompConfigs[aluno]) ui.acompConfigs[aluno] = configPadraoFallback(projetoAtual());
+        ui.acompConfigs[aluno].modo_quantidade = e.target.value;
+        render();
+      }
     } else if(e.target.id === 'filtro-acomp-usuario'){
-      ui.acompFiltroUsuario = e.target.value; render();
+      ui.acompFiltroUsuario = e.target.value;
+      ui.acompMsgConfig = ''; ui.acompMsgTeste = '';
+      render();
     } else if(e.target.id === 'input-importar-backup'){
       const file = e.target.files[0];
       if(!file) return;
@@ -3387,6 +3834,7 @@ carregarBancoCompartilhado();
 carregarAulas();
 if(usuarioAtual) carregarSimuladosUsuarioNuvem(usuarioAtual);
 if(usuarioAtual) carregarMissaoAtivaAluno(usuarioAtual);
+if(usuarioAtual) carregarConfigAlunoNuvem(usuarioAtual);
 </script>
 </body>
 </html>
