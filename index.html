@@ -1735,18 +1735,20 @@ function renderResultado(p){
 
   const marcadas = reg.marcadas || [];
   
-  // Filtro sem duplicação: Erros + Dúvidas que NÃO foram erros
+  // Filtro sem duplicação: Erros + Dúvidas que NÃO foram erros (ou todas no Acompanhamento)
   const erros = reg.respostas.filter(r => !r.correta);
   const duvidasAcertadas = reg.respostas.filter(r => r.correta && marcadas.includes(r.questaoId));
   const listaFocoRevisao = [...erros, ...duvidasAcertadas];
+  const mostrarTodas = ui.resultadoOrigem === 'acompanhamento';
+  const listaExibida = mostrarTodas ? reg.respostas : listaFocoRevisao;
 
-  let detalhes = listaFocoRevisao.map((r, i) => {
+  let detalhes = listaExibida.map((r, i) => {
     const q = p.questoes.find(x => x.id === r.questaoId);
     if(!q) return '';
     const letras = Object.keys(q.alternativas).sort();
     const foiDuvida = marcadas.includes(r.questaoId);
 
-    let tagStatus = r.correta ? '✓ Correta (Com Dúvida)' : '✗ Incorreta';
+    let tagStatus = r.correta ? (foiDuvida ? '✓ Correta (Com Dúvida)' : '✓ Correta') : '✗ Incorreta';
     if(!r.correta && foiDuvida) tagStatus = '✗ Incorreta + Dúvida';
 
     return `
@@ -1766,7 +1768,7 @@ function renderResultado(p){
       </div>`;
   }).join('');
 
-  if(listaFocoRevisao.length === 0){
+  if(listaExibida.length === 0){
     detalhes = `<div class="empty-state"><h3>Parabéns! Você acertou todas as questões e não marcou nenhuma dúvida.</h3></div>`;
   }
 
@@ -1785,7 +1787,7 @@ function renderResultado(p){
         </div>
       </div>
     </div>
-    <h3>Foco de Revisão (${listaFocoRevisao.length} questões)</h3>
+    <h3>${mostrarTodas ? `Todas as Questões (${listaExibida.length})` : `Foco de Revisão (${listaExibida.length} questões)`}</h3>
     ${detalhes}`;
 }
 
