@@ -103,26 +103,6 @@
           "minhaAnotacao": ""
         },
         {
-          "id": "id-mwcuwseb-csxzk8",
-          "materia": "Língua Portuguesa",
-          "assunto": "Formação de palavras (prefixos e sufixos)",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Muitas palavras em língua portuguesa são formadas com o sufixo -ada, que possui significados diferentes. Assinale a opção em que todas as palavras mostram esse sufixo com o mesmo valor.",
-          "alternativas": {
-            "A": "Garotada / peneirada.",
-            "B": "Laranjada / cadeirada.",
-            "C": "Peixada / estudantada.",
-            "D": "Vassourada / sujeirada.",
-            "E": "Caminhada / caçada."
-          },
-          "gabarito": "E",
-          "comentario": "Em 'caminhada' e 'caçada', o sufixo '-ada' atua como nominalizador de ação (o ato/resultado de caminhar ou caçar). As outras alternativas misturam valores como coletivo, golpe físico ou preparação culinária.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": ""
-        },
-        {
           "id": "id-mwcuwseb-72tl1w",
           "materia": "Língua Portuguesa",
           "assunto": "Interpretação de texto",
@@ -563,26 +543,6 @@
           "minhaAnotacao": ""
         },
         {
-          "id": "id-mwcv26hx-26544q",
-          "materia": "Matemática",
-          "assunto": "Potenciação, radiciação e expressões numéricas",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Qual é o valor numérico da expressão (2^5 × 8^(-1)) / (√81 - ³√27)?",
-          "alternativas": {
-            "A": "1/3",
-            "B": "2/3",
-            "C": "3/2",
-            "D": "2",
-            "E": "4/3"
-          },
-          "gabarito": "B",
-          "comentario": "No numerador: 2^5 × (2³)^(-1) = 2^5 × 2^(-3) = 2² = 4. No denominador: √81 - ³√27 = 9 - 3 = 6. Portanto, a fração resulta em 4/6 = 2/3.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": ""
-        },
-        {
           "id": "id-mwcv26hx-1km1vo",
           "materia": "Matemática",
           "assunto": "Frações",
@@ -683,26 +643,6 @@
           "minhaAnotacao": ""
         },
         {
-          "id": "id-mwcv26hx-77y3nx",
-          "materia": "Matemática",
-          "assunto": "Geometria plana (perímetro, área e Pitágoras)",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Um terreno retangular possui uma diagonal que mede 50 metros e um de seus lados mede 30 metros. O perímetro desse terreno, em metros, é igual a:",
-          "alternativas": {
-            "A": "70 m",
-            "B": "120 m",
-            "C": "140 m",
-            "D": "160 m",
-            "E": "1.200 m"
-          },
-          "gabarito": "C",
-          "comentario": "Pelo Teorema de Pitágoras: 50² = 30² + b² ⇒ 2500 = 900 + b² ⇒ b² = 1600 ⇒ b = 40 m. O perímetro é a soma dos lados: 2 × (30 + 40) = 140 m.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": ""
-        },
-        {
           "id": "id-mwcv26hx-1avvdn",
           "materia": "Matemática",
           "assunto": "Geometria plana (perímetro, área e Pitágoras)",
@@ -718,46 +658,6 @@
           },
           "gabarito": "A",
           "comentario": "Área do círculo = π × r² = 3,14 × 10² = 314 m². Área do canteiro quadrado = L² = 6² = 36 m². Área externa ao canteiro = 314 - 36 = 278 m².",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": ""
-        },
-        {
-          "id": "id-mwcv26hx-f8reda",
-          "materia": "Matemática",
-          "assunto": "Média aritmética e ponderada",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Na seleção para um cargo técnico, o processo seletivo é composto por três provas com pesos distintos: Português (peso 2), Matemática (peso 3) e Conhecimentos Específicos (peso 5). Se um candidato tirou nota 7,0 em Português, 8,0 em Matemática e 6,0 em Conhecimentos Específicos, qual foi a sua média final ponderada?",
-          "alternativas": {
-            "A": "6,5",
-            "B": "6,8",
-            "C": "7,0",
-            "D": "7,2",
-            "E": "7,5"
-          },
-          "gabarito": "B",
-          "comentario": "Soma dos pesos: 2 + 3 + 5 = 10. Média ponderada = [(7,0 × 2) + (8,0 × 3) + (6,0 × 5)] / 10 = (14 + 24 + 30) / 10 = 68 / 10 = 6,8.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": ""
-        },
-        {
-          "id": "id-mwcv26hx-mnx4q2",
-          "materia": "Matemática",
-          "assunto": "Mediana e moda",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Considere o conjunto de dados referente ao número de atendimentos diários em um guichê durante 9 dias úteis: {12, 18, 15, 12, 21, 14, 18, 12, 16}. A diferença entre a mediana e a moda desse conjunto de dados é igual a:",
-          "alternativas": {
-            "A": "0",
-            "B": "2",
-            "C": "3",
-            "D": "4",
-            "E": "6"
-          },
-          "gabarito": "C",
-          "comentario": "Ordenando o ROL: 12, 12, 12, 14, 15, 16, 18, 18, 21. A Moda é 12 (valor mais frequente). A Mediana é o 5º elemento (termo central) = 15. A diferença entre a mediana e a moda é 15 - 12 = 3.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": ""
@@ -843,26 +743,6 @@
           "minhaAnotacao": ""
         },
         {
-          "id": "id-mwcv7ou0-2ln7pj",
-          "materia": "Matemática",
-          "assunto": "Potenciação, radiciação e expressões numéricas",
-          "banca": "",
-          "ano": "",
-          "enunciado": "O valor da expressão (2 × 4 × 6 × 8 × 10 × 12 × 14) / (2 + 4 + 6 + 8 + 10 + 12 + 14) é:",
-          "alternativas": {
-            "A": "1",
-            "B": "1/7",
-            "C": "11520",
-            "D": "12800",
-            "E": "25616"
-          },
-          "gabarito": "C",
-          "comentario": "Numerador: 2^7 × (1 × 2 × 3 × 4 × 5 × 6 × 7) = 128 × 5040 = 645.120. Denominador (soma da PA): 7 × (2 + 14) / 2 = 56. Divisão: 645.120 / 56 = 11.520.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": ""
-        },
-        {
           "id": "id-mwcv7ou0-g4if8d",
           "materia": "Matemática",
           "assunto": "Unidades de medida e conversões",
@@ -923,26 +803,6 @@
           "minhaAnotacao": ""
         },
         {
-          "id": "id-mwcv7ou0-0ffief",
-          "materia": "Matemática",
-          "assunto": "Geometria plana (perímetro, área e Pitágoras)",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Um terreno retangular possui um dos catetos medindo 15 metros e a hipotenusa medindo 25 metros. Deseja-se cercar todo o perímetro desse terreno com 4 voltas completas de arame farpado. A metragem total de arame necessária é de:",
-          "alternativas": {
-            "A": "180 m",
-            "B": "200 m",
-            "C": "220 m",
-            "D": "240 m",
-            "E": "300 m"
-          },
-          "gabarito": "D",
-          "comentario": "Pelo Teorema de Pitágoras, o outro lado mede b = √(25² - 15²) = √(625 - 225) = √400 = 20 m. O perímetro é 15 + 20 + 25 = 60 m. Para 4 voltas de arame: 60 × 4 = 240 metros.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": ""
-        },
-        {
           "id": "id-mwcv7ou0-b65qia",
           "materia": "Matemática",
           "assunto": "Equações e sistemas do 1º grau",
@@ -963,26 +823,6 @@
           "minhaAnotacao": ""
         },
         {
-          "id": "id-mwcv7ou0-kjndd8",
-          "materia": "Matemática",
-          "assunto": "Média aritmética e ponderada",
-          "banca": "",
-          "ano": "",
-          "enunciado": "As notas de um estudante nas quatro avaliações de uma disciplina foram 6,0; 7,5; 8,0 e 8,5, com pesos 1, 2, 3 e 4, respectivamente. A média ponderada obtida por esse estudante foi:",
-          "alternativas": {
-            "A": "7,5",
-            "B": "7,7",
-            "C": "7,8",
-            "D": "7,9",
-            "E": "8,0"
-          },
-          "gabarito": "D",
-          "comentario": "Soma dos pesos = 1 + 2 + 3 + 4 = 10. Média Ponderada = [(6,0 × 1) + (7,5 × 2) + (8,0 × 3) + (8,5 × 4)] / 10 = (6 + 15 + 24 + 34) / 10 = 79 / 10 = 7,9.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": ""
-        },
-        {
           "id": "id-mwi197v4-nzhne6",
           "materia": "Matemática",
           "assunto": "MMC e MDC",
@@ -998,27 +838,6 @@
           },
           "gabarito": "B",
           "comentario": "A quantidade máxima de documentos por caixa corresponde ao Máximo Divisor Comum (MDC) entre 180 e 252. Fatorando: 180 = 2² × 3² × 5 e 252 = 2² × 3² × 7. Assim, MDC(180, 252) = 2² × 3² = 36 documentos por caixa. O total de caixas será (180 / 36) + (252 / 36) = 5 + 7 = 12 caixas.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:12:25.744Z"
-        },
-        {
-          "id": "id-mwi197v4-2e80e9",
-          "materia": "Matemática",
-          "assunto": "Potenciação, radiciação e expressões numéricas",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Qual é o valor da expressão numérica [(0,5)^(-2) + √(144 / 9) - (-2)³] / 2²?",
-          "alternativas": {
-            "A": "0",
-            "B": "2",
-            "C": "4",
-            "D": "6",
-            "E": "8"
-          },
-          "gabarito": "C",
-          "comentario": "Calculando cada termo do numerador: (0,5)^(-2) = (1/2)^(-2) = 2² = 4; √(144 / 9) = 12 / 3 = 4; -(-2)³ = -(-8) = +8. Somando o numerador: 4 + 4 + 8 = 16. Dividindo pelo denominador 2² = 4, obtém-se 16 / 4 = 4.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -1151,27 +970,6 @@
           "criadoEm": "2026-11-15T16:12:25.744Z"
         },
         {
-          "id": "id-mwi197v4-w8bk2w",
-          "materia": "Matemática",
-          "assunto": "Geometria plana (perímetro, área e Pitágoras)",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Um trapézio retângulo possui base maior medindo 20 cm, base menor medindo 12 cm e lado oblíquo (não perpendicular às bases) medindo 10 cm. Qual é a área desse trapézio, em cm²?",
-          "alternativas": {
-            "A": "60",
-            "B": "80",
-            "C": "96",
-            "D": "120",
-            "E": "160"
-          },
-          "gabarito": "C",
-          "comentario": "A diferença entre as bases forma a base de um triângulo retângulo: 20 - 12 = 8 cm. Com hipotenusa de 10 cm, aplica-se Pitágoras para achar a altura h: h = √(10² - 8²) = √(100 - 64) = 6 cm. A área do trapézio é [(20 + 12) × 6] / 2 = (32 × 6) / 2 = 96 cm².",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:12:25.744Z"
-        },
-        {
           "id": "id-mwi197v4-5nov6e",
           "materia": "Matemática",
           "assunto": "Geometria plana (perímetro, área e Pitágoras)",
@@ -1187,48 +985,6 @@
           },
           "gabarito": "D",
           "comentario": "Pelo comprimento da circunferência C = 2 × π × r: 314 = 2 × 3,14 × r => 314 = 6,28r => r = 50 m. A área do círculo interno é A = π × r² = 3,14 × 50² = 3,14 × 2.500 = 7.850 m².",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:12:25.744Z"
-        },
-        {
-          "id": "id-mwi197v4-akck5m",
-          "materia": "Matemática",
-          "assunto": "Média aritmética e ponderada",
-          "banca": "",
-          "ano": "",
-          "enunciado": "A média aritmética das idades de um grupo de 5 amigos é 24 anos. Quando um sexto amigo entra no grupo, a média das idades passa a ser de 25 anos. Qual é a idade desse sexto amigo?",
-          "alternativas": {
-            "A": "25 anos",
-            "B": "26 anos",
-            "C": "28 anos",
-            "D": "30 anos",
-            "E": "31 anos"
-          },
-          "gabarito": "D",
-          "comentario": "A soma inicial das idades dos 5 amigos é 5 × 24 = 120 anos. Com o sexto integrante, a soma das 6 idades passa a ser 6 × 25 = 150 anos. A diferença corresponde à idade do novo membro: 150 - 120 = 30 anos.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:12:25.744Z"
-        },
-        {
-          "id": "id-mwi197v4-y78gi0",
-          "materia": "Matemática",
-          "assunto": "Mediana e moda",
-          "banca": "",
-          "ano": "",
-          "enunciado": "O levantamento do número de chamados técnicos atendidos por uma equipe ao longo de 10 dias úteis registrou os seguintes valores: 14, 19, 12, 17, 21, 15, 19, 13, 18 e 16. Qual é a mediana dessa distribuição?",
-          "alternativas": {
-            "A": "16,0",
-            "B": "16,5",
-            "C": "17,0",
-            "D": "18,0",
-            "E": "19,0"
-          },
-          "gabarito": "B",
-          "comentario": "Ordenando os 10 dados em rol crescente: 12, 13, 14, 15, 16, 17, 18, 19, 19, 21. Como há um número par de elementos (10), a mediana é a média aritmética dos dois termos centrais (5º e 6º valores): (16 + 17) / 2 = 16,5.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -1334,27 +1090,6 @@
           },
           "gabarito": "E",
           "comentario": "Na alternativa E, todas são paroxítonas terminadas em -r, -x ou -ons, devendo ser acentuadas ('fêmur', 'látex', 'tórax', 'íons'). Nas demais alternativas, nenhuma palavra recebe acento (exceto 'hífen', 'pólen' e 'abdômen' em B, mas 'item' não é acentuada).",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:14:32.610Z"
-        },
-        {
-          "id": "id-mwi1bxr6-j2oerw",
-          "materia": "Língua Portuguesa",
-          "assunto": "Formação de palavras (prefixos e sufixos)",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Em língua portuguesa, o prefixo “in-” (ou “im-”, “i-”) pode indicar tanto negação quanto movimento para dentro. Assinale a alternativa em que as duas palavras apresentam esse prefixo com valor de NEGAÇÃO.",
-          "alternativas": {
-            "A": "imigrar / incapaz",
-            "B": "ingerir / infeliz",
-            "C": "ilegível / imperfeito",
-            "D": "injetar / imortal",
-            "E": "importar / inativo"
-          },
-          "gabarito": "C",
-          "comentario": "Em 'ilegível' (não legível) e 'imperfeito' (não perfeito), os prefixos 'i-' e 'im-' exprimem negação. Já 'imigrar', 'ingerir', 'injetar' e 'importar' indicam movimento para dentro.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -1571,90 +1306,6 @@
           "criadoEm": "2026-11-15T16:28:35.719Z"
         },
         {
-          "id": "id-mwi1u0av-27s7sq",
-          "materia": "Conhecimentos Técnicos - IBGE",
-          "assunto": "Coordenadas geográficas",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Ao coletar as coordenadas geográficas de um domicílio no DMC, o recenseador percebe que a margem de erro do GPS está muito elevada porque está dentro de uma garagem coberta. Qual procedimento técnico garante maior precisão no georreferenciamento?",
-          "alternativas": {
-            "A": "Confirmar imediatamente a coordenada capturada no sistema mesmo com erro superior a 200 metros, anotando a ocorrência.",
-            "B": "Deslocar-se até a entrada externa a céu aberto, aguardar a estabilização do satélite e capturar o ponto.",
-            "C": "Desligar o receptor GPS integrado do DMC e digitar manualmente coordenadas aproximadas consultadas no mapa impresso.",
-            "D": "Reiniciar o aplicativo de coleta dentro da própria garagem para forçar a recalibração automática dos sensores internos.",
-            "E": "Capturar o ponto de georreferenciamento a partir da esquina do bairro vizinho onde o sinal da operadora estiver forte."
-          },
-          "gabarito": "B",
-          "comentario": "Coberturas metálicas ou de concreto bloqueiam sinais de satélite. Para obter precisão adequada no GPS do DMC, deve-se posicionar o aparelho em local aberto próximo à entrada do domicílio e aguardar a estabilização do sinal.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:28:35.719Z"
-        },
-        {
-          "id": "id-mwi1u0av-s0vr2g",
-          "materia": "Conhecimentos Técnicos - IBGE",
-          "assunto": "Estrutura censitária e funções",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Na estrutura hierárquica e operacional local de uma operação censitária do IBGE no município, a quem o Recenseador está diretamente subordinado para orientações técnicas e acompanhamento de campo?",
-          "alternativas": {
-            "A": "Diretamente ao Presidente da República.",
-            "B": "Ao Agente Censitário Supervisor (ACS).",
-            "C": "Ao Prefeito Municipal.",
-            "D": "Ao Juiz Eleitoral da Comarca.",
-            "E": "Ao Diretor de Pesquisas na sede nacional no Rio de Janeiro."
-          },
-          "gabarito": "B",
-          "comentario": "Na cadeia operacional de campo, o Recenseador reporta-se diretamente ao Agente Censitário Supervisor (ACS), que por sua vez responde ao Agente Censitário Municipal (ACM).",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:28:35.719Z"
-        },
-        {
-          "id": "id-mwi1wcc8-7gjhju",
-          "materia": "Conhecimentos Técnicos - IBGE",
-          "assunto": "Coordenadas geográficas",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Em relação à captura do ponto de georreferenciamento do domicílio no DMC por meio do GPS integrado, onde deve ser realizada a leitura preferencialmente?",
-          "alternativas": {
-            "A": "No centro geométrico da sala de estar no interior do imóvel residencial.",
-            "B": "No portão de entrada principal ou na linha de acesso ao imóvel visitado.",
-            "C": "Na esquina mais próxima da face de quadra onde se localiza o logradouro.",
-            "D": "No ponto mais elevado do terreno ou próximo à cobertura da residência.",
-            "E": "Na sede da agência censitária municipal ao término da jornada de campo."
-          },
-          "gabarito": "B",
-          "comentario": "A coordenada geográfica deve ser confirmada e capturada na entrada principal (portão, acesso) da edificação ou domicílio visitado.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:30:24.632Z"
-        },
-        {
-          "id": "id-mwi1wcc8-tqetbx",
-          "materia": "Conhecimentos Técnicos - IBGE",
-          "assunto": "Instrumentos de trabalho",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Durante o percurso, o recenseador identifica que uma casa antiga registrada na lista prévia do DMC foi totalmente demolida e deu lugar a um terreno baldio. Qual marcação deve ser feita no DMC?",
-          "alternativas": {
-            "A": "Solicitar a exclusão imediata do setor censitário por alteração de uso do solo.",
-            "B": "Atualizar a situação da edificação informando que o imóvel é demolido/inexistente.",
-            "C": "Manter o endereço na lista e classificar o terreno como domicílio particular vago.",
-            "D": "Desconsiderar a mudança no terreno e registrar a entrevista como morador ausente.",
-            "E": "Alterar a classificação da edificação para domicílio coletivo em desativação."
-          },
-          "gabarito": "B",
-          "comentario": "Imóveis demolidos ou que deixaram de existir física ou funcionalmente devem ter suas situações atualizadas e confirmadas como demolidos/inexistentes no cadastro do DMC.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:30:24.632Z"
-        },
-        {
           "id": "id-mwi1wcc8-w4amdf",
           "materia": "Conhecimentos Técnicos - IBGE",
           "assunto": "Estrutura censitária e funções",
@@ -1674,69 +1325,6 @@
           "acertos": 0,
           "minhaAnotacao": "",
           "criadoEm": "2026-11-15T16:30:24.632Z"
-        },
-        {
-          "id": "id-mwi1wcc8-sgc6os",
-          "materia": "Conhecimentos Técnicos - IBGE",
-          "assunto": "Estabelecimento agropecuário",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Por que o estabelecimento de uma 'Data de Referência' é crucial para a realização do Censo Demográfico?",
-          "alternativas": {
-            "A": "Para estabelecer o cronograma exato em que os salários e indenizações dos recenseadores serão creditados em conta.",
-            "B": "Para fixar um instante único e obter um retrato simultâneo e comparável da população e das moradias do país.",
-            "C": "Para determinar o prazo limite de cobertura da garantia técnica dos dispositivos móveis de coleta utilizados.",
-            "D": "Para alinhar a coleta censitária à data oficial de emancipação político-administrativa do município pesquisado.",
-            "E": "Para fazer coincidir obrigatoriamente o início do trabalho de campo com um feriado nacional de grande circulação."
-          },
-          "gabarito": "B",
-          "comentario": "A Data de Referência (ex: meia-noite de determinado dia) serve como instante fotográfico congelado no tempo, garantindo que todas as contagens de nascimentos, óbitos, presenças e ausências reflitam aquele exato momento.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:30:24.632Z"
-        },
-        {
-          "id": "id-mwi1wcc8-w2xsn1",
-          "materia": "Conhecimentos Técnicos - IBGE",
-          "assunto": "Instrumentos de trabalho",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Se durante o trabalho de campo um recenseador constatar que a lista de moradias do DMC aponta para um endereço inexistente que foi cadastrado por engano no passado, a conduta correta é:",
-          "alternativas": {
-            "A": "Preencher o formulário com dados estimados de um morador fictício para não deixar pendências abertas.",
-            "B": "Marcar a situação do endereço como 'Inexistente' e justificar a alteração no DMC para o supervisor.",
-            "C": "Desinstalar o aplicativo de coleta no DMC e restaurar o sistema para a configuração original de fábrica.",
-            "D": "Duplicar o cadastro da residência vizinha no aplicativo para compensar a falta do imóvel listado.",
-            "E": "Manter o setor censitário em aberto por tempo indeterminado até que a prefeitura atualize a base."
-          },
-          "gabarito": "B",
-          "comentario": "Registros de endereços no DMC que comprovadamente não existem no terreno devem ser atualizados e confirmados com a situação de 'Inexistente', registrando a justificativa no sistema.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:30:24.632Z"
-        },
-        {
-          "id": "id-mwi1xuvi-akz8xk",
-          "materia": "Conhecimentos Técnicos - IBGE",
-          "assunto": "Divisão político-administrativa e setor censitário",
-          "banca": "",
-          "ano": "",
-          "enunciado": "O setor censitário é a unidade territorial de coleta de dados do IBGE. Em relação às características e delimitação do setor censitário, assinale a alternativa correta.",
-          "alternativas": {
-            "A": "É uma unidade de divisão político-administrativa dotada de autonomia financeira própria e poder legislativo municipal.",
-            "B": "É uma área contínua, em um único município, com dimensão e domicílios adequados à coleta por um só recenseador.",
-            "C": "Pode abranger territórios contínuos de dois ou mais municípios, desde que integrados à mesma região metropolitana.",
-            "D": "É uma divisão geográfica instituída exclusivamente para subsidiar o cálculo do Imposto Predial e Territorial Urbano.",
-            "E": "Pode ter seu perímetro alterado livremente pelo recenseador em campo sempre que houver aumento de edificações."
-          },
-          "gabarito": "B",
-          "comentario": "O setor censitário é a unidade territorial de trabalho do IBGE, delimitada continuamente dentro de um único município (e distrito), com dimensões operacionais adequadas para a cobertura por um recenseador no prazo estabelecido.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:31:35.310Z"
         },
         {
           "id": "id-mwi1xuvi-5e36fr",
@@ -1802,48 +1390,6 @@
           "criadoEm": "2026-11-15T16:31:35.310Z"
         },
         {
-          "id": "id-mwi1xuvi-9r0p1e",
-          "materia": "Conhecimentos Técnicos - IBGE",
-          "assunto": "Navegação em campo",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Se durante o trabalho de campo surgirem dúvidas sobre se determinado domicílio pertence ao setor censitário sob responsabilidade do recenseador ou ao setor vizinho, a conduta correta é:",
-          "alternativas": {
-            "A": "Entrevistar os moradores imediatamente e orientar o recenseador do setor vizinho a excluir o registro.",
-            "B": "Deixar de visitar o domicílio duvidoso para eliminar qualquer possibilidade de dupla contagem no setor.",
-            "C": "Consultar o mapa digital no DMC e, persistindo a dúvida, comunicar imediatamente ao supervisor (ACS).",
-            "D": "Dividir os moradores entrevistados proporcionalmente entre os dois setores censitários limítrofes.",
-            "E": "Definir por acordo informal ou sorteio com o colega do setor vizinho quem realizará a coleta local."
-          },
-          "gabarito": "C",
-          "comentario": "Casos de incerteza em limites territoriais de setores devem ser conferidos pelo mapa digital no DMC e encaminhados ao Agente Censitário Supervisor (ACS), responsável por resolver conflitos de divisas operacionais.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:31:35.310Z"
-        },
-        {
-          "id": "id-mwi1xuvi-44rin9",
-          "materia": "Conhecimentos Técnicos - IBGE",
-          "assunto": "Povos e Comunidades Tradicionais",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Na realização do trabalho censitário em terras indígenas, comunidades quilombolas ou aglomerados subnormais, o comportamento ético do recenseador exige:",
-          "alternativas": {
-            "A": "Exigir que a rotina da comunidade se adapte integralmente à disponibilidade de horário do recenseador.",
-            "B": "Respeitar a diversidade cultural e os costumes locais, mantendo diálogo com moradores e lideranças.",
-            "C": "Acelerar a condução das entrevistas e desconsiderar protocolos ou rituais de convivência da localidade.",
-            "D": "Suprimir perguntas do questionário oficial que julgar sensíveis ou pouco relevantes para aquele grupo.",
-            "E": "Solicitar contribuição financeira dos moradores para cobrir custos de deslocamento em áreas remotas."
-          },
-          "gabarito": "B",
-          "comentario": "O código de conduta e as normas do IBGE impõem o respeito à diversidade étnica e cultural da população, devendo o agente respeitar os costumes, hábitos e lideranças locais.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:31:35.310Z"
-        },
-        {
           "id": "id-mwi1xuvi-f1qvab",
           "materia": "Conhecimentos Técnicos - IBGE",
           "assunto": "Instrumentos de trabalho",
@@ -1865,27 +1411,6 @@
           "criadoEm": "2026-11-15T16:31:35.310Z"
         },
         {
-          "id": "id-mwi1xuvi-5cg7jc",
-          "materia": "Conhecimentos Técnicos - IBGE",
-          "assunto": "Instrumentos de trabalho",
-          "banca": "",
-          "ano": "",
-          "enunciado": "O aplicativo de navegação por mapas digitais instalado no DMC permite ao recenseador:",
-          "alternativas": {
-            "A": "Visualizar os limites do setor censitário, as faces de quadra e os pontos georreferenciados.",
-            "B": "Modificar oficialmente a divisão político-administrativa entre distritos e municípios brasileiros.",
-            "C": "Alterar a denominação oficial das vias públicas diretamente na base cadastral dos Correios.",
-            "D": "Conectar-se automaticamente a redes sem fio privadas da vizinhança sem autorização prévia.",
-            "E": "Acompanhar em tempo real o deslocamento diário dos recenseadores lotados em outros estados."
-          },
-          "gabarito": "A",
-          "comentario": "Os mapas digitais no DMC fornecem a representação gráfica do setor censitário, auxiliando na orientação espacial do recenseador para cobrir perfeitamente seu setor sem omissões ou invasões.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:31:35.310Z"
-        },
-        {
           "id": "id-mwi1xuvi-ruwlad",
           "materia": "Conhecimentos Técnicos - IBGE",
           "assunto": "Coordenadas geográficas",
@@ -1901,27 +1426,6 @@
           },
           "gabarito": "B",
           "comentario": "Georreferenciar no DMC significa capturar o ponto exato da estrutura/domicílio no espaço geográfico, registrando suas coordenadas de latitude e longitude via GPS.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:31:35.310Z"
-        },
-        {
-          "id": "id-mwi1xuvi-jvvits",
-          "materia": "Conhecimentos Técnicos - IBGE",
-          "assunto": "Instrumentos de trabalho",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Caso o recenseador encontre um domicílio novo construído recentemente que não consta na lista prévia de endereços carregada no DMC, a conduta correta é:",
-          "alternativas": {
-            "A": "Deixar de coletar os dados do imóvel novo por ele não figurar na lista prévia original.",
-            "B": "Excluir um endereço antigo já cadastrado na lista para substituí-lo pelo domicílio recém-construído.",
-            "C": "Realizar a inclusão do endereço no DMC na posição correta do percurso e aplicar a entrevista.",
-            "D": "Orientar o morador a realizar o autocadastramento do endereço em uma agência bancária local.",
-            "E": "Encerrar imediatamente a coleta do setor e devolver o equipamento ao posto para atualização."
-          },
-          "gabarito": "C",
-          "comentario": "A atualização da lista de endereços é contínua durante a coleta. Endereços novos identificados no campo devem ser adicionados (incluídos) na lista do DMC na respectiva face de quadra.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -1991,27 +1495,6 @@
           "criadoEm": "2026-11-15T16:33:04.720Z"
         },
         {
-          "id": "id-mwi1zrv4-r6hoap",
-          "materia": "Conhecimentos Técnicos - IBGE",
-          "assunto": "Estabelecimento agropecuário",
-          "banca": "",
-          "ano": "",
-          "enunciado": "No Censo Agropecuário, a 'condição legal do produtor em relação às terras' distingue o Arrendatário do Parceiro. Qual é a diferença técnica entre essas duas categorias?",
-          "alternativas": {
-            "A": "O arrendatário explora terras públicas sem autorização formal; o parceiro possui escritura definitiva registrada em cartório.",
-            "B": "O arrendatário dedica-se exclusivamente às atividades de pecuária extensiva; o parceiro atua apenas em lavouras temporárias.",
-            "C": "O arrendatário paga quantia fixa (dinheiro ou produtos) pela terra; o parceiro divide a produção com o proprietário.",
-            "D": "O arrendatário ocupa a terra gratuitamente por empréstimo familiar; o parceiro assume o pagamento do imposto territorial rural.",
-            "E": "Não existe diferença operacional no questionário, pois ambos os produtores são classificados sob o código de proprietário."
-          },
-          "gabarito": "C",
-          "comentario": "No arrendamento, o produtor paga um valor fixo pré-estabelecido pelo aluguel da terra, assumindo integralmente o risco do negócio. Na parceria, o produtor e o proprietário partilham a produção obtida e os riscos conforme percentual combinado.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:33:04.720Z"
-        },
-        {
           "id": "id-mwi1zrv4-o0qhwc",
           "materia": "Conhecimentos Técnicos - IBGE",
           "assunto": "Produtores sem área",
@@ -2048,27 +1531,6 @@
           },
           "gabarito": "D",
           "comentario": "Lavouras permanentes são plantações que duram muito tempo. Depois de plantadas, elas produzem por vários anos seguidos sem precisar plantar de novo a cada colheita (como café, cacau, laranja e seringueira).",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:33:04.720Z"
-        },
-        {
-          "id": "id-mwi1zrv4-edqsv6",
-          "materia": "Conhecimentos Técnicos - IBGE",
-          "assunto": "Estabelecimento agropecuário",
-          "banca": "",
-          "ano": "",
-          "enunciado": "No Censo Agropecuário, há uma distinção fundamental entre 'Data de Referência' e 'Ano Agrícola (Período de Referência)'. Assinale a alternativa que apresenta corretamente o que é investigado em cada marco temporal.",
-          "alternativas": {
-            "A": "Na Data de Referência investiga-se o total de grãos colhidos no período anual; no Ano Agrícola registra-se o saldo financeiro existente no dia da entrevista.",
-            "B": "Ambos os marcos temporais abrangem exclusivamente o mês de janeiro do ano de coleta, diferindo apenas quanto ao porte econômico do estabelecimento.",
-            "C": "Na Data de Referência levantam-se as despesas mensais com energia e insumos; no Ano Agrícola confirmam-se os documentos pessoais e o CPF do produtor.",
-            "D": "O Ano Agrícola restringe-se às propriedades rurais com área superior a 500 hectares; a Data de Referência aplica-se unicamente aos pequenos sítios familiares.",
-            "E": "Na Data de Referência captam-se estoques do dia (rebanhos, máquinas e área); no Ano Agrícola, fluxos de 12 meses (produção, receitas e despesas)."
-          },
-          "gabarito": "E",
-          "comentario": "Variáveis de estoque (número de cabeças de gado, tratores existentes, área total) são fotografadas na Data de Referência. Variáveis de fluxo (toneladas colhidas, leite produzido, vendas e custos) referem-se ao período de 12 meses do Ano Agrícola.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -2153,27 +1615,6 @@
           },
           "gabarito": "A",
           "comentario": "Os mapas rurais do DMC destacam feições geográficas permanentes (hidrografia, estradas vicinais, ferrovias, pontes e relevo) que materializam no terreno os limites traçados para o setor.",
-          "tentativas": 0,
-          "acertos": 0,
-          "minhaAnotacao": "",
-          "criadoEm": "2026-11-15T16:33:04.720Z"
-        },
-        {
-          "id": "id-mwi1zrv4-ez2tb7",
-          "materia": "Conhecimentos Técnicos - IBGE",
-          "assunto": "Instrumentos de trabalho",
-          "banca": "",
-          "ano": "",
-          "enunciado": "Ao percorrer o setor censitário, o recenseador constata a existência de uma rua recém-aberta em um loteamento novo que ainda não aparece desenhada na camada vetorial do mapa digital do DMC. Qual procedimento deve ser executado?",
-          "alternativas": {
-            "A": "Desconsiderar todos os domicílios da rua recém-aberta por não constarem no traçado vetorial original do mapa.",
-            "B": "Aguardar a realização do próximo Censo Decenal para que a nova via seja incorporada à base cartográfica oficial.",
-            "C": "Cadastrar os domicílios da rua nova dentro da face de quadra mais próxima pertencente ao bairro ou setor vizinho.",
-            "D": "Desativar o módulo de mapas digitais no DMC e conduzir o registro dos novos endereços apenas em formulário de papel.",
-            "E": "Incluir o logradouro e os endereços no DMC, capturar as coordenadas de cada unidade e comunicar o fato ao ACS."
-          },
-          "gabarito": "E",
-          "comentario": "A base territorial é atualizada em campo. Logradouros novos dentro dos limites do setor devem ser cadastrados no DMC com georreferenciamento preciso de suas unidades e reportados à supervisão.",
           "tentativas": 0,
           "acertos": 0,
           "minhaAnotacao": "",
@@ -4971,7 +4412,34 @@
         "id-mwi1bxr6-jwx0y9",
         "id-mwi1u0av-1nah6f",
         "id-mwi1wcc8-hyg6ae",
-        "id-mwi1zrv4-1ta5k2"
+        "id-mwi1zrv4-1ta5k2",
+        "id-mwi1wcc8-sgc6os",
+        "id-mwi1u0av-s0vr2g",
+        "id-mwi1wcc8-tqetbx",
+        "id-mwi1wcc8-w2xsn1",
+        "id-mwi1xuvi-jvvits",
+        "id-mwi1zrv4-ez2tb7",
+        "id-mwi1u0av-27s7sq",
+        "id-mwi1wcc8-7gjhju",
+        "id-mwi1xuvi-akz8xk",
+        "id-mwi1xuvi-9r0p1e",
+        "id-mwi1xuvi-44rin9",
+        "id-mwi1xuvi-5cg7jc",
+        "id-mwi1zrv4-r6hoap",
+        "id-mwi1zrv4-edqsv6",
+        "id-mwcv26hx-f8reda",
+        "id-mwcv26hx-mnx4q2",
+        "id-mwcv7ou0-kjndd8",
+        "id-mwi197v4-akck5m",
+        "id-mwi197v4-y78gi0",
+        "id-mwcv26hx-77y3nx",
+        "id-mwcv7ou0-0ffief",
+        "id-mwi197v4-w8bk2w",
+        "id-mwcv26hx-26544q",
+        "id-mwcv7ou0-2ln7pj",
+        "id-mwi197v4-2e80e9",
+        "id-mwcuwseb-csxzk8",
+        "id-mwi1bxr6-j2oerw"
       ]
     }
   },

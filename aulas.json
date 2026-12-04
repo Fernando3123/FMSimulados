@@ -10,17 +10,6 @@
       ],
       "dica": "**MMC** = encontro no futuro ('quando vão coincidir de novo?'). **MDC** = dividir no maior tamanho igual possível ('máximo sem sobrar nada')."
     },
-    "Potenciação, radiciação e expressões numéricas": {
-      "conceito": "**Potenciação** é uma multiplicação repetida do mesmo número. Por exemplo, 2³ significa multiplicar o 2 por ele mesmo 3 vezes (2 × 2 × 2 = 8). Dois casos especiais caem muito: todo número (diferente de zero) elevado a 0 vale **1**, e quando o expoente é **negativo**, você inverte a fração (por exemplo, 2^(-1) = 1/2).\n\n**Radiciação** é o caminho contrário da potência. A raiz quadrada (√) pergunta qual número multiplicado por ele mesmo dá aquele valor (√25 = 5, pois 5 × 5 = 25). Já a raiz cúbica (³√) busca o número multiplicado 3 vezes.\n\nNas **expressões numéricas**, você precisa respeitar a fila de prioridades: primeiro resolva o que está dentro de parênteses ( ), colchetes [ ] e chaves { }. Quanto às contas, faça primeiro **potências e raízes**, depois **multiplicações e divisões**, e por último **somas e subtrações**.",
-      "exemplo": "Calcule o valor de: (4² + √25 - 3²) / (5 - 2⁰)\n\n**Passo 1:** Resolva as potências e raízes primeiro:\n4² = 16\n√25 = 5\n3² = 9\n2⁰ = 1\n**Passo 2:** Substitua os resultados na expressão:\n(16 + 5 - 9) / (5 - 1)\n**Passo 3:** Faça as somas e subtrações dentro de cada parêntese:\nEm cima: 16 + 5 - 9 = 12\nEm baixo: 5 - 1 = 4\n**Passo 4:** Divida o resultado de cima pelo de baixo:\n12 / 4 = **3**.",
-      "errosComuns": [
-        "Multiplicar a base pelo expoente (fazer 2³ = 6 em vez de 2 × 2 × 2 = 8).",
-        "Errar o sinal com expoente negativo: ele inverte a fração, não deixa o resultado negativo.",
-        "Fazer soma ou subtração antes da multiplicação, divisão ou potência.",
-        "Esquecer a regra de sinais quando há menos fora do parêntese, como em -(-8) = +8."
-      ],
-      "dica": "Lembre da ordem **PEMDAS**: **P**arênteses, **E**xpoentes/Raízes, **M**ultiplicação/**D**ivisão, **A**dição/**S**ubtração."
-    },
     "Frações": {
       "conceito": "Uma **fração** representa uma ou mais partes de um todo dividido em pedaços iguais. O número de baixo (denominador) diz em quantas partes o inteiro foi cortado, e o de cima (numerador) diz quantas partes você pegou.\n\nPara calcular a fração de um número (como 2/5 de 100), basta **dividir pelo número de baixo e multiplicar pelo de cima** (ou multiplicar primeiro e depois dividir). Em problemas de prova, a palavrinha **'do'** ou **'de'** sempre significa multiplicação.\n\nPara somar ou subtrair frações com números de baixo diferentes, é obrigatório igualar os denominadores usando o MMC antes de somar os números de cima.",
       "exemplo": "João tinha R$ 600,00. Gastou 1/3 no mercado e 1/4 **do restante** na farmácia. Quanto sobrou?\n\n**Passo 1:** Calcule o gasto no mercado:\n1/3 de 600 = 600 ÷ 3 × 1 = R$ 200,00.\n**Passo 2:** Veja quanto restou após o mercado:\n600 - 200 = R$ 400,00.\n**Passo 3:** Calcule o gasto na farmácia (1/4 do restante, que é 400):\n1/4 de 400 = 400 ÷ 4 × 1 = R$ 100,00.\n**Passo 4:** Subtraia para achar o que sobrou no final:\n400 - 100 = **R$ 300,00**.",
@@ -73,25 +62,6 @@
         "Esquecer de multiplicar o perímetro pela quantidade de voltas quando a questão fala em 'cercar com 4 voltas de arame'."
       ],
       "dica": "Triângulo famoso de Pitágoras: **3, 4 e 5** (e seus múltiplos como 6-8-10, 15-20-25, 30-40-50). Se vir dois desses números, você já sabe o terceiro de cabeça!"
-    },
-    "Média aritmética e ponderada": {
-      "conceito": "A **média aritmética simples** é a distribuição justa de valores: você **soma tudo e divide pela quantidade de elementos**. Por exemplo, a média de 6 e 8 é (6 + 8) / 2 = 7.\n\nA **média ponderada** é usada quando cada item tem uma importância diferente, chamada de **peso** (como notas de concurso onde Português tem peso 2 e Matemática tem peso 3). Nesse caso, você **multiplica cada valor pelo seu peso**, soma esses resultados e divide pela **soma dos pesos**.\n\nUma jogada muito comum em prova é dar a média e pedir um valor que falta. Lembre-se: **Soma total = Média × Quantidade**.",
-      "exemplo": "Um candidato tirou nota 6,0 em Português (peso 2) e nota 9,0 em Matemática (peso 3). Qual foi sua média ponderada?\n\n**Passo 1:** Multiplique cada nota pelo seu peso:\nPortuguês: 6,0 × 2 = 12\nMatemática: 9,0 × 3 = 27\n**Passo 2:** Some esses resultados:\n12 + 27 = 39.\n**Passo 3:** Some os pesos:\n2 + 3 = 5.\n**Passo 4:** Divida a soma dos produtos pela soma dos pesos:\n39 / 5 = **7,8**.",
-      "errosComuns": [
-        "Na média ponderada, dividir pela quantidade de provas (2) em vez de dividir pela **soma dos pesos** (5).",
-        "Quando entra uma nova pessoa no grupo, tentar calcular a média das médias sem antes achar a soma total."
-      ],
-      "dica": "Média ponderada = **multiplica pelos pesos, soma tudo e divide pela soma dos pesos**."
-    },
-    "Mediana e moda": {
-      "conceito": "**Moda** e **Mediana** são formas de resumir uma lista de números, assim como a média, mas cada uma olha para um detalhe diferente.\n\n- **Moda:** é o valor que está 'na moda', ou seja, o número que **mais se repete** na lista.\n- **Mediana:** é o valor que fica exatamente **no meio** da lista — mas ATENÇÃO: só vale depois de colocar todos os números em **ordem crescente** (do menor para o maior).\n\nSe a lista tiver uma quantidade **ímpar** de números, a mediana é exatamente o número central. Se tiver uma quantidade **par**, sobram dois números no meio: a mediana será a média aritmética desses dois.",
-      "exemplo": "Considere as notas de 6 alunos: 5, 8, 6, 8, 9, 4. Qual é a moda e qual é a mediana?\n\n**Passo 1:** Coloque os números em ordem crescente:\n4, 5, 6, 8, 8, 9.\n**Passo 2 (Moda):** O número que mais aparece é o **8** (aparece duas vezes).\n**Passo 3 (Mediana):** Como são 6 números (quantidade par), pegue os dois do meio (3º e 4º números): **6 e 8**.\n**Passo 4:** Faça a média entre eles:\n(6 + 8) / 2 = 14 / 2 = **7**.",
-      "errosComuns": [
-        "Pegar o número do meio da lista **sem colocar em ordem crescente** antes (erro número 1 em provas!).",
-        "Quando há quantidade par de elementos, escolher apenas um dos dois valores centrais em vez de fazer a média entre eles.",
-        "Confundir moda (quem mais repete) com o maior número da lista."
-      ],
-      "dica": "**Moda** = o que mais aparece (como roupa na moda). **Mediana** = o do **meio** depois de **ordenar**!"
     },
     "Divisão proporcional": {
       "conceito": "A **divisão diretamente proporcional** serve para repartir um valor (como um prêmio, lucro ou despesa) de forma justa conforme o esforço, tempo ou investimento de cada pessoa: quem contribuiu mais, recebe mais.\n\nO jeito mais fácil de resolver sem decorar fórmulas complicadas é o **método das partes (ou constante k)**:\n1) Some todos os números proporcionais para saber quantas 'fatias' existem ao todo.\n2) Divida o valor total por essa soma para descobrir quanto vale **1 fatia (k)**.\n3) Multiplique o valor de 1 fatia pela quantidade de fatias de quem a questão perguntou.",
@@ -198,15 +168,6 @@
         "Usar hífen quando as vogais são diferentes (escrever 'auto-escola' ou 'infra-estrutura', que perderam o hífen)."
       ],
       "dica": "Regra do hífen nos prefixos: **os iguais se separam** (micro-ondas), **os diferentes se atraem** (autoescola) e **com H sempre tem hífen** (anti-higiênico)."
-    },
-    "Formação de palavras (prefixos e sufixos)": {
-      "conceito": "Muitas palavras nascem a partir de outras quando colamos um pedacinho no começo (**prefixo**) ou no final (**sufixo**). O detalhe que cai em prova é que **o mesmo pedacinho pode ter sentidos diferentes** dependendo da palavra.\n\nPor exemplo, o prefixo **in-/im-/i-** pode significar **negação** (*infeliz* = não feliz) ou **movimento para dentro** (*injetar* = jogar para dentro). Já o sufixo **-ada** pode indicar **golpe** (*martelada*), **alimento** (*goiabada*), **grupo/coletivo** (*criançada*) ou **ação** (*caminhada*).\n\nPara acertar essas questões, não precisa decorar listas gigantes: basta traduzir o significado de cada palavra da alternativa com suas próprias palavras e ver quais duas têm a mesma ideia.",
-      "exemplo": "Em qual par o prefixo 'des-' tem o mesmo sentido de **negação/contrário**: (A) desleal / desfazer ou (B) descer / desleal?\n\n**Passo 1:** Analise cada palavra:\n- *desleal* = que NÃO é leal (negação/contrário).\n- *desfazer* = fazer o contrário de fazer (ação contrária/negação).\n- *descer* = aqui 'des-' nem é prefixo (não existe o verbo 'cer'); é parte da palavra.\n**Passo 2:** Portanto, o par correto é **(A) desleal / desfazer**.",
-      "errosComuns": [
-        "Achar que todo 'in-/im-' significa negação (esquecendo verbos como *importar, imigrar, injetar*, que indicam entrar).",
-        "Misturar o sentido do sufixo '-ada' em palavras parecidas (ex.: *limonada* é bebida, *pauladas* é golpe, *garotada* é grupo)."
-      ],
-      "dica": "Substitua o prefixo ou sufixo por uma frase curta na mente ('ato de...', 'golpe de...', 'não...') e veja se **as duas palavras combinam**."
     },
     "Efeitos de sentido (paradoxo, ironia e humor)": {
       "conceito": "Autores, charges e tirinhas usam recursos criativos para fazer rir ou provocar reflexão. Os três campeões de prova são:\n- **Paradoxo:** uma contradição lógica, duas ideias que se chocam e parecem impossíveis juntas (ex.: querer viver muitos anos sem querer ficar velho).\n- **Antítese:** aproximação de palavras com sentidos opostos para criar contraste (ex.: *sábio* e *ignorante*; *luz* e *escuridão*).\n- **Ironia:** dizer o contrário do que realmente se pensa (ou distorcer um fato de propósito) para fazer uma crítica ou gerar humor.\n\nNo humor de charges e frases irônicas, a graça quase sempre vem da **quebra de expectativa** ou da exposição de um defeito humano.",
