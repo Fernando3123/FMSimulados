@@ -645,6 +645,7 @@ let ui = {
   acompCarregando: false,
   acompErro: '',
   acompFiltroUsuario: 'todos',
+  acompStatsUsuario: '',
   resultadoOrigem: '',
   missaoAtiva: null,
   missaoItemOrdem: null,
@@ -887,6 +888,7 @@ function renderMain(){
   else if(ui.subtela === 'estatisticas') conteudo = renderEstatisticas(p);
   else if(ui.subtela === 'estudar') conteudo = renderEstudar(p);
   else if(ui.subtela === 'acompanhamento' && ehAdmin) conteudo = renderAcompanhamento(p);
+  else if(ui.subtela === 'acomp-stats' && ehAdmin) conteudo = renderAcompStats(p);
 
   return `
     <div id="main">
@@ -2574,7 +2576,7 @@ function renderAcompanhamento(p){
           ${total > 0 ? `Média: ${media}%` : 'Sem envios'}
         </div>
         <div class="muted">${ultimo ? `Último: ${ultimo.total_corretas}/${ultimo.total_questoes} (${ultPct}%) · ${ultData}` : ultData}</div>
-        ${total > 0 ? `<div style="margin-top:10px;"><button class="btn secundario" style="width:100%;font-size:13px;" data-acao="copiar-relatorio-gemini" data-usuario="${escapeAttr(nome)}">Copiar relatório p/ Gemini</button></div>` : ''}
+        ${total > 0 ? `<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;"><button class="btn secundario" style="flex:1;font-size:13px;" data-acao="ver-estatisticas-aluno" data-usuario="${escapeAttr(nome)}">Ver Estatísticas</button><button class="btn secundario" style="flex:1;font-size:13px;" data-acao="copiar-relatorio-gemini" data-usuario="${escapeAttr(nome)}">Copiar p/ Gemini</button></div>` : ''}
       </div>`;
   }).join('');
 
@@ -2664,6 +2666,24 @@ function renderAcompanhamento(p){
       </div>
       ${itensHtml}
     </div>`;
+}
+
+function renderAcompStats(p){
+  const nome = ui.acompStatsUsuario;
+  const sims = (Array.isArray(ui.acompDados) ? ui.acompDados : [])
+    .filter(x => x.usuario === nome && x.payload)
+    .map(x => x.payload)
+    .sort((a,b) => new Date(a.data) - new Date(b.data));
+  const projAluno = { ...p, simulados: sims };
+  return `
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div>
+        <h3 style="margin:0;">Estatísticas de ${escapeHtml(nome)}</h3>
+        <div class="muted">Visualização completa como se estivesse logado no perfil de ${escapeHtml(nome)}</div>
+      </div>
+      <button class="btn secundario" data-acao="voltar-acompanhamento">← Voltar ao Acompanhamento</button>
+    </div>
+    ${renderEstatisticas(projAluno)}`;
 }
 
 function corMeta(pct){
@@ -3179,6 +3199,12 @@ function ligarEventosGlobais(){
         break;
       }
       case 'voltar-acompanhamento': ui.subtela = 'acompanhamento'; render(); break;
+      case 'ver-estatisticas-aluno':
+        ui.acompStatsUsuario = el.getAttribute('data-usuario');
+        ui.subtela = 'acomp-stats';
+        render();
+        window.scrollTo(0, 0);
+        break;
       case 'ver-acomp-item': {
         const id = el.getAttribute('data-id');
         const item = (ui.acompDados || []).find(x => x.id === id);
