@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" role="img" aria-label="Comparação visual entre paralelepípedo (caixa) e cubo (dado) com conversão para litros">
+  <rect x="4" y="4" width="672" height="332" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2" />
+
+  
+  <rect x="20" y="20" width="310" height="222" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="175" y="46" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#0F172A">
+    Paralelepípedo (Caixa)
+  </text>
+
+  
+  <polygon points="82,110 125,78 265,78 222,110" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="222,110 265,78 265,148 222,180" fill="#BFDBFE" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" />
+  <rect x="82" y="110" width="140" height="70" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" />
+
+  
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="700" fill="#1D4ED8">
+    <text x="74" y="150" text-anchor="end">20 cm</text>
+    <text x="152" y="201" text-anchor="middle">36 cm</text>
+    <text x="252" y="179" text-anchor="start">25 cm</text>
+  </g>
+  <text x="175" y="228" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="600" fill="#475569">
+    Multiplica os 3 lados: 36 × 25 × 20
+  </text>
+
+  
+  <rect x="350" y="20" width="310" height="222" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="505" y="46" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#0F172A">
+    Cubo (Dado — lados iguais)
+  </text>
+
+  
+  <polygon points="445,105 482,75 562,75 525,105" fill="#FFFBEB" stroke="#D97706" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="525,105 562,75 562,155 525,185" fill="#FDE68A" stroke="#D97706" stroke-width="2" stroke-linejoin="round" />
+  <rect x="445" y="105" width="80" height="80" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-linejoin="round" />
+
+  
+  <line x1="445" y1="105" x2="445" y2="185" stroke="#DC2626" stroke-width="4" stroke-linecap="round" />
+  <line x1="429" y1="145" x2="440" y2="145" stroke="#DC2626" stroke-width="2" stroke-linecap="round" />
+  <polygon points="443,145 436,141 436,149" fill="#DC2626" />
+  <text x="424" y="142" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#DC2626">
+    Aresta
+  </text>
+  <text x="424" y="157" text-anchor="end" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" fill="#64748B">
+    (1 lado)
+  </text>
+
+  
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="700" fill="#B45309">
+    <text x="485" y="203" text-anchor="middle">2,5 m</text>
+    <text x="553" y="182" text-anchor="start">2,5 m</text>
+    <text x="571" y="121" text-anchor="start">2,5 m</text>
+  </g>
+  <text x="505" y="228" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="600" fill="#475569">
+    Repete 3 vezes: 2,5 × 2,5 × 2,5
+  </text>
+
+  
+  <rect x="20" y="258" width="310" height="62" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
+  <text x="175" y="283" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#065F46">
+    Medida em cm (caixa pequena)
+  </text>
+  <text x="175" y="304" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="600" fill="#047857">
+    Corta 3 zeros  →  18.000 = 18 litros
+  </text>
+
+  <rect x="350" y="258" width="310" height="62" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2" />
+  <text x="505" y="283" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="700" fill="#1E40AF">
+    Medida em m (caixa d'água)
+  </text>
+  <text x="505" y="304" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" font-weight="600" fill="#1D4ED8">
+    Multiplica por 1.000  →  15,625 = 15.625 L
+  </text>
+</svg>
