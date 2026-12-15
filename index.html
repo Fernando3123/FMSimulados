@@ -1474,12 +1474,22 @@ function renderInicio(p){
         <p class="muted">Hoje é dia de simulado. Quando estiver pronto, você já pode iniciar.</p>
         <button class="btn" data-acao="ir-para" data-subtela="montar">Ir para Simulado</button>
       </div>`;
+  } else if(tipoHoje === 'facultativo'){
+    cardAcao = `
+      <div class="card" style="border-left:4px solid var(--amber);">
+        <h3 style="margin-top:0;">Dia facultativo</h3>
+        <p class="muted">Hoje você pode fazer simulados como quiser ou utilizar a aba <strong>Estudar</strong> para revisar os assuntos e treinar no seu ritmo.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" data-acao="ir-para" data-subtela="montar">Ir para Simulado</button>
+          <button class="btn secundario" data-acao="ir-para" data-subtela="estudar">Ir para Estudar</button>
+        </div>
+      </div>`;
   } else {
     cardAcao = `
       <div class="card" style="border-left:4px solid var(--line);">
-        <h3 style="margin-top:0;">Nenhuma aula disponível</h3>
-        <p class="muted">Ainda não há nenhuma aula no momento. Você pode fazer um simulado ou aguardar orientações de Fernando.</p>
-        <button class="btn secundario" data-acao="ir-para" data-subtela="montar">Ir para Simulado</button>
+        <h3 style="margin-top:0;">Rotina irregular. Acesso liberado.</h3>
+        <p class="muted">Você pode iniciar um simulado ou revisar assuntos na aba Estudar.</p>
+        <button class="btn" data-acao="ir-para" data-subtela="montar">Ir para Simulado</button>
       </div>`;
   }
 
