@@ -316,6 +316,17 @@
   .cal-tipo-simulado{ background:var(--green-bg); border-color:var(--green); color:var(--green); }
   .cal-tipo-folga{ background:var(--paper-alt); border-style:dashed; color:var(--ink-soft); }
   .cal-tipo-facultativo{ background:var(--amber-bg); border-color:var(--amber); color:var(--amber); }
+  .cal-st-em-dia{ position:relative; }
+  .cal-st-em-dia::after{ content:'✕'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:900; color:var(--ink); opacity:0.55; pointer-events:none; line-height:1; }
+  .cal-cel.cal-st-em-dia::after{ font-size:32px; opacity:0.35; }
+  .cal-st-em-falta{ background:var(--red-bg) !important; border-color:var(--red) !important; color:var(--red) !important; }
+  .cal-st-incerto{ background:#EDE9FE !important; border:1.5px dashed #7C3AED !important; color:#6D28D9 !important; }
+  body.tema-escuro .cal-st-incerto{ background:#2E1F47 !important; border-color:#A78BFA !important; color:#C4B5FD !important; }
+  .cal-st-incerto::after{ content:'?'; position:absolute; top:1px; right:3px; font-size:10px; font-weight:900; line-height:1; pointer-events:none; }
+  .cal-dia-prova{ background:var(--gold) !important; border-color:var(--gold-dark) !important; color:#FFFFFF !important; }
+  body.tema-escuro .cal-dia-prova{ color:#0F172A !important; }
+  .cal-contagem-prova{ font-size:12px; font-weight:600; color:var(--gold-dark); background:var(--accent-soft); border:1px solid var(--gold); border-radius:7px; padding:5px 9px; margin-bottom:8px; text-align:center; }
+  body.tema-escuro .cal-contagem-prova{ color:var(--gold); }
   .cal-legenda{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; font-size:12px; color:var(--ink-soft); }
   .cal-legenda-item{ display:inline-flex; align-items:center; gap:5px; }
   .cal-dot{ width:11px; height:11px; border-radius:3px; border:1px solid currentColor; display:inline-block; }
@@ -560,26 +571,32 @@ function salvarSessaoAuth(s){
   if(!s) localStorage.removeItem(AUTH_SESSION_KEY);
   else localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(s));
 }
+let _refreshPromise = null;
 async function renovarSessaoAuth(){
-  const s = carregarSessaoAuth();
-  if(!s || !s.refresh_token) return false;
-  try{
-    const resp = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
-      method: 'POST',
-      headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refresh_token: s.refresh_token })
-    });
-    if(!resp.ok) return false;
-    const data = await resp.json();
-    if(!data.access_token) return false;
-    salvarSessaoAuth({
-      access_token: data.access_token,
-      refresh_token: data.refresh_token || s.refresh_token,
-      expires_at: Date.now() + (data.expires_in || 3600) * 1000,
-      usuario: s.usuario
-    });
-    return true;
-  }catch(e){ return false; }
+  if(_refreshPromise) return _refreshPromise;
+  _refreshPromise = (async () => {
+    const s = carregarSessaoAuth();
+    if(!s || !s.refresh_token) return false;
+    try{
+      const resp = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: s.refresh_token })
+      });
+      if(!resp.ok) return false;
+      const data = await resp.json();
+      if(!data.access_token) return false;
+      salvarSessaoAuth({
+        access_token: data.access_token,
+        refresh_token: data.refresh_token || s.refresh_token,
+        expires_at: Date.now() + (data.expires_in || 3600) * 1000,
+        usuario: s.usuario
+      });
+      return true;
+    }catch(e){ return false; }
+    finally{ _refreshPromise = null; }
+  })();
+  return _refreshPromise;
 }
 
 let usuarioAtual = localStorage.getItem(USUARIO_KEY) || '';
@@ -597,6 +614,44 @@ function sbHeaders(){
     'Authorization': 'Bearer ' + token,
     'Content-Type': 'application/json'
   };
+}
+
+async function garantirTokenValido(margemMs = 120000){
+  const s = carregarSessaoAuth();
+  if(!s || !s.refresh_token) return false;
+  if(!s.expires_at || Date.now() >= (s.expires_at - margemMs)){
+    return await renovarSessaoAuth();
+  }
+  return true;
+}
+
+async function sbFetch(url, options = {}){
+  await garantirTokenValido();
+  const makeInit = () => {
+    const extraHeaders = options.headers || {};
+    return {
+      ...options,
+      headers: { ...sbHeaders(), ...extraHeaders }
+    };
+  };
+  let resp = await fetch(url, makeInit());
+  if(resp.status === 401 || resp.status === 403){
+    const ok = await renovarSessaoAuth();
+    if(ok){
+      resp = await fetch(url, makeInit());
+    }
+  }
+  return resp;
+}
+
+function iniciarKeepAliveSessao(){
+  const checar = () => {
+    if(usuarioAtual) garantirTokenValido(10 * 60 * 1000);
+  };
+  setInterval(checar, 10 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => {
+    if(document.visibilityState === 'visible') checar();
+  });
 }
 
 function histUserKey(user){ return 'simulados_hist_' + user; }
@@ -618,11 +673,11 @@ function salvarHistoricoLocalUsuario(user){
 }
 
 async function enviarSimuladoNuvem(registro){
-  if(!registro || !registro.usuario) return;
+  if(!registro || !registro.usuario) return false;
   try{
-    await fetch(`${SUPABASE_URL}/rest/v1/simulados_envios`, {
+    const resp = await sbFetch(`${SUPABASE_URL}/rest/v1/simulados_envios`, {
       method: 'POST',
-      headers: { ...sbHeaders(), 'Prefer': 'resolution=merge-duplicates' },
+      headers: { 'Prefer': 'resolution=merge-duplicates' },
       body: JSON.stringify({
         id: registro.id,
         usuario: registro.usuario,
@@ -634,15 +689,18 @@ async function enviarSimuladoNuvem(registro){
         payload: registro
       })
     });
-  }catch(e){ console.warn('Erro ao enviar simulado para nuvem:', e); }
+    if(!resp.ok){
+      console.warn('Falha ao enviar simulado para nuvem: HTTP', resp.status);
+      return false;
+    }
+    return true;
+  }catch(e){ console.warn('Erro ao enviar simulado para nuvem:', e); return false; }
 }
 
 async function carregarSimuladosUsuarioNuvem(user){
   if(!user) return;
   try{
-    const resp = await fetch(`${SUPABASE_URL}/rest/v1/simulados_envios?usuario=eq.${encodeURIComponent(user)}&select=payload&order=data.asc`, {
-      headers: sbHeaders()
-    });
+    const resp = await sbFetch(`${SUPABASE_URL}/rest/v1/simulados_envios?usuario=eq.${encodeURIComponent(user)}&select=payload&order=data.asc`);
     if(!resp.ok) return;
     const rows = await resp.json();
     const p = projetoAtual();
@@ -693,9 +751,7 @@ async function carregarConfigAlunoNuvem(user){
     return;
   }
   try{
-    const resp = await fetch(`${SUPABASE_URL}/rest/v1/config_simulado_aluno?aluno_id=eq.${encodeURIComponent(user)}&select=config`, {
-      headers: sbHeaders()
-    });
+    const resp = await sbFetch(`${SUPABASE_URL}/rest/v1/config_simulado_aluno?aluno_id=eq.${encodeURIComponent(user)}&select=config`);
     if(!resp.ok) return;
     const rows = await resp.json();
     ui.configAluno = (rows && rows[0] && rows[0].config) ? rows[0].config : null;
@@ -713,10 +769,10 @@ async function carregarAcompanhamentoNuvem(){
   render();
   try{
     const [respSim, respMis, respCfg, respQt] = await Promise.all([
-      fetch(`${SUPABASE_URL}/rest/v1/simulados_envios?select=id,usuario,data,total_corretas,total_questoes,tempo_segundos,modo_prova,payload&order=data.desc`, { headers: sbHeaders() }),
-      fetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?select=id,usuario,recado_mentor,status,itens,criada_em,concluida_em&order=criada_em.desc`, { headers: sbHeaders() }),
-      fetch(`${SUPABASE_URL}/rest/v1/config_simulado_aluno?select=aluno_id,config,atualizado_em`, { headers: sbHeaders() }),
-      fetch(`${SUPABASE_URL}/rest/v1/questoes_teste_aluno?select=*&order=criado_em.desc`, { headers: sbHeaders() })
+      sbFetch(`${SUPABASE_URL}/rest/v1/simulados_envios?select=id,usuario,data,total_corretas,total_questoes,tempo_segundos,modo_prova,payload&order=data.desc`),
+      sbFetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?select=id,usuario,recado_mentor,status,itens,criada_em,concluida_em&order=criada_em.desc`),
+      sbFetch(`${SUPABASE_URL}/rest/v1/config_simulado_aluno?select=aluno_id,config,atualizado_em`),
+      sbFetch(`${SUPABASE_URL}/rest/v1/questoes_teste_aluno?select=*&order=criado_em.desc`)
     ]);
     if(!respSim.ok) throw new Error('Falha ao consultar Supabase (' + respSim.status + ')');
     ui.acompDados = await respSim.json();
@@ -740,9 +796,7 @@ async function carregarMissaoAtivaAluno(user){
     return;
   }
   try{
-    const resp = await fetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?usuario=eq.${encodeURIComponent(user)}&status=eq.ativa&order=criada_em.desc&limit=1`, {
-      headers: sbHeaders()
-    });
+    const resp = await sbFetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?usuario=eq.${encodeURIComponent(user)}&status=eq.ativa&order=criada_em.desc&limit=1`);
     if(!resp.ok) return;
     const rows = await resp.json();
     ui.missaoAtiva = rows && rows[0] ? rows[0] : null;
@@ -753,9 +807,8 @@ async function carregarMissaoAtivaAluno(user){
 async function atualizarMissaoSupabase(missaoId, patch){
   if(ui.missaoPreviewModo) return true;
   try{
-    const resp = await fetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?id=eq.${encodeURIComponent(missaoId)}`, {
+    const resp = await sbFetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?id=eq.${encodeURIComponent(missaoId)}`, {
       method: 'PATCH',
-      headers: sbHeaders(),
       body: JSON.stringify(patch)
     });
     return resp.ok;
@@ -865,6 +918,7 @@ let ui = {
   calMesAluno: null,
   calDiaSelecionado: null,
   acompCalMes: null,
+  acompCalModo: 'tipo',
   acompCalPincel: 'aula',
   qtdsPersonalizadas: (() => { try { return JSON.parse(localStorage.getItem('simulados_qtd_custom') || '{}'); } catch(e){ return {}; } })()
 };
@@ -1094,11 +1148,18 @@ function renderSidebar(){
 }
 
 /* ===================== TELA INICIAL & CALENDÁRIO ===================== */
+const DATA_PROVA_ISO = '2027-01-31';
+const MES_MAX_CALENDARIO = '2027-01';
 const CAL_TIPOS = {
   aula: { label: 'Aula', curto: 'Aula', cls: 'cal-tipo-aula' },
   simulado: { label: 'Simulado', curto: 'Simulado', cls: 'cal-tipo-simulado' },
   folga: { label: 'Folga', curto: 'Folga', cls: 'cal-tipo-folga' },
   facultativo: { label: 'Facultativo', curto: 'Facult.', cls: 'cal-tipo-facultativo' }
+};
+const CAL_STATUS = {
+  em_dia: { label: 'Em dia (✕)', curto: '✕ Em dia', cls: 'cal-st-em-dia' },
+  em_falta: { label: 'Em falta', curto: 'Em falta', cls: 'cal-st-em-falta' },
+  incerto: { label: 'A confirmar (?)', curto: '? Incerto', cls: 'cal-st-incerto' }
 };
 const CAL_DIAS_SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const CAL_MESES_PT = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
@@ -1113,7 +1174,8 @@ function dataLocalISO(d){
 
 function mesAtualISO(d){
   const dt = d || new Date();
-  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+  const ym = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+  return ym > MES_MAX_CALENDARIO ? MES_MAX_CALENDARIO : ym;
 }
 
 function deslocarMesISO(ym, delta){
@@ -1121,7 +1183,16 @@ function deslocarMesISO(ym, delta){
   const y = parseInt(parts[0], 10) || new Date().getFullYear();
   const m = (parseInt(parts[1], 10) || (new Date().getMonth() + 1)) - 1;
   const dt = new Date(y, m + delta, 1);
-  return mesAtualISO(dt);
+  const res = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+  return res > MES_MAX_CALENDARIO ? MES_MAX_CALENDARIO : res;
+}
+
+function diasAteAProva(){
+  const [py, pm, pd] = DATA_PROVA_ISO.split('-').map(n => parseInt(n, 10));
+  const hoje = new Date();
+  const dtHoje = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  const dtProva = new Date(py, pm - 1, pd);
+  return Math.round((dtProva - dtHoje) / 86400000);
 }
 
 function obterTipoDiaCalendario(cfg, dateObj){
@@ -1135,6 +1206,12 @@ function obterTipoDiaCalendario(cfg, dateObj){
     return cfg.calendario.semanal[String(dt.getDay())];
   }
   return '';
+}
+
+function obterStatusDiaCalendario(cfg, dateObj){
+  if(!cfg || !cfg.calendario || !cfg.calendario.status) return '';
+  const iso = dataLocalISO(dateObj || new Date());
+  return cfg.calendario.status[iso] || '';
 }
 
 function ehDiaDeFolgaHoje(){
@@ -1196,10 +1273,12 @@ function renderCalendarioMensalHtml(cfg, ym, opcoes){
   const opts = opcoes || {};
   const editavel = !!opts.editavel;
   const escopo = editavel ? 'acomp' : 'aluno';
-  const ymUse = ym || mesAtualISO();
+  let ymUse = ym || mesAtualISO();
+  if(ymUse > MES_MAX_CALENDARIO) ymUse = MES_MAX_CALENDARIO;
   const [yStr, mStr] = ymUse.split('-');
   const ano = parseInt(yStr, 10) || new Date().getFullYear();
   const mesIdx = Math.max(0, Math.min(11, (parseInt(mStr, 10) || 1) - 1));
+  const noLimiteMax = ymUse >= MES_MAX_CALENDARIO;
 
   const primeiroDia = new Date(ano, mesIdx, 1);
   const startDow = primeiroDia.getDay();
@@ -1213,16 +1292,21 @@ function renderCalendarioMensalHtml(cfg, ym, opcoes){
   for(let dia = 1; dia <= diasNoMes; dia++){
     const dt = new Date(ano, mesIdx, dia);
     const iso = dataLocalISO(dt);
+    if(iso > DATA_PROVA_ISO) continue;
+    const isProva = iso === DATA_PROVA_ISO;
     const tipo = obterTipoDiaCalendario(cfg, dt);
     const info = CAL_TIPOS[tipo] || null;
+    const st = obterStatusDiaCalendario(cfg, dt);
+    const stInfo = CAL_STATUS[st] || null;
     const isHoje = iso === hojeIso;
     const isOverride = !!(cfg && cfg.calendario && cfg.calendario.dias && cfg.calendario.dias[iso] !== undefined);
-    const cls = ['cal-cel', info ? info.cls : '', isHoje ? 'hoje' : '', editavel ? 'editavel' : ''].filter(Boolean).join(' ');
+    const cls = ['cal-cel', isProva ? 'cal-dia-prova' : (info ? info.cls : ''), (!isProva && stInfo) ? stInfo.cls : '', isHoje ? 'hoje' : '', editavel ? 'editavel' : ''].filter(Boolean).join(' ');
     const attrs = editavel ? `data-acao="acomp-cal-dia" data-iso="${iso}" data-usuario="${escapeAttr(opts.aluno || '')}" title="Clique para marcar dia ${dia}"` : '';
+    const subTag = isProva ? '🎯 Prova' : (stInfo ? stInfo.curto : (info ? info.curto : ''));
     cels += `
       <div class="${cls}" ${attrs}>
         <div class="cal-num">${dia}${editavel && isOverride ? ' •' : ''}</div>
-        ${info ? `<div class="cal-tag">${info.curto}</div>` : ''}
+        ${subTag ? `<div class="cal-tag">${subTag}</div>` : ''}
       </div>`;
   }
 
@@ -1230,7 +1314,7 @@ function renderCalendarioMensalHtml(cfg, ym, opcoes){
     <div class="cal-header">
       <button type="button" class="btn secundario" style="padding:5px 10px;font-size:13px;" data-acao="cal-nav-mes" data-escopo="${escopo}" data-delta="-1">←</button>
       <strong>${CAL_MESES_PT[mesIdx]} de ${ano}</strong>
-      <button type="button" class="btn secundario" style="padding:5px 10px;font-size:13px;" data-acao="cal-nav-mes" data-escopo="${escopo}" data-delta="1">→</button>
+      <button type="button" class="btn secundario" style="padding:5px 10px;font-size:13px;" data-acao="cal-nav-mes" data-escopo="${escopo}" data-delta="1" ${noLimiteMax ? 'disabled' : ''}>→</button>
     </div>
     <div class="cal-grid">${cels}</div>
     <div class="cal-legenda">
@@ -1238,19 +1322,29 @@ function renderCalendarioMensalHtml(cfg, ym, opcoes){
       <span class="cal-legenda-item"><span class="cal-dot cal-tipo-simulado"></span> Simulado</span>
       <span class="cal-legenda-item"><span class="cal-dot cal-tipo-folga"></span> Folga</span>
       <span class="cal-legenda-item"><span class="cal-dot cal-tipo-facultativo"></span> Facultativo</span>
+      <span class="cal-legenda-item"><strong>✕</strong> Em dia</span>
+      <span class="cal-legenda-item"><span class="cal-dot cal-st-em-falta"></span> Em falta</span>
+      <span class="cal-legenda-item"><span class="cal-dot cal-st-incerto"></span> A confirmar (?)</span>
+      <span class="cal-legenda-item"><span class="cal-dot cal-dia-prova"></span> Prova (31/01)</span>
     </div>`;
 }
 
 function renderMiniCalendarioInicio(cfg, ym){
-  const ymUse = ym || mesAtualISO();
+  let ymUse = ym || mesAtualISO();
+  if(ymUse > MES_MAX_CALENDARIO) ymUse = MES_MAX_CALENDARIO;
   const [yStr, mStr] = ymUse.split('-');
   const ano = parseInt(yStr, 10) || new Date().getFullYear();
   const mesIdx = Math.max(0, Math.min(11, (parseInt(mStr, 10) || 1) - 1));
+  const noLimiteMax = ymUse >= MES_MAX_CALENDARIO;
   const primeiroDia = new Date(ano, mesIdx, 1);
   const startDow = primeiroDia.getDay();
   const diasNoMes = new Date(ano, mesIdx + 1, 0).getDate();
   const hojeIso = dataLocalISO(new Date());
   const selIso = ui.calDiaSelecionado || hojeIso;
+  const faltamProva = diasAteAProva();
+  const bannerProva = faltamProva > 0
+    ? `🎯 Faltam <strong>${faltamProva} dia(s)</strong> p/ a prova (31/01)`
+    : (faltamProva === 0 ? `🎯 <strong>Hoje é o dia da prova!</strong>` : `Prova realizada em 31/01`);
 
   let cels = '';
   CAL_DIAS_SEMANA.forEach(d => { cels += `<div class="cal-mini-dow">${d.slice(0, 1)}</div>`; });
@@ -1259,37 +1353,57 @@ function renderMiniCalendarioInicio(cfg, ym){
   for(let dia = 1; dia <= diasNoMes; dia++){
     const dt = new Date(ano, mesIdx, dia);
     const iso = dataLocalISO(dt);
+    if(iso > DATA_PROVA_ISO) continue;
+    const isProva = iso === DATA_PROVA_ISO;
     const tipo = obterTipoDiaCalendario(cfg, dt);
     const info = CAL_TIPOS[tipo] || null;
+    const st = obterStatusDiaCalendario(cfg, dt);
+    const stInfo = CAL_STATUS[st] || null;
     const isHoje = iso === hojeIso;
     const isSel = iso === selIso;
-    const cls = ['cal-mini-cel', info ? info.cls : '', isHoje ? 'hoje' : '', isSel ? 'selecionado' : ''].filter(Boolean).join(' ');
-    cels += `<div class="${cls}" data-acao="aluno-cal-selecionar" data-iso="${iso}" title="${dia}/${String(mesIdx + 1).padStart(2, '0')}: ${info ? info.label : 'Rotina livre'}">${dia}</div>`;
+    const cls = ['cal-mini-cel', isProva ? 'cal-dia-prova' : (info ? info.cls : ''), (!isProva && stInfo) ? stInfo.cls : '', isHoje ? 'hoje' : '', isSel ? 'selecionado' : ''].filter(Boolean).join(' ');
+    const tituloTip = isProva ? 'Dia da Prova (31/01)' : `${info ? info.label : 'Rotina livre'}${stInfo ? ' · ' + stInfo.label : ''}`;
+    cels += `<div class="${cls}" data-acao="aluno-cal-selecionar" data-iso="${iso}" title="${dia}/${String(mesIdx + 1).padStart(2, '0')}: ${tituloTip}">${isProva ? '🎯' : dia}</div>`;
   }
 
   // Detalhe dinâmico do dia selecionado
   const [sy, sm, sd] = selIso.split('-').map(n => parseInt(n, 10));
   const dtSel = (sy && sm && sd) ? new Date(sy, sm - 1, sd) : new Date();
+  const isSelProva = selIso === DATA_PROVA_ISO;
   const tipoSel = obterTipoDiaCalendario(cfg, dtSel);
   const infoSel = CAL_TIPOS[tipoSel] || null;
+  const stSel = obterStatusDiaCalendario(cfg, dtSel);
+  const stInfoSel = CAL_STATUS[stSel] || null;
   const dataCurtaSel = `${String(dtSel.getDate()).padStart(2, '0')}/${String(dtSel.getMonth() + 1).padStart(2, '0')} (${CAL_DIAS_SEMANA[dtSel.getDay()]})`;
 
+  const badgeTipoSel = isSelProva
+    ? `<span class="badge-status cal-dia-prova">🎯 Dia da Prova</span>`
+    : `<span class="badge-status ${infoSel ? infoSel.cls : ''}" style="${infoSel ? 'border:1px solid currentColor;' : 'background:var(--paper-alt);color:var(--ink-soft);'}">${infoSel ? infoSel.label : 'Rotina livre'}</span>`;
+  const badgeStSel = (!isSelProva && stInfoSel)
+    ? `<span class="badge-status ${stInfoSel.cls}" style="border:1px solid currentColor;">${stInfoSel.curto}</span>`
+    : '';
+
   return `
+    <div class="cal-contagem-prova">${bannerProva}</div>
     <div class="cal-header" style="margin-bottom:8px;">
       <button type="button" class="btn secundario" style="padding:3px 8px;font-size:12px;" data-acao="cal-nav-mes" data-escopo="aluno" data-delta="-1">←</button>
       <strong style="font-size:13.5px;">${CAL_MESES_PT[mesIdx].slice(0, 3)} / ${ano}</strong>
-      <button type="button" class="btn secundario" style="padding:3px 8px;font-size:12px;" data-acao="cal-nav-mes" data-escopo="aluno" data-delta="1">→</button>
+      <button type="button" class="btn secundario" style="padding:3px 8px;font-size:12px;" data-acao="cal-nav-mes" data-escopo="aluno" data-delta="1" ${noLimiteMax ? 'disabled' : ''}>→</button>
     </div>
     <div class="cal-mini-grid">${cels}</div>
     <div class="cal-mini-detalhe">
       <span><strong>${dataCurtaSel}${selIso === hojeIso ? ' · Hoje' : ''}</strong></span>
-      <span class="badge-status ${infoSel ? infoSel.cls : ''}" style="${infoSel ? 'border:1px solid currentColor;' : 'background:var(--paper-alt);color:var(--ink-soft);'}">${infoSel ? infoSel.label : 'Rotina livre'}</span>
+      <span style="display:inline-flex;gap:4px;flex-wrap:wrap;">${badgeTipoSel}${badgeStSel}</span>
     </div>
     <div class="cal-legenda-mini">
       <span class="cal-legenda-item"><span class="cal-dot cal-tipo-aula"></span> Aula</span>
       <span class="cal-legenda-item"><span class="cal-dot cal-tipo-simulado"></span> Simulado</span>
       <span class="cal-legenda-item"><span class="cal-dot cal-tipo-folga"></span> Folga</span>
       <span class="cal-legenda-item"><span class="cal-dot cal-tipo-facultativo"></span> Facultativo</span>
+      <span class="cal-legenda-item"><strong>✕</strong> Em dia</span>
+      <span class="cal-legenda-item"><span class="cal-dot cal-st-em-falta"></span> Em falta</span>
+      <span class="cal-legenda-item"><span class="cal-dot cal-st-incerto"></span> A confirmar (?)</span>
+      <span class="cal-legenda-item"><span class="cal-dot cal-dia-prova"></span> Prova 31/01</span>
     </div>`;
 }
 
@@ -1663,6 +1777,22 @@ function renderModais(p){
             <div style="padding:10px 12px;border-radius:8px;border:1px solid var(--amber);background:var(--amber-bg);">
               <strong style="color:var(--amber);">Facultativo (Âmbar)</strong>
               <div style="font-size:13.5px;margin-top:2px;">Facultativo são dias que você pode estudar e fazer simulados como quiser. Esses simulados não serão corrigidos por Fernando e nem haverá aulas em dias posteriores. Utilize a aba <strong>"Estudar"</strong> para obter aulas nesses dias.</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);">
+              <strong>✕ Em dia</strong>
+              <div style="font-size:13.5px;margin-top:2px;">Dia já cumprido e confirmado no seu cronograma.</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:8px;border:1px solid var(--red);background:var(--red-bg);">
+              <strong style="color:var(--red);">Em falta (Vermelho)</strong>
+              <div style="font-size:13.5px;margin-top:2px;">Dia de aula ou simulado que não foi realizado.</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:8px;border:1.5px dashed #7C3AED;background:#EDE9FE;color:#1E1B4B;">
+              <strong style="color:#6D28D9;">? A confirmar (Roxo)</strong>
+              <div style="font-size:13.5px;margin-top:2px;">Dia em que ainda não há confirmação se a atividade foi concluída ou enviada corretamente.</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:8px;border:1px solid var(--gold);background:var(--accent-soft);">
+              <strong style="color:var(--gold-dark);">🎯 Dia da Prova (31/01)</strong>
+              <div style="font-size:13.5px;margin-top:2px;">Data alvo da prova — o calendário acompanha toda a sua preparação até lá.</div>
             </div>
           </div>
           <div class="modal-acoes">
@@ -2286,9 +2416,7 @@ async function iniciarSimuladoAluno(){
   // Busca questões de teste pendentes do aluno no Supabase (sem gravar no dados.json/localStorage permanente)
   let testesPendentes = [];
   try{
-    const resp = await fetch(`${SUPABASE_URL}/rest/v1/questoes_teste_aluno?aluno_id=eq.${encodeURIComponent(usuarioAtual)}&status=eq.pendente&select=*`, {
-      headers: sbHeaders()
-    });
+    const resp = await sbFetch(`${SUPABASE_URL}/rest/v1/questoes_teste_aluno?aluno_id=eq.${encodeURIComponent(usuarioAtual)}&status=eq.pendente&select=*`);
     if(resp.ok) testesPendentes = await resp.json();
   }catch(e){ console.warn('Erro ao buscar questões de teste:', e); }
 
@@ -2663,9 +2791,8 @@ function finalizarSimulado(){
 
   // Atualiza no Supabase apenas as questões de teste que foram efetivamente respondidas
   updatesTeste.forEach(u => {
-    fetch(`${SUPABASE_URL}/rest/v1/questoes_teste_aluno?id=eq.${encodeURIComponent(u.testeId)}`, {
+    sbFetch(`${SUPABASE_URL}/rest/v1/questoes_teste_aluno?id=eq.${encodeURIComponent(u.testeId)}`, {
       method: 'PATCH',
-      headers: sbHeaders(),
       body: JSON.stringify({
         status: 'respondida',
         resposta_marcada: u.resposta_marcada,
@@ -3439,9 +3566,8 @@ async function publicarNovaMissao(){
 
   try{
     // Arquiva qualquer missão ativa anterior daquele aluno
-    const respArch = await fetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?usuario=eq.${encodeURIComponent(aluno)}&status=eq.ativa`, {
+    const respArch = await sbFetch(`${SUPABASE_URL}/rest/v1/missoes_estudo?usuario=eq.${encodeURIComponent(aluno)}&status=eq.ativa`, {
       method: 'PATCH',
-      headers: sbHeaders(),
       body: JSON.stringify({ status: 'arquivada' })
     });
     if(respArch.status === 401 || respArch.status === 403){
@@ -3458,9 +3584,8 @@ async function publicarNovaMissao(){
       concluida_em: null
     };
 
-    const resp = await fetch(`${SUPABASE_URL}/rest/v1/missoes_estudo`, {
+    const resp = await sbFetch(`${SUPABASE_URL}/rest/v1/missoes_estudo`, {
       method: 'POST',
-      headers: sbHeaders(),
       body: JSON.stringify(nova)
     });
     if(!resp.ok){
@@ -3578,9 +3703,9 @@ async function salvarConfigAluno(aluno){
   ui.acompMsgConfig = 'Salvando...';
   render();
   try{
-    const resp = await fetch(`${SUPABASE_URL}/rest/v1/config_simulado_aluno`, {
+    const resp = await sbFetch(`${SUPABASE_URL}/rest/v1/config_simulado_aluno`, {
       method: 'POST',
-      headers: { ...sbHeaders(), 'Prefer': 'resolution=merge-duplicates' },
+      headers: { 'Prefer': 'resolution=merge-duplicates' },
       body: JSON.stringify({ aluno_id: aluno, config, atualizado_em: new Date().toISOString() })
     });
     if(!resp.ok) throw new Error('HTTP ' + resp.status);
@@ -3606,6 +3731,7 @@ async function salvarCalendarioEMensagemAluno(aluno){
     ...base,
     calendario: {
       dias: (base.calendario && base.calendario.dias) ? { ...base.calendario.dias } : {},
+      status: (base.calendario && base.calendario.status) ? { ...base.calendario.status } : {},
       semanal
     },
     mensagem_perfil: {
@@ -3616,9 +3742,9 @@ async function salvarCalendarioEMensagemAluno(aluno){
   ui.acompMsgCal = 'Salvando calendário e mensagem...';
   render();
   try{
-    const resp = await fetch(`${SUPABASE_URL}/rest/v1/config_simulado_aluno`, {
+    const resp = await sbFetch(`${SUPABASE_URL}/rest/v1/config_simulado_aluno`, {
       method: 'POST',
-      headers: { ...sbHeaders(), 'Prefer': 'resolution=merge-duplicates' },
+      headers: { 'Prefer': 'resolution=merge-duplicates' },
       body: JSON.stringify({ aluno_id: aluno, config, atualizado_em: new Date().toISOString() })
     });
     if(!resp.ok) throw new Error('HTTP ' + resp.status);
@@ -3675,9 +3801,8 @@ async function adicionarQuestoesTeste(aluno){
   }
 
   try{
-    const resp = await fetch(`${SUPABASE_URL}/rest/v1/questoes_teste_aluno`, {
+    const resp = await sbFetch(`${SUPABASE_URL}/rest/v1/questoes_teste_aluno`, {
       method: 'POST',
-      headers: sbHeaders(),
       body: JSON.stringify(registros)
     });
     if(!resp.ok) throw new Error('HTTP ' + resp.status);
@@ -3692,9 +3817,8 @@ async function adicionarQuestoesTeste(aluno){
 
 async function excluirQuestaoTeste(qtId){
   try{
-    const resp = await fetch(`${SUPABASE_URL}/rest/v1/questoes_teste_aluno?id=eq.${encodeURIComponent(qtId)}`, {
-      method: 'DELETE',
-      headers: sbHeaders()
+    const resp = await sbFetch(`${SUPABASE_URL}/rest/v1/questoes_teste_aluno?id=eq.${encodeURIComponent(qtId)}`, {
+      method: 'DELETE'
     });
     if(resp.ok) await carregarAcompanhamentoNuvem();
   }catch(e){ alert('Erro ao excluir questão de teste.'); }
@@ -3838,15 +3962,25 @@ function renderBlocosAlunoAcomp(p, aluno){
             ${optsDia.map(([v, lbl]) => `<option value="${v}" ${(sem[String(dow)] || '') === v ? 'selected' : ''}>${lbl}</option>`).join('')}
           </select>
         </div>`).join('');
-      const pinceis = [
+      const modoPincel = ui.acompCalModo || 'tipo';
+      const pinceisTipo = [
         ['aula', 'Aula', 'cal-tipo-aula'],
         ['simulado', 'Simulado', 'cal-tipo-simulado'],
         ['folga', 'Folga', 'cal-tipo-folga'],
         ['facultativo', 'Facultativo', 'cal-tipo-facultativo'],
-        ['', 'Limpar dia', '']
+        ['', 'Limpar tipo', '']
       ];
-      const pincelBar = pinceis.map(([v, lbl, c]) =>
-        `<button type="button" class="cal-pincel-btn ${c} ${pincel === v ? 'ativo' : ''}" data-acao="acomp-cal-pincel" data-tipo="${v}">${lbl}</button>`
+      const pinceisStatus = [
+        ['em_dia', '✕ Em dia', ''],
+        ['em_falta', 'Em falta', 'cal-st-em-falta'],
+        ['incerto', '? A confirmar', 'cal-st-incerto'],
+        ['', 'Limpar status', '']
+      ];
+      const pincelBarTipo = pinceisTipo.map(([v, lbl, c]) =>
+        `<button type="button" class="cal-pincel-btn ${c} ${modoPincel === 'tipo' && pincel === v ? 'ativo' : ''}" data-acao="acomp-cal-pincel" data-modo="tipo" data-tipo="${v}">${lbl}</button>`
+      ).join('');
+      const pincelBarStatus = pinceisStatus.map(([v, lbl, c]) =>
+        `<button type="button" class="cal-pincel-btn ${c} ${modoPincel === 'status' && pincel === v ? 'ativo' : ''}" data-acao="acomp-cal-pincel" data-modo="status" data-tipo="${v}">${lbl}</button>`
       ).join('');
       return `
         <div class="card">
@@ -3870,9 +4004,11 @@ function renderBlocosAlunoAcomp(p, aluno){
             <div class="cal-sem-grid">${semHtml}</div>
           </div>
           <div class="field">
-            <label>Marcar dias específicos no calendário</label>
-            <p class="muted" style="margin:0 0 8px;">Escolha um pincel abaixo e clique nos dias do mês para ajustar exceções:</p>
-            <div class="cal-pincel-bar">${pincelBar}</div>
+            <label>Marcar dias específicos no calendário (até a prova em 31/01)</label>
+            <p class="muted" style="margin:0 0 6px;"><strong>Tipo do dia:</strong></p>
+            <div class="cal-pincel-bar">${pincelBarTipo}</div>
+            <p class="muted" style="margin:6px 0 6px;"><strong>Status de cumprimento:</strong></p>
+            <div class="cal-pincel-bar">${pincelBarStatus}</div>
             ${renderCalendarioMensalHtml(cfg, ui.acompCalMes || mesAtualISO(), { editavel: true, aluno })}
           </div>
           <button class="btn" data-acao="salvar-cal-msg-aluno" data-usuario="${escapeAttr(aluno)}">Salvar Calendário e Mensagem</button>
@@ -4893,6 +5029,7 @@ function ligarEventosGlobais(){
         ui.calDiaSelecionado = el.getAttribute('data-iso') || null;
         render(); break;
       case 'acomp-cal-pincel':
+        ui.acompCalModo = el.getAttribute('data-modo') || 'tipo';
         ui.acompCalPincel = el.getAttribute('data-tipo') || '';
         render(); break;
       case 'acomp-cal-dia': {
@@ -4900,12 +5037,14 @@ function ligarEventosGlobais(){
         const iso = el.getAttribute('data-iso');
         if(!aluno || !iso) break;
         if(!ui.acompConfigs[aluno]) ui.acompConfigs[aluno] = configPadraoFallback(projetoAtual());
-        if(!ui.acompConfigs[aluno].calendario) ui.acompConfigs[aluno].calendario = { dias: {}, semanal: {} };
+        if(!ui.acompConfigs[aluno].calendario) ui.acompConfigs[aluno].calendario = { dias: {}, status: {}, semanal: {} };
         if(!ui.acompConfigs[aluno].calendario.dias) ui.acompConfigs[aluno].calendario.dias = {};
+        if(!ui.acompConfigs[aluno].calendario.status) ui.acompConfigs[aluno].calendario.status = {};
+        const modoP = ui.acompCalModo || 'tipo';
         const pincel = ui.acompCalPincel !== undefined ? ui.acompCalPincel : 'aula';
-        const diasMap = ui.acompConfigs[aluno].calendario.dias;
-        if(!pincel || diasMap[iso] === pincel) delete diasMap[iso];
-        else diasMap[iso] = pincel;
+        const alvoMap = modoP === 'status' ? ui.acompConfigs[aluno].calendario.status : ui.acompConfigs[aluno].calendario.dias;
+        if(!pincel || alvoMap[iso] === pincel) delete alvoMap[iso];
+        else alvoMap[iso] = pincel;
         ui.acompMsgCal = '';
         render(); break;
       }
@@ -5077,6 +5216,7 @@ if(usuarioAtual){
 render();
 carregarBancoCompartilhado();
 carregarAulas();
+iniciarKeepAliveSessao();
 if(usuarioAtual){
   (async () => {
     const s = carregarSessaoAuth();
