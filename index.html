@@ -1343,8 +1343,8 @@ function renderMiniCalendarioInicio(cfg, ym){
   const selIso = ui.calDiaSelecionado || hojeIso;
   const faltamProva = diasAteAProva();
   const bannerProva = faltamProva > 0
-    ? `🎯 Faltam <strong>${faltamProva} dia(s)</strong> p/ a prova (31/01)`
-    : (faltamProva === 0 ? `🎯 <strong>Hoje é o dia da prova!</strong>` : `Prova realizada em 31/01`);
+    ? `Faltam <strong>${faltamProva} dia(s)</strong> p/ a prova (31/01)`
+    : (faltamProva === 0 ? `<strong>Hoje é o dia da prova!</strong>` : `Prova realizada em 31/01`);
 
   let cels = '';
   CAL_DIAS_SEMANA.forEach(d => { cels += `<div class="cal-mini-dow">${d.slice(0, 1)}</div>`; });
