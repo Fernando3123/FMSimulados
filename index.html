@@ -917,6 +917,7 @@ let ui = {
   acompTesteJson: '',
   calMesAluno: null,
   calDiaSelecionado: null,
+  carregandoInicio: false,
   acompCalMes: null,
   acompCalModo: 'tipo',
   acompCalPincel: 'aula',
@@ -1049,11 +1050,16 @@ async function fazerLogin(){
   ui.missaoAtiva = null;
   ui.missaoConcluidaTela = false;
   ui.calMesAluno = null;
+  ui.carregandoInicio = !!(PERFIS[user] && !PERFIS[user].admin);
   ui.subtela = (PERFIS[user] && !PERFIS[user].admin) ? (ui.simuladoTemp ? 'prova' : 'inicio') : (ui.simuladoTemp ? 'prova' : 'banco');
   render();
-  carregarSimuladosUsuarioNuvem(user);
-  carregarMissaoAtivaAluno(user);
-  carregarConfigAlunoNuvem(user);
+  await Promise.all([
+    carregarSimuladosUsuarioNuvem(user),
+    carregarMissaoAtivaAluno(user),
+    carregarConfigAlunoNuvem(user)
+  ]);
+  ui.carregandoInicio = false;
+  render();
 }
 
 function fazerLogout(){
@@ -1408,6 +1414,13 @@ function renderMiniCalendarioInicio(cfg, ym){
 }
 
 function renderInicio(p){
+  if(ui.carregandoInicio){
+    return `
+      <div class="card" style="text-align:center;padding:36px 20px;">
+        <h3 style="margin-top:0;">Carregando seu painel...</h3>
+        <p class="muted" style="margin-bottom:0;">Buscando seu calendário, aulas e estatísticas atualizadas.</p>
+      </div>`;
+  }
   const ehFolga = ehDiaDeFolgaHoje();
   const temAula = alunoTemAulaPendente();
   const tipoHoje = obterTipoDiaCalendario(ui.configAluno, new Date());
@@ -5235,6 +5248,7 @@ if(usuarioAtual){
     ui.subtela = 'prova';
   } else if(PERFIS[usuarioAtual] && !PERFIS[usuarioAtual].admin){
     ui.subtela = 'inicio';
+    ui.carregandoInicio = true;
   }
 }
 render();
@@ -5246,11 +5260,15 @@ if(usuarioAtual){
     const s = carregarSessaoAuth();
     if(s && s.expires_at && Date.now() > s.expires_at - 60000){
       const ok = await renovarSessaoAuth();
-      if(!ok){ fazerLogout(); return; }
+      if(!ok){ ui.carregandoInicio = false; fazerLogout(); return; }
     }
-    carregarSimuladosUsuarioNuvem(usuarioAtual);
-    carregarMissaoAtivaAluno(usuarioAtual);
-    carregarConfigAlunoNuvem(usuarioAtual);
+    await Promise.all([
+      carregarSimuladosUsuarioNuvem(usuarioAtual),
+      carregarMissaoAtivaAluno(usuarioAtual),
+      carregarConfigAlunoNuvem(usuarioAtual)
+    ]);
+    ui.carregandoInicio = false;
+    render();
   })();
 }
 </script>
