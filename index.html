@@ -757,6 +757,80 @@
     background:var(--md-surface-container-high);
   }
 
+  /* Material Design 3 Mobile Bottom Navigation & View Transitions */
+  .mobile-bottom-nav{ display:none; }
+  @keyframes m3ViewIn{
+    from{ opacity:0; transform:translateY(8px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  #shell-main.view-enter{
+    animation:m3ViewIn 220ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .btn-tema-flutuante{ display:none !important; }
+  @media (max-width: 768px){
+    .topbar-inner{ padding:10px 16px; gap:10px; flex-wrap:nowrap; }
+    .topbar-nav{ display:none; }
+    #main{
+      padding:calc(12px + env(safe-area-inset-top, 0px)) 16px calc(98px + env(safe-area-inset-bottom, 0px));
+    }
+    .mobile-bottom-nav{
+      display:flex; align-items:stretch; justify-content:space-around;
+      position:fixed; left:0; right:0; bottom:0; z-index:200;
+      background:var(--md-surface-container-high);
+      border-top:1px solid var(--md-outline-variant);
+      padding:10px 8px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+    .mbn-slider{
+      position:absolute; top:10px; left:0; width:64px; height:32px;
+      border-radius:9999px; background:var(--md-surface-container-highest);
+      z-index:0; pointer-events:none; opacity:0;
+      transition:transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+      will-change:transform;
+    }
+    .mbn-btn{
+      flex:1; min-width:0; border:none; background:transparent;
+      color:var(--md-on-surface-variant);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+      padding:0 2px; font-size:11px; font-weight:600; letter-spacing:0.01em;
+      cursor:pointer; position:relative; z-index:1; transition:color 220ms ease;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .mbn-pill{
+      width:64px; height:32px; border-radius:9999px;
+      display:inline-flex; align-items:center; justify-content:center;
+      position:relative; z-index:1; background:transparent;
+      transition:color 220ms ease;
+    }
+    .mbn-btn.active{ color:var(--md-on-surface); font-weight:700; }
+    .mbn-btn.active .mbn-pill{ background:transparent; color:var(--md-on-surface); }
+    .mbn-badge{
+      position:absolute; top:-2px; right:8px;
+      background:var(--md-accent); color:#111214; font-size:10px; font-weight:800;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      border-radius:9999px; padding:0 5px; line-height:16px; min-width:16px;
+    }
+  }
+  @media (min-width: 769px){
+    .mobile-bottom-nav{ display:none !important; }
+  }
+  /* Sidebar drawer M3 extras */
+  .drawer-head{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding-bottom:12px; border-bottom:1px solid var(--md-outline-variant);
+  }
+  .drawer-section-lbl{
+    font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--md-on-surface-variant); margin-top:4px; padding:0 4px;
+  }
+  .drawer-action-btn{
+    display:flex; align-items:center; justify-content:space-between; width:100%;
+    padding:11px 14px; border-radius:16px; border:none;
+    background:var(--md-surface-container); color:var(--md-on-surface);
+    font-size:13.5px; font-weight:500; cursor:pointer;
+    transition:background-color .15s ease;
+  }
+  .drawer-action-btn:hover{ background:var(--md-surface-container-high); }
+
 </style>
 </head>
 <body>
@@ -1440,24 +1514,207 @@ function fazerLogout(){
   render();
 }
 
+/* ===================== MATERIAL DESIGN 3 SHELL & NAVEGAÇÃO ===================== */
+const ICONES_M3_PUB = {
+  inicio: (ativo = false) => ativo
+    ? `<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.1 3.4a1.5 1.5 0 0 1 1.8 0l7.5 5.8A1.5 1.5 0 0 1 21 10.4V19a2 2 0 0 1-2 2h-4.2a1 1 0 0 1-1-1v-4.5a1.8 1.8 0 0 0-3.6 0V20a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2v-8.6c0-.47.22-.91.6-1.2l7.5-5.8Z"/></svg>`
+    : `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.3 12 3.7l8.5 6.6V19a2 2 0 0 1-2 2h-4v-5.5a2.5 2.5 0 0 0-5 0V21h-4a2 2 0 0 1-2-2v-8.7Z"/></svg>`,
+  missao: () => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
+  banco: () => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>`,
+  montar: () => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+  historico: () => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+  estudar: () => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2V6Z"/><path d="M22 6a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h6a2 2 0 0 0 2-2V6Z"/></svg>`,
+  stats: (ativo = false) => ativo
+    ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="12.5" width="4.5" height="8" rx="1.6"/><rect x="9.75" y="4" width="4.5" height="16.5" rx="1.6"/><rect x="16" y="8.5" width="4.5" height="12" rx="1.6"/></svg>`
+    : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12.5" width="3.8" height="7.5" rx="1.3"/><rect x="10.1" y="4.5" width="3.8" height="15.5" rx="1.3"/><rect x="16.2" y="9" width="3.8" height="11" rx="1.3"/></svg>`,
+  acomp: () => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  sol: () => `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>`,
+  lua: () => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.3A8.2 8.2 0 1 1 9.7 3.8a6.6 6.6 0 0 0 10.5 10.5Z"/></svg>`,
+  menu: () => `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 7.5h15M4.5 12h15M4.5 16.5h10"/></svg>`
+};
+
+let _ultimaSubtelaRenderPub = null;
+let _resizeSliderBoundPub = false;
+
+function obterTabsPublico(){
+  const ehAdmin = !!(PERFIS[usuarioAtual] && PERFIS[usuarioAtual].admin);
+  const ehFolga = ehDiaDeFolgaHoje();
+  let tabs;
+  if(!ehAdmin && ehFolga){
+    tabs = [
+      ['inicio', 'Início'],
+      ['estatisticas', 'Estatísticas']
+    ];
+    if(ui.subtela !== 'inicio' && ui.subtela !== 'estatisticas') ui.subtela = 'inicio';
+  } else {
+    tabs = [
+      ['montar','Montar simulado'],
+      ['historico','Histórico'],
+      ['estudar','Estudar'],
+      ['estatisticas','Estatísticas']
+    ];
+    if(ehAdmin) tabs.unshift(['banco','Banco de questões']);
+    if(!ehAdmin) tabs.unshift(['inicio', 'Início']);
+    if(!ehAdmin && (ui.missaoAtiva || ui.missaoConcluidaTela)){
+      tabs.splice(1, 0, ['missao', 'Aula disponível']);
+    }
+    if(ehAdmin && ui.missaoPreviewModo) tabs.unshift(['missao','Missão (Preview)']);
+    if(ehAdmin) tabs.push(['acompanhamento','Acompanhamento']);
+  }
+  return { tabs, ehAdmin, ehFolga };
+}
+
+function atualizarIndicadoresNavPub(instantaneo = false){
+  const topNav = document.querySelector('#shell-topbar .topbar-nav');
+  if(topNav){
+    const slider = topNav.querySelector('.nav-slider');
+    const active = topNav.querySelector('.nav-pill.active');
+    if(slider && active && topNav.offsetWidth > 0){
+      const nr = topNav.getBoundingClientRect();
+      const ar = active.getBoundingClientRect();
+      const x = Math.round(ar.left - nr.left + topNav.scrollLeft);
+      const w = Math.round(ar.width);
+      if(instantaneo) slider.style.transition = 'none';
+      slider.style.opacity = '1';
+      slider.style.width = `${w}px`;
+      slider.style.transform = `translateX(${x}px)`;
+      if(instantaneo){ slider.getBoundingClientRect(); slider.style.transition = ''; }
+    }
+  }
+  const mobNav = document.querySelector('#shell-bottom-nav .mobile-bottom-nav');
+  if(mobNav){
+    const slider = mobNav.querySelector('.mbn-slider');
+    const active = mobNav.querySelector('.mbn-btn.active');
+    if(slider && active && mobNav.offsetWidth > 0){
+      const nr = mobNav.getBoundingClientRect();
+      const ar = active.getBoundingClientRect();
+      const x = Math.round((ar.left - nr.left) + (ar.width - 64) / 2);
+      if(instantaneo) slider.style.transition = 'none';
+      slider.style.opacity = '1';
+      slider.style.transform = `translateX(${x}px)`;
+      if(instantaneo){ slider.getBoundingClientRect(); slider.style.transition = ''; }
+    }
+  }
+}
+
+function renderTopbarPub(tabs){
+  const pillsHtml = tabs.map(([id, label]) => `
+    <button type="button" class="nav-pill ${ui.subtela === id ? 'active' : ''}" data-acao="ir-para" data-subtela="${id}">${escapeHtml(label)}</button>
+  `).join('');
+  const tituloMarca = db.projetoAtual ? db.projetoAtual : 'Simulados';
+  const emProva = ui.subtela === 'prova';
+  const homeSubtela = (PERFIS[usuarioAtual] && PERFIS[usuarioAtual].admin) ? 'banco' : 'inicio';
+
+  return `
+    <header class="app-topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <button type="button" class="m3-icon-btn" data-acao="abrir-menu-mobile" aria-label="Abrir menu" title="Menu e projetos">
+            ${ICONES_M3_PUB.menu()}
+          </button>
+          <button type="button" class="brand-mark" data-acao="ir-para" data-subtela="${homeSubtela}" title="Ir para o início">
+            <span class="brand-dot">${escapeHtml((tituloMarca[0] || 'S').toUpperCase())}</span>
+            <span>${escapeHtml(tituloMarca)}</span>
+          </button>
+        </div>
+        ${!emProva ? `<nav class="topbar-nav" aria-label="Navegação principal"><span class="nav-slider" aria-hidden="true"></span>${pillsHtml}</nav>` : ''}
+        <div class="topbar-right">
+          ${emProva ? `<button type="button" class="btn secundario btn-tela-cheia" style="padding:8px 14px;font-size:12.5px;" data-acao="alternar-tela-cheia">${(document.fullscreenElement || document.webkitFullscreenElement) ? 'Sair tela cheia' : 'Tela cheia'}</button>` : ''}
+          <button type="button" class="m3-icon-btn" data-acao="alternar-tema" aria-label="Alternar tema" title="${tema === 'claro' ? 'Ativar modo escuro' : 'Ativar modo claro'}">
+            ${tema === 'claro' ? ICONES_M3_PUB.lua() : ICONES_M3_PUB.sol()}
+          </button>
+        </div>
+      </div>
+    </header>`;
+}
+
+function renderMobileBottomNavPub(tabs){
+  if(ui.subtela === 'prova') return '';
+  const mapaCurto = {
+    inicio: 'Início',
+    missao: 'Aula',
+    banco: 'Banco',
+    montar: 'Simulado',
+    historico: 'Histórico',
+    estudar: 'Estudar',
+    estatisticas: 'Stats',
+    acompanhamento: 'Alunos'
+  };
+  const iconeDe = (id, ativo) => {
+    if(id === 'inicio') return ICONES_M3_PUB.inicio(ativo);
+    if(id === 'missao') return ICONES_M3_PUB.missao();
+    if(id === 'banco') return ICONES_M3_PUB.banco();
+    if(id === 'montar') return ICONES_M3_PUB.montar();
+    if(id === 'historico') return ICONES_M3_PUB.historico();
+    if(id === 'estudar') return ICONES_M3_PUB.estudar();
+    if(id === 'acompanhamento') return ICONES_M3_PUB.acomp();
+    return ICONES_M3_PUB.stats(ativo);
+  };
+  const visiveis = tabs.slice(0, 5);
+  return `
+    <nav class="mobile-bottom-nav" aria-label="Navegação móvel">
+      <span class="mbn-slider" aria-hidden="true"></span>
+      ${visiveis.map(([id, label]) => {
+        const ativo = ui.subtela === id;
+        return `
+          <button type="button" class="mbn-btn ${ativo ? 'active' : ''}" data-acao="ir-para" data-subtela="${id}">
+            <span class="mbn-pill">${iconeDe(id, ativo)}</span>
+            <span>${escapeHtml(mapaCurto[id] || label)}</span>
+          </button>`;
+      }).join('')}
+    </nav>`;
+}
+
 function render(){
   document.body.classList.toggle('tema-escuro', tema === 'escuro');
   document.body.classList.toggle('menu-aberto', !!ui.menuAberto);
-  
+  const metaTema = document.getElementById('meta-theme-color');
+  if(metaTema) metaTema.setAttribute('content', tema === 'escuro' ? '#111214' : '#F4F5F7');
+
   const app = document.getElementById('app');
-  const btnTemaFlut = `<button type="button" class="btn-tema-flutuante" data-acao="alternar-tema" aria-label="Alternar tema">${tema === 'claro' ? '🌙 Modo escuro' : '☀️ Modo claro'}</button>`;
   if(!usuarioAtual){
-    app.innerHTML = renderLogin() + btnTemaFlut;
+    app.innerHTML = renderLogin();
     ligarEventosGlobais();
     gerenciarCronometroMissao();
+    _ultimaSubtelaRenderPub = null;
     return;
   }
-  app.innerHTML = renderSidebar() + renderMain() + btnTemaFlut;
-  
+
+  if(!document.getElementById('shell-sidebar')){
+    app.innerHTML = `<div id="shell-sidebar"></div><div id="shell-topbar"></div><div id="shell-main"></div><div id="shell-bottom-nav"></div>`;
+  }
+  if(!_resizeSliderBoundPub){
+    _resizeSliderBoundPub = true;
+    window.addEventListener('resize', () => atualizarIndicadoresNavPub(true));
+  }
+
+  const { tabs } = obterTabsPublico();
+  const sideEl = document.getElementById('shell-sidebar');
+  const topEl = document.getElementById('shell-topbar');
+  const mainEl = document.getElementById('shell-main');
+  const mobEl = document.getElementById('shell-bottom-nav');
+
+  const eraPrimeira = _ultimaSubtelaRenderPub === null;
+  const mudouTela = _ultimaSubtelaRenderPub !== ui.subtela;
+  _ultimaSubtelaRenderPub = ui.subtela;
+
+  if(sideEl) sideEl.innerHTML = renderSidebar();
+  if(topEl) topEl.innerHTML = renderTopbarPub(tabs);
+  if(mainEl){
+    mainEl.innerHTML = renderMain();
+    if(mudouTela && !eraPrimeira){
+      mainEl.classList.remove('view-enter');
+      void mainEl.offsetWidth;
+      mainEl.classList.add('view-enter');
+    }
+  }
+  if(mobEl) mobEl.innerHTML = renderMobileBottomNavPub(tabs);
+
   ligarEventosGlobais();
   inicializarCanvasRascunhos();
   gerenciarCronometro();
   gerenciarCronometroMissao();
+  requestAnimationFrame(() => atualizarIndicadoresNavPub(eraPrimeira));
 }
 
 function alternarTema(){
@@ -1490,20 +1747,25 @@ function renderSidebar(){
   return `
     <div class="sidebar-backdrop" data-acao="fechar-menu-mobile"></div>
     <div id="sidebar">
-      <div class="brand" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <div><strong>Simulados</strong><br>Usuário: <strong>${escapeHtml(usuarioAtual)}</strong></div>
-        <button class="btn-fechar-menu" data-acao="fechar-menu-mobile" aria-label="Fechar menu">✕</button>
+      <div class="drawer-head">
+        <div class="brand" style="border-bottom:none;padding-bottom:0;">
+          <strong>Simulados</strong><br>
+          <span class="muted" style="font-size:12.5px;">Usuário: <strong style="color:var(--md-on-surface);">${escapeHtml(usuarioAtual)}</strong></span>
+        </div>
+        <button type="button" class="m3-icon-btn" style="width:36px;height:36px;" data-acao="fechar-menu-mobile" aria-label="Fechar menu">✕</button>
       </div>
-      <button class="toggle-tema" data-acao="fazer-logout">
-        <span>Trocar usuário</span>
-        <span>Sair</span>
-      </button>
+      <div class="drawer-section-lbl">Projetos</div>
       <div class="proj-list">${itens}</div>
-      <button class="btn-novo-projeto" data-acao="abrir-novo-projeto">+ Novo projeto</button>
-      <div style="border-top:1px solid var(--line); padding-top:10px; display:flex; flex-direction:column; gap:6px;">
-        <button class="toggle-tema" data-acao="exportar-backup">Backup (JSON)</button>
-        <button class="toggle-tema" data-acao="disparar-importar-backup">Restaurar Backup</button>
+      <button type="button" class="btn-novo-projeto" data-acao="abrir-novo-projeto">+ Novo projeto</button>
+      <div class="drawer-section-lbl">Dados e backup</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="drawer-action-btn" data-acao="exportar-backup"><span>Backup (JSON)</span><span class="muted">→</span></button>
+        <button type="button" class="drawer-action-btn" data-acao="disparar-importar-backup"><span>Restaurar Backup</span><span class="muted">→</span></button>
         <input type="file" id="input-importar-backup" accept="application/json" style="display:none;">
+      </div>
+      <div style="border-top:1px solid var(--md-outline-variant); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="drawer-action-btn" data-acao="alternar-tema"><span>${tema === 'claro' ? 'Ativar modo escuro' : 'Ativar modo claro'}</span><span>${tema === 'claro' ? '🌙' : '☀️'}</span></button>
+        <button type="button" class="drawer-action-btn" data-acao="fazer-logout"><span>Trocar usuário</span><span class="muted">Sair</span></button>
       </div>
     </div>
   `;
@@ -2117,14 +2379,6 @@ function renderMain(){
 
   return `
     <div id="main">
-      <div class="mobile-topbar" style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-          <button class="btn secundario btn-menu-mobile" data-acao="abrir-menu-mobile" aria-label="Abrir menu">☰</button>
-          <h1>${escapeHtml(db.projetoAtual)}</h1>
-        </div>
-        ${ui.subtela === 'prova' ? `<button class="btn secundario btn-tela-cheia" data-acao="alternar-tela-cheia">${(document.fullscreenElement || document.webkitFullscreenElement) ? 'Sair da tela cheia' : 'Tela cheia'}</button>` : ''}
-      </div>
-      ${ui.subtela !== 'prova' ? `<div class="tabs">${tabsHtml}</div>` : ''}
       ${conteudo}
     </div>${modal}
   `;
