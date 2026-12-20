@@ -1650,7 +1650,16 @@ function renderMobileBottomNavPub(tabs){
     if(id === 'acompanhamento') return ICONES_M3_PUB.acomp();
     return ICONES_M3_PUB.stats(ativo);
   };
-  const visiveis = tabs.slice(0, 5);
+  let visiveis = tabs;
+  if(tabs.length > 5){
+    const ehAdminNav = tabs.some(([id]) => id === 'acompanhamento');
+    const filtradas = ehAdminNav ? tabs.filter(([id]) => id !== 'estudar') : tabs;
+    visiveis = filtradas.slice(0, 5);
+    const acompItem = tabs.find(([id]) => id === 'acompanhamento');
+    if(acompItem && !visiveis.some(([id]) => id === 'acompanhamento')){
+      visiveis[visiveis.length - 1] = acompItem;
+    }
+  }
   return `
     <nav class="mobile-bottom-nav" aria-label="Navegação móvel">
       <span class="mbn-slider" aria-hidden="true"></span>
